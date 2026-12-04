@@ -1,0 +1,5 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "files.exclude": { "**/__pycache__": true, ".source-reference": true, ".frontend-reference": true },
+  "search.exclude": { ".venv": true, "mobile/node_modules": true, "mobile/dist": true }
+}

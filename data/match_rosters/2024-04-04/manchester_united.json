@@ -1,0 +1,88 @@
+{
+  "team_name": "Manchester United",
+  "match_date": "2024-04-04",
+  "scope": "Matchday lineup including substitutes",
+  "source": "https://www.skysports.com/football/chelsea-vs-manchester-united/teams/482897",
+  "players": [
+    {
+      "jersey_no": 24,
+      "name": "Andre Onana"
+    },
+    {
+      "jersey_no": 29,
+      "name": "Aaron Wan-Bissaka"
+    },
+    {
+      "jersey_no": 5,
+      "name": "Harry Maguire"
+    },
+    {
+      "jersey_no": 19,
+      "name": "Raphael Varane"
+    },
+    {
+      "jersey_no": 20,
+      "name": "Diogo Dalot"
+    },
+    {
+      "jersey_no": 18,
+      "name": "Casemiro"
+    },
+    {
+      "jersey_no": 37,
+      "name": "Kobbie Mainoo"
+    },
+    {
+      "jersey_no": 21,
+      "name": "Antony"
+    },
+    {
+      "jersey_no": 8,
+      "name": "Bruno Fernandes"
+    },
+    {
+      "jersey_no": 17,
+      "name": "Alejandro Garnacho"
+    },
+    {
+      "jersey_no": 11,
+      "name": "Rasmus Hojlund"
+    },
+    {
+      "jersey_no": 4,
+      "name": "Sofyan Amrabat"
+    },
+    {
+      "jersey_no": 7,
+      "name": "Mason Mount"
+    },
+    {
+      "jersey_no": 10,
+      "name": "Marcus Rashford"
+    },
+    {
+      "jersey_no": 14,
+      "name": "Christian Eriksen"
+    },
+    {
+      "jersey_no": 16,
+      "name": "Amad Diallo"
+    },
+    {
+      "jersey_no": 22,
+      "name": "Tom Heaton"
+    },
+    {
+      "jersey_no": 35,
+      "name": "Jonny Evans"
+    },
+    {
+      "jersey_no": 39,
+      "name": "Scott McTominay"
+    },
+    {
+      "jersey_no": 53,
+      "name": "Willy Kambwala"
+    }
+  ]
+}

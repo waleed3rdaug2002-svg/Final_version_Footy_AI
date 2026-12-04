@@ -1,0 +1,26 @@
+{
+  "team_name": "Hull City",
+  "match_date": "2023-04-07",
+  "scope": "Matchday lineup including substitutes against Sunderland",
+  "source": "https://www.skysports.com/football/sunderland-vs-hull-city/teams/468301",
+  "players": [
+    {"jersey_no": 12, "name": "Karl Darlow", "position": "GK"},
+    {"jersey_no": 2, "name": "Lewie Coyle"},
+    {"jersey_no": 5, "name": "Alfie Jones"},
+    {"jersey_no": 17, "name": "Sean McLoughlin"},
+    {"jersey_no": 4, "name": "Jacob Greaves"},
+    {"jersey_no": 9, "name": "Allahyar Sayyadmanesh"},
+    {"jersey_no": 24, "name": "Jean Michael Seri"},
+    {"jersey_no": 27, "name": "Regan Slater"},
+    {"jersey_no": 20, "name": "Dimitrios Pelkas"},
+    {"jersey_no": 18, "name": "Adama Traore"},
+    {"jersey_no": 7, "name": "Ozan Tufan"},
+    {"jersey_no": 1, "name": "Matt Ingram", "position": "GK"},
+    {"jersey_no": 3, "name": "Callum Elder"},
+    {"jersey_no": 8, "name": "Greg Docherty"},
+    {"jersey_no": 10, "name": "Malcolm Ebiowei"},
+    {"jersey_no": 15, "name": "Ryan Woods"},
+    {"jersey_no": 16, "name": "Ryan Longman"},
+    {"jersey_no": 35, "name": "Xavier Simons"}
+  ]
+}

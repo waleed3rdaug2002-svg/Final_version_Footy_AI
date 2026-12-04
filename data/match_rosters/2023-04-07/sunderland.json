@@ -1,0 +1,26 @@
+{
+  "team_name": "Sunderland",
+  "match_date": "2023-04-07",
+  "scope": "Matchday lineup including substitutes against Hull City",
+  "source": "https://www.skysports.com/football/sunderland-vs-hull-city/teams/468301",
+  "players": [
+    {"jersey_no": 1, "name": "Anthony Patterson", "position": "GK"},
+    {"jersey_no": 32, "name": "Trai Hume"},
+    {"jersey_no": 13, "name": "Luke O'Nien"},
+    {"jersey_no": 6, "name": "Danny Batth"},
+    {"jersey_no": 11, "name": "Lynden Gooch"},
+    {"jersey_no": 24, "name": "Dan Neil"},
+    {"jersey_no": 25, "name": "Edouard Michut"},
+    {"jersey_no": 10, "name": "Patrick Roberts"},
+    {"jersey_no": 16, "name": "Amad Diallo"},
+    {"jersey_no": 20, "name": "Jack Clarke"},
+    {"jersey_no": 28, "name": "Joe Gelhardt"},
+    {"jersey_no": 3, "name": "Dennis Cirkin"},
+    {"jersey_no": 12, "name": "Alex Bass", "position": "GK"},
+    {"jersey_no": 17, "name": "Abdoullah Ba"},
+    {"jersey_no": 21, "name": "Alex Pritchard"},
+    {"jersey_no": 22, "name": "Isaac Lihadji"},
+    {"jersey_no": 39, "name": "Pierre Ekwah"},
+    {"jersey_no": 45, "name": "Joe Anderson"}
+  ]
+}

@@ -1,0 +1,2924 @@
+{
+  "source_commit": "532a58700b2074a4d81a48bf4240faa87ee5f5b4",
+  "files": [
+    {
+      "path": ".claude/launch.json",
+      "source_sha256": "70f19e2c1ae6b6f708b7e3fee2b24c431e22591436798bcf8ddd335e63807179",
+      "copy_sha256": "70f19e2c1ae6b6f708b7e3fee2b24c431e22591436798bcf8ddd335e63807179",
+      "unchanged": true
+    },
+    {
+      "path": ".gitignore",
+      "source_sha256": "bdb25674b0df09402428733a05d6fa0fe8e29ed945099bbe6fc846e0f094fd61",
+      "copy_sha256": "1e03b7c317f04a2f87b025f033c5eb15791dcbee0c9995df4df9dac538babdda",
+      "unchanged": false
+    },
+    {
+      "path": "AGENTS.md",
+      "source_sha256": "be13a53747a760be3ca51e196acbdbcee2de3cf7091912bdc4bbdc1edb4d2f5d",
+      "copy_sha256": "8281139f79e1d474e4755206b3c435911c41dad65fc00fdfec7d787c3ebdf41f",
+      "unchanged": false
+    },
+    {
+      "path": "BRANCH_HANDOFF.md",
+      "source_sha256": "a0b428e9ba7c3e9cd5db0daf7f0d4ea750153b5a3690b79c4e373e111f713640",
+      "copy_sha256": "a0b428e9ba7c3e9cd5db0daf7f0d4ea750153b5a3690b79c4e373e111f713640",
+      "unchanged": true
+    },
+    {
+      "path": "DESIGN.md",
+      "source_sha256": "323e095f8b834255cd70fb508b58f6ce835d5defa408bce16450f97d6c2fc6e1",
+      "copy_sha256": "323e095f8b834255cd70fb508b58f6ce835d5defa408bce16450f97d6c2fc6e1",
+      "unchanged": true
+    },
+    {
+      "path": "PRODUCT.md",
+      "source_sha256": "7ea60373b29243c0008570ae4487d3c77b76640a890fb31512ada4e93c83a62b",
+      "copy_sha256": "7ea60373b29243c0008570ae4487d3c77b76640a890fb31512ada4e93c83a62b",
+      "unchanged": true
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "6a020ff457aa0319e8aac5c0f59ed3470d607f79f484a9174d7d8a55c5f5da7c",
+      "copy_sha256": "83c51a04378ea16ef508677642a5dbb0f2d58524f33b6ceff7c5bcc08d199790",
+      "unchanged": false
+    },
+    {
+      "path": "TABLE_OF_CONTENT.md",
+      "source_sha256": "cd4a414564ba363bec2d1bb40834997a7c995fc7339b2c5f5de297b2ff4fc185",
+      "copy_sha256": "cd4a414564ba363bec2d1bb40834997a7c995fc7339b2c5f5de297b2ff4fc185",
+      "unchanged": true
+    },
+    {
+      "path": "backend/__init__.py",
+      "source_sha256": "066348f472c265f4037f1499301bb13634a450fba286f1d53a3aa544dadf8c88",
+      "copy_sha256": "066348f472c265f4037f1499301bb13634a450fba286f1d53a3aa544dadf8c88",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "backend/app.py",
+      "source_sha256": "ce3fd300b900c9a5940c5bd000dcf9f11b53702e05493e32d22a27537c3efee6",
+      "copy_sha256": "725988393d17f6c03a1ea1b97fe2edd8c79078f8e77d2ed9b8a02c0cf614eb3a",
+      "unchanged": false,
+      "definitions": [
+        "delete_stale_uploads",
+        "seed_demo_user",
+        "root",
+        "health"
+      ]
+    },
+    {
+      "path": "backend/cleanup.py",
+      "source_sha256": "8069814a1da76d9abe59d7b5a8486225562ef6a1ace5aaa54d027feee652c6af",
+      "copy_sha256": "8069814a1da76d9abe59d7b5a8486225562ef6a1ace5aaa54d027feee652c6af",
+      "unchanged": true,
+      "definitions": [
+        "upload_max_age_hours",
+        "SweepReport",
+        "_inside",
+        "delete_upload",
+        "sweep",
+        "describe"
+      ]
+    },
+    {
+      "path": "backend/database.py",
+      "source_sha256": "e2c5a86b16d55fbd037fdd3757beba811a26010d4288ef37057ed275d85eec20",
+      "copy_sha256": "30d8afcba9f8e82ba9436890a6a3e8f1e09169de42c668a008023ed7cc34a884",
+      "unchanged": false,
+      "definitions": [
+        "_odbc_connection_string",
+        "ensure_database_exists",
+        "Base",
+        "get_db"
+      ]
+    },
+    {
+      "path": "backend/models.py",
+      "source_sha256": "8719a6ed62e52a7e6a72645bda2b236f1a7abf7b8ce61e788eadf7c3d6368538",
+      "copy_sha256": "8719a6ed62e52a7e6a72645bda2b236f1a7abf7b8ce61e788eadf7c3d6368538",
+      "unchanged": true,
+      "definitions": [
+        "utc_now",
+        "User",
+        "Team",
+        "TeamAlias",
+        "Player",
+        "Match",
+        "Play",
+        "Event",
+        "Occurrence",
+        "UserLog"
+      ]
+    },
+    {
+      "path": "backend/pipeline_runtime.py",
+      "source_sha256": "b41db24242925c8e1ad56024c8c987a838e847579c616ae9189b41def361941d",
+      "copy_sha256": "b41db24242925c8e1ad56024c8c987a838e847579c616ae9189b41def361941d",
+      "unchanged": true,
+      "definitions": [
+        "SerialJobQueue",
+        "ModelCache",
+        "__init__",
+        "submit",
+        "__init__",
+        "yolo",
+        "spotting",
+        "reid",
+        "whisper",
+        "paddle_ocr"
+      ]
+    },
+    {
+      "path": "backend/roster.py",
+      "source_sha256": "d8c20af0598aa2ab318d167908b217ed9f99438ce6e68d24f9b213630ca0b9fc",
+      "copy_sha256": "d8c20af0598aa2ab318d167908b217ed9f99438ce6e68d24f9b213630ca0b9fc",
+      "unchanged": true,
+      "definitions": [
+        "SeedStats",
+        "find_team",
+        "add_alias",
+        "resolve_team",
+        "_seed_player",
+        "seed_roster",
+        "load_roster_files",
+        "merge",
+        "wrote_anything"
+      ]
+    },
+    {
+      "path": "backend/routers/__init__.py",
+      "source_sha256": "faf1bf87b63a3fa2be823d9649f2410120cc3a1509253127aeed80fea9aaeb8f",
+      "copy_sha256": "faf1bf87b63a3fa2be823d9649f2410120cc3a1509253127aeed80fea9aaeb8f",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "backend/routers/features.py",
+      "source_sha256": "658955f50565b9a69c47d3af3cafec6808a8295b602ac12b0f4f1283b6a96cb5",
+      "copy_sha256": "658955f50565b9a69c47d3af3cafec6808a8295b602ac12b0f4f1283b6a96cb5",
+      "unchanged": true,
+      "definitions": [
+        "list_features"
+      ]
+    },
+    {
+      "path": "backend/routers/players.py",
+      "source_sha256": "23594ea83a99c4c774b0398f6bd052a51783fee3b440b6a122f68cb1b77598cf",
+      "copy_sha256": "23594ea83a99c4c774b0398f6bd052a51783fee3b440b6a122f68cb1b77598cf",
+      "unchanged": true,
+      "definitions": [
+        "_EnrolmentDetector",
+        "_player",
+        "_listing",
+        "list_reference_images",
+        "add_reference_images",
+        "delete_reference_image",
+        "__init__",
+        "crops"
+      ]
+    },
+    {
+      "path": "backend/routers/processing.py",
+      "source_sha256": "8b2e9382ee5f06a437f8a459aad86c96361c1ffff1f7425236611ea1ce4b960b",
+      "copy_sha256": "8b2e9382ee5f06a437f8a459aad86c96361c1ffff1f7425236611ea1ce4b960b",
+      "unchanged": true,
+      "definitions": [
+        "_get_tracker",
+        "_set_job",
+        "_job_snapshot",
+        "sweep_media",
+        "_release_job_files",
+        "_create_job",
+        "_rgb_hex",
+        "_detect_team_candidates",
+        "_get_or_create_team",
+        "_roster_player",
+        "_clean_team_name",
+        "_persist_match",
+        "_team_codes",
+        "_db_squad",
+        "_process_job",
+        "_reel",
+        "submit_file",
+        "submit_url",
+        "_confirmed_team_names",
+        "confirm_teams",
+        "job_clip",
+        "job_status",
+        "job_result",
+        "get_matches",
+        "_detected",
+        "get_match_summary",
+        "report_progress"
+      ]
+    },
+    {
+      "path": "backend/routers/teams.py",
+      "source_sha256": "eb9020152452add84f56406757f3c65b8631a7dded69f40f30bd3e19dcb8a4d6",
+      "copy_sha256": "eb9020152452add84f56406757f3c65b8631a7dded69f40f30bd3e19dcb8a4d6",
+      "unchanged": true,
+      "definitions": [
+        "list_teams"
+      ]
+    },
+    {
+      "path": "backend/routers/users.py",
+      "source_sha256": "908b3863c0747948e47d4fbd3d807cb40f8c4e7791dfa48e04958dcfd6278f9c",
+      "copy_sha256": "908b3863c0747948e47d4fbd3d807cb40f8c4e7791dfa48e04958dcfd6278f9c",
+      "unchanged": true,
+      "definitions": [
+        "_user_response",
+        "register",
+        "login",
+        "get_user"
+      ]
+    },
+    {
+      "path": "backend/schema.py",
+      "source_sha256": "bf3c54373d10130afda393e58984e3800a62418814f3669fba053c827b945824",
+      "copy_sha256": "bf3c54373d10130afda393e58984e3800a62418814f3669fba053c827b945824",
+      "unchanged": true,
+      "definitions": [
+        "_add_team_short_code",
+        "_add_event_clip_times",
+        "_add_column",
+        "_widen_to_unicode",
+        "ensure_schema"
+      ]
+    },
+    {
+      "path": "backend/schemas.py",
+      "source_sha256": "a6aac1476be90dee7371518ff652fba82231ff854448c5d3c1d9c9774538506f",
+      "copy_sha256": "a6aac1476be90dee7371518ff652fba82231ff854448c5d3c1d9c9774538506f",
+      "unchanged": true,
+      "definitions": [
+        "RegisterRequest",
+        "LoginRequest",
+        "UserResponse",
+        "AuthResponse",
+        "VideoUrlRequest",
+        "TeamConfirmationRequest"
+      ]
+    },
+    {
+      "path": "backend/squad_import.py",
+      "source_sha256": "4164eb8393e2813d9b95dc4baa82b0323b28edb888696f75a04e57896dcdf539",
+      "copy_sha256": "4164eb8393e2813d9b95dc4baa82b0323b28edb888696f75a04e57896dcdf539",
+      "unchanged": true,
+      "definitions": [
+        "_column",
+        "read_xlsx",
+        "_jersey",
+        "rosters_from_workbook",
+        "merge_with_existing",
+        "cell"
+      ]
+    },
+    {
+      "path": "backend/static/app.css",
+      "source_sha256": "3d03d724edfe3a07893935b3b5b93680a5bba03d5acee350c427a9652502b6d1",
+      "copy_sha256": "3d03d724edfe3a07893935b3b5b93680a5bba03d5acee350c427a9652502b6d1",
+      "unchanged": true
+    },
+    {
+      "path": "backend/static/app.js",
+      "source_sha256": "3a0a7aeac4409cbc0cb36b18077cbca9001acd60561abe99446c9e684baf2eb9",
+      "copy_sha256": "3a0a7aeac4409cbc0cb36b18077cbca9001acd60561abe99446c9e684baf2eb9",
+      "unchanged": true
+    },
+    {
+      "path": "backend/static/index.html",
+      "source_sha256": "63289bfb01bc0a66b9e90d874e56aec423469e649763df99ec60b2f346510aeb",
+      "copy_sha256": "63289bfb01bc0a66b9e90d874e56aec423469e649763df99ec60b2f346510aeb",
+      "unchanged": true
+    },
+    {
+      "path": "backend/team_naming.py",
+      "source_sha256": "7c77260fa197290378b80e9dd8b620f5c795f873e046a1e5cd0a82195d464542",
+      "copy_sha256": "7c77260fa197290378b80e9dd8b620f5c795f873e046a1e5cd0a82195d464542",
+      "unchanged": true,
+      "definitions": [
+        "normalise_team_name"
+      ]
+    },
+    {
+      "path": "commentary/__init__.py",
+      "source_sha256": "5e58f924a5135fb32aff07d2428939f3198db9363e80106a1e8467a2a5654c1e",
+      "copy_sha256": "5e58f924a5135fb32aff07d2428939f3198db9363e80106a1e8467a2a5654c1e",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "commentary/assign.py",
+      "source_sha256": "ff1aaa0d0e00d49bd32f3951c76d9f64544f1811a8b994168e3e73a865475517",
+      "copy_sha256": "ff1aaa0d0e00d49bd32f3951c76d9f64544f1811a8b994168e3e73a865475517",
+      "unchanged": true,
+      "definitions": [
+        "Attachment",
+        "attach_to_tracks",
+        "_role",
+        "_goal_candidate",
+        "goal_roles",
+        "foul_roles"
+      ]
+    },
+    {
+      "path": "commentary/mentions.py",
+      "source_sha256": "571f66c97a02e8b87564e9fd4f44516d90ee2b22a2fb33e7266906f953a78b3d",
+      "copy_sha256": "571f66c97a02e8b87564e9fd4f44516d90ee2b22a2fb33e7266906f953a78b3d",
+      "unchanged": true,
+      "definitions": [
+        "normalise",
+        "Candidate",
+        "Mention",
+        "_Key",
+        "_name_tokens",
+        "build_keys",
+        "phonetic",
+        "_similar",
+        "_cues",
+        "find_mentions",
+        "ruled_out",
+        "best_for_team"
+      ]
+    },
+    {
+      "path": "commentary/transcribe.py",
+      "source_sha256": "bdb16f43d104f53f1db4abe69aa3c61499dab9e94b847464df03128719b20d0c",
+      "copy_sha256": "bdb16f43d104f53f1db4abe69aa3c61499dab9e94b847464df03128719b20d0c",
+      "unchanged": true,
+      "definitions": [
+        "Word",
+        "extract_audio",
+        "load_whisper",
+        "transcribe_video"
+      ]
+    },
+    {
+      "path": "data/eval/clips.json",
+      "source_sha256": "d2fa45c195355df7fa83aa54e5a74e4cbbc1f6371bbfb13ec3759784aaa1ff8c",
+      "copy_sha256": "d2fa45c195355df7fa83aa54e5a74e4cbbc1f6371bbfb13ec3759784aaa1ff8c",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/1_fc_koln.json",
+      "source_sha256": "e9393c6b72abeb4f8941a42acafcbc8c8abf4facd246cadbbbb632d855c9b871",
+      "copy_sha256": "e9393c6b72abeb4f8941a42acafcbc8c8abf4facd246cadbbbb632d855c9b871",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/_template.json",
+      "source_sha256": "5142887f7e6e418aa9d540f04ac9beeefd5c469be1ca9943b6c97cafa58687b9",
+      "copy_sha256": "5142887f7e6e418aa9d540f04ac9beeefd5c469be1ca9943b6c97cafa58687b9",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/aj_auxerre.json",
+      "source_sha256": "2b7b1c8535ba4c6e270ac6f7e36ebce2c61601081e60c51bb1fb0eea91f41859",
+      "copy_sha256": "2b7b1c8535ba4c6e270ac6f7e36ebce2c61601081e60c51bb1fb0eea91f41859",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/alaves.json",
+      "source_sha256": "596d0250ca4a96296e1e709ef6da971aa00ed3b1785660465c15c8ab79a3f903",
+      "copy_sha256": "596d0250ca4a96296e1e709ef6da971aa00ed3b1785660465c15c8ab79a3f903",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/angers_sco.json",
+      "source_sha256": "1c47da3766297ba57d6f0bdba11d3125e6fedb705972e871f9375d61765f594b",
+      "copy_sha256": "1c47da3766297ba57d6f0bdba11d3125e6fedb705972e871f9375d61765f594b",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/argentina.json",
+      "source_sha256": "bc0a9332bd723d6e79e61c13781dc22ec31127b4807815330378c9af0dddce3d",
+      "copy_sha256": "bc0a9332bd723d6e79e61c13781dc22ec31127b4807815330378c9af0dddce3d",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/arsenal.json",
+      "source_sha256": "b08f5c87074ab9bda69f03d867fef134a472a7ed8b39371f62ba0b69e36446c6",
+      "copy_sha256": "b08f5c87074ab9bda69f03d867fef134a472a7ed8b39371f62ba0b69e36446c6",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/aston_villa.json",
+      "source_sha256": "b6169ebd40e7ff77978fd0efd26c7b8e982ef05cdb70f4ebacd3bc9c8b358dc2",
+      "copy_sha256": "b6169ebd40e7ff77978fd0efd26c7b8e982ef05cdb70f4ebacd3bc9c8b358dc2",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/atalanta.json",
+      "source_sha256": "b5fa2a4e4242fff0006737e84fd576df9727c047b7a8fe3a562d606cc4e68919",
+      "copy_sha256": "b5fa2a4e4242fff0006737e84fd576df9727c047b7a8fe3a562d606cc4e68919",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/athletic_bilbao.json",
+      "source_sha256": "f5111c748ffa366dda79e4e9431460cd6ef6c00468913f840a6a13254201487a",
+      "copy_sha256": "f5111c748ffa366dda79e4e9431460cd6ef6c00468913f840a6a13254201487a",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/atletico_madrid.json",
+      "source_sha256": "829810462d9fbdd7361bae2d4671e896e653e0d7abe8d9c8743c66cf87d927b5",
+      "copy_sha256": "829810462d9fbdd7361bae2d4671e896e653e0d7abe8d9c8743c66cf87d927b5",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/augsburg.json",
+      "source_sha256": "a67181b79b457dbc28c7e6b692fb4cc14a1167063c6b6197eee0261ad10832f8",
+      "copy_sha256": "a67181b79b457dbc28c7e6b692fb4cc14a1167063c6b6197eee0261ad10832f8",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/barcelona.json",
+      "source_sha256": "223a0255bb4921211ef84f7dffb204fab80191fb6401d94a0713c9d30d433a30",
+      "copy_sha256": "223a0255bb4921211ef84f7dffb204fab80191fb6401d94a0713c9d30d433a30",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/bayer_leverkusen.json",
+      "source_sha256": "d520d108d75a8956869ab131d855d9fdcfc83b03ef87ad40d37a0bbb24f371f5",
+      "copy_sha256": "d520d108d75a8956869ab131d855d9fdcfc83b03ef87ad40d37a0bbb24f371f5",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/bayern_munich.json",
+      "source_sha256": "7548747995533e687f4adbd2f814f476833cf18cce3d5fec03316b37c7f75d2e",
+      "copy_sha256": "7548747995533e687f4adbd2f814f476833cf18cce3d5fec03316b37c7f75d2e",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/belgium.json",
+      "source_sha256": "f0155fc860086a5ffd57335b6c12d74e3695eafc72c518e451d3129c78c19876",
+      "copy_sha256": "f0155fc860086a5ffd57335b6c12d74e3695eafc72c518e451d3129c78c19876",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/bologna.json",
+      "source_sha256": "a5411774aa3fc8e51201034d8960dce2326be92faf58847e12854a6287d04679",
+      "copy_sha256": "a5411774aa3fc8e51201034d8960dce2326be92faf58847e12854a6287d04679",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/borussia_dortmund.json",
+      "source_sha256": "e7d764a33dff5fd941b94944f8ceea8f68beea82b7e6b751faa20bd5af0c32b5",
+      "copy_sha256": "e7d764a33dff5fd941b94944f8ceea8f68beea82b7e6b751faa20bd5af0c32b5",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/borussia_monchengladbach.json",
+      "source_sha256": "118622c3a8becb3ab5473406154bbed9da203f3c8aa5b293cf794eaa1c051edc",
+      "copy_sha256": "118622c3a8becb3ab5473406154bbed9da203f3c8aa5b293cf794eaa1c051edc",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/bournemouth.json",
+      "source_sha256": "b53b6a6a9a36c496a5c36041f72e72769e509408e9862256a60a9247029e5bd4",
+      "copy_sha256": "b53b6a6a9a36c496a5c36041f72e72769e509408e9862256a60a9247029e5bd4",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/brazil.json",
+      "source_sha256": "2e6175dccf9bb29f496a7d10c1687bfa289d9ef8be604457a53cb5886ed335bd",
+      "copy_sha256": "2e6175dccf9bb29f496a7d10c1687bfa289d9ef8be604457a53cb5886ed335bd",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/brentford.json",
+      "source_sha256": "46d30049378dd721a05748f01041422859b92b14b55d1d6a0cf03dc3db19e5d0",
+      "copy_sha256": "46d30049378dd721a05748f01041422859b92b14b55d1d6a0cf03dc3db19e5d0",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/brighton_hove_albion.json",
+      "source_sha256": "5668c97d4df7873b28f4a2ade54d5a618ccbd1f5b9ff46e1d0a1cc7d6d184ff8",
+      "copy_sha256": "5668c97d4df7873b28f4a2ade54d5a618ccbd1f5b9ff46e1d0a1cc7d6d184ff8",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/cagliari.json",
+      "source_sha256": "6b828d11bd1d0c1d451ee23c11a088154bf3ae24cc0fb9a8c8aa608c202e3c17",
+      "copy_sha256": "6b828d11bd1d0c1d451ee23c11a088154bf3ae24cc0fb9a8c8aa608c202e3c17",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/celta_vigo.json",
+      "source_sha256": "11b5cab0a4ae5edb033b8f0c389829286baec9b4ab2e9824afc42c6cbf865794",
+      "copy_sha256": "11b5cab0a4ae5edb033b8f0c389829286baec9b4ab2e9824afc42c6cbf865794",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/chelsea.json",
+      "source_sha256": "0523101233b05fe9a361f7bbe70f0a1d35a1ce647247c9756a3218bf2977afda",
+      "copy_sha256": "0523101233b05fe9a361f7bbe70f0a1d35a1ce647247c9756a3218bf2977afda",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/colombia.json",
+      "source_sha256": "e28e40dbfacbd09e902c187d56a81d331282ea21e3510dd2230f25d8a8b94fff",
+      "copy_sha256": "e28e40dbfacbd09e902c187d56a81d331282ea21e3510dd2230f25d8a8b94fff",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/como.json",
+      "source_sha256": "c669f72797889a57c3a81b4d04d44a72ef7116a61a51fcd1dfe23bc65bf7fff4",
+      "copy_sha256": "c669f72797889a57c3a81b4d04d44a72ef7116a61a51fcd1dfe23bc65bf7fff4",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/coventry_city.json",
+      "source_sha256": "c0e7ae601bcb92aefbc1993045f8a2bdafb5be2ff28a3c88e7c115f2a0cf170b",
+      "copy_sha256": "c0e7ae601bcb92aefbc1993045f8a2bdafb5be2ff28a3c88e7c115f2a0cf170b",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/croatia.json",
+      "source_sha256": "0cbdc28d8ec6eea3d2c77b1031df305ffcfd11c97dd0482c16f616405d7e24f6",
+      "copy_sha256": "0cbdc28d8ec6eea3d2c77b1031df305ffcfd11c97dd0482c16f616405d7e24f6",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/crystal_palace.json",
+      "source_sha256": "ff3a629571c317f6556f577873786170ab044b494a76acf0044bedf87458daeb",
+      "copy_sha256": "ff3a629571c317f6556f577873786170ab044b494a76acf0044bedf87458daeb",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/deportivo_la_coruna.json",
+      "source_sha256": "79298e1af41265fc7a37b409e89d2dda0f67468d7dc6201e195fb1ebc427f463",
+      "copy_sha256": "79298e1af41265fc7a37b409e89d2dda0f67468d7dc6201e195fb1ebc427f463",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/eintracht_frankfurt.json",
+      "source_sha256": "77f5fc45fb85399a89634e94962e18f3ddcca3fe28c9dc5f1c6a5bd449efcc6c",
+      "copy_sha256": "77f5fc45fb85399a89634e94962e18f3ddcca3fe28c9dc5f1c6a5bd449efcc6c",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/elche.json",
+      "source_sha256": "179abd9f6f35d6a90e297ac3ecdd92c0e46b4bef9d865d615abf91715ae9cfb7",
+      "copy_sha256": "179abd9f6f35d6a90e297ac3ecdd92c0e46b4bef9d865d615abf91715ae9cfb7",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/england.json",
+      "source_sha256": "412938aae4b6769673527f0e77d834fd7efb43442f10484e320ab6e995db92ff",
+      "copy_sha256": "412938aae4b6769673527f0e77d834fd7efb43442f10484e320ab6e995db92ff",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/espanyol.json",
+      "source_sha256": "785ff17ab4a62a7e33ab9516b636c52703e5bd931ae31c5251515bfd184f57d2",
+      "copy_sha256": "785ff17ab4a62a7e33ab9516b636c52703e5bd931ae31c5251515bfd184f57d2",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/estac_troyes.json",
+      "source_sha256": "23aaafef2d1c7d18c62c2f0a736cc8425b3e732c4893145d781a5478f04e6f31",
+      "copy_sha256": "23aaafef2d1c7d18c62c2f0a736cc8425b3e732c4893145d781a5478f04e6f31",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/everton.json",
+      "source_sha256": "47e4eb933f15b7d566e1dd84a14b60838671432335f45d8b046579dc6989b82f",
+      "copy_sha256": "47e4eb933f15b7d566e1dd84a14b60838671432335f45d8b046579dc6989b82f",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/fiorentina.json",
+      "source_sha256": "745f1d525a35cd5499944180682125b8c6ed545f39cfdc22f07b80d29616aed1",
+      "copy_sha256": "745f1d525a35cd5499944180682125b8c6ed545f39cfdc22f07b80d29616aed1",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/france.json",
+      "source_sha256": "b10d4d159e16e01b3aa57560594d7b6d823d6101a7bed800444f29b45094eea2",
+      "copy_sha256": "b10d4d159e16e01b3aa57560594d7b6d823d6101a7bed800444f29b45094eea2",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/freiburg.json",
+      "source_sha256": "520721467a38f8d55646dfec72be148ccd0e0199df29cbc060e6c6cab99de9a7",
+      "copy_sha256": "520721467a38f8d55646dfec72be148ccd0e0199df29cbc060e6c6cab99de9a7",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/frosinone.json",
+      "source_sha256": "f5069586f9f6860c154b69f8ad0d256d0218ddd945e423efa31cb22ceba89d03",
+      "copy_sha256": "f5069586f9f6860c154b69f8ad0d256d0218ddd945e423efa31cb22ceba89d03",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/fulham.json",
+      "source_sha256": "e758e0a130948bb28f634612726fdcda0d84b21332d175eabcb385eef702a6a5",
+      "copy_sha256": "e758e0a130948bb28f634612726fdcda0d84b21332d175eabcb385eef702a6a5",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/genoa.json",
+      "source_sha256": "03f0ade7f22d25d0e6dd821a0fe21270503b91b19a5df6bbda4596040da20cb9",
+      "copy_sha256": "03f0ade7f22d25d0e6dd821a0fe21270503b91b19a5df6bbda4596040da20cb9",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/germany.json",
+      "source_sha256": "2f4a0317c65ef3575c6cfcdb5ff40aea672beef21b69b3c6f82e18b236410888",
+      "copy_sha256": "2f4a0317c65ef3575c6cfcdb5ff40aea672beef21b69b3c6f82e18b236410888",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/getafe.json",
+      "source_sha256": "f33d3edac419481e54a9f8fbe5da106afef3e688908655bfce335cc0fac0118c",
+      "copy_sha256": "f33d3edac419481e54a9f8fbe5da106afef3e688908655bfce335cc0fac0118c",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/hamburger_sv.json",
+      "source_sha256": "588e9ea3fcb6fe45bbf58a9501599613a8f328a77cce9a6a7e0e0d8f62459a1f",
+      "copy_sha256": "588e9ea3fcb6fe45bbf58a9501599613a8f328a77cce9a6a7e0e0d8f62459a1f",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/hull_city.json",
+      "source_sha256": "fbeed125edffb94b754c4abd20abbb93246d0910802910542b449155265b89ad",
+      "copy_sha256": "fbeed125edffb94b754c4abd20abbb93246d0910802910542b449155265b89ad",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/inter.json",
+      "source_sha256": "35dd97d5f66de9636f0bc7731c9e6889f005ec37d802a86216c08e49d420fbb2",
+      "copy_sha256": "35dd97d5f66de9636f0bc7731c9e6889f005ec37d802a86216c08e49d420fbb2",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/ipswich_town.json",
+      "source_sha256": "f9ff31f2a0cbe568ffde7554a5eb673a8c4aa484049bd0c21dd170d3eebb0304",
+      "copy_sha256": "f9ff31f2a0cbe568ffde7554a5eb673a8c4aa484049bd0c21dd170d3eebb0304",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/italy.json",
+      "source_sha256": "e7a9a58b87d075e2ed00772051e650790ee01a86b6b7dc873ce426a00ce259ed",
+      "copy_sha256": "e7a9a58b87d075e2ed00772051e650790ee01a86b6b7dc873ce426a00ce259ed",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/japan.json",
+      "source_sha256": "889656afe1398074b6493f95e07c01beb6c4018b50811fa7e3f6b9714938c125",
+      "copy_sha256": "889656afe1398074b6493f95e07c01beb6c4018b50811fa7e3f6b9714938c125",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/juventus.json",
+      "source_sha256": "cef79677e405d3730291b5b7c695290de79ec3fada345af84317f4f411742fc4",
+      "copy_sha256": "cef79677e405d3730291b5b7c695290de79ec3fada345af84317f4f411742fc4",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/lazio.json",
+      "source_sha256": "93679c259a67ee824196a2872478a1c824a5b232185ae6f73d1e4b02d7c7e665",
+      "copy_sha256": "93679c259a67ee824196a2872478a1c824a5b232185ae6f73d1e4b02d7c7e665",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/le_havre.json",
+      "source_sha256": "88910782fcaed8251fec8e543719f9fa06aff5a312ba4e5a2270aa2a30ca004c",
+      "copy_sha256": "88910782fcaed8251fec8e543719f9fa06aff5a312ba4e5a2270aa2a30ca004c",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/le_mans.json",
+      "source_sha256": "a6ec67d8e6c90468f5eb18c3faa0a2fd051bee7eb49b4a80e0cdeb5320200807",
+      "copy_sha256": "a6ec67d8e6c90468f5eb18c3faa0a2fd051bee7eb49b4a80e0cdeb5320200807",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/lecce.json",
+      "source_sha256": "66dbe8b4a397249d7d63cae26e78c397e37036c291b786c80aaa39281628467e",
+      "copy_sha256": "66dbe8b4a397249d7d63cae26e78c397e37036c291b786c80aaa39281628467e",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/leeds_united.json",
+      "source_sha256": "48a6ae8423c9b327e4a8074c9cc728eead29bafb43e430ea4f8c72cc361bd4c6",
+      "copy_sha256": "48a6ae8423c9b327e4a8074c9cc728eead29bafb43e430ea4f8c72cc361bd4c6",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/lens.json",
+      "source_sha256": "31f7feff92d8aacaf0eb186a212d7273053af898a2a5566fa524d05880efe34a",
+      "copy_sha256": "31f7feff92d8aacaf0eb186a212d7273053af898a2a5566fa524d05880efe34a",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/levante.json",
+      "source_sha256": "2515d41b7f82ff2166882bea2c873614729e49701ec98a65e9b7bee1784d1fed",
+      "copy_sha256": "2515d41b7f82ff2166882bea2c873614729e49701ec98a65e9b7bee1784d1fed",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/lille_osc.json",
+      "source_sha256": "ae6dcb913c15da41dda684b1474ecf019df71ac77473b6dd4ec4f03cb6c303e0",
+      "copy_sha256": "ae6dcb913c15da41dda684b1474ecf019df71ac77473b6dd4ec4f03cb6c303e0",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/liverpool.json",
+      "source_sha256": "92f1d08da3e9673a30d572128e8a7366bf7c6cc4ae16068cbf9a4c0d2900884a",
+      "copy_sha256": "92f1d08da3e9673a30d572128e8a7366bf7c6cc4ae16068cbf9a4c0d2900884a",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/lorient.json",
+      "source_sha256": "2aa3cb106da5f76083aa3d574ed05832659242cb62b594d7d5fec9d2aea76f5b",
+      "copy_sha256": "2aa3cb106da5f76083aa3d574ed05832659242cb62b594d7d5fec9d2aea76f5b",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/mainz_05.json",
+      "source_sha256": "4e71f616432e18fdbfdb9ba1c2a135522abd7e6b89b89b74b6706af15b48102f",
+      "copy_sha256": "4e71f616432e18fdbfdb9ba1c2a135522abd7e6b89b89b74b6706af15b48102f",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/malaga.json",
+      "source_sha256": "d734e64cbbf339570094bab00c53eb5a6ae51da8169535be1c444f13f8f4f236",
+      "copy_sha256": "d734e64cbbf339570094bab00c53eb5a6ae51da8169535be1c444f13f8f4f236",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/manchester_city.json",
+      "source_sha256": "00bdb61eadeeb262471c3ba8ea516b6ba911a858f24dda7548d73018e2e1c664",
+      "copy_sha256": "00bdb61eadeeb262471c3ba8ea516b6ba911a858f24dda7548d73018e2e1c664",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/manchester_united.json",
+      "source_sha256": "abbe91feefd3fba1aa106ade4515d65fea51edefebf5f430be3063e493455edc",
+      "copy_sha256": "abbe91feefd3fba1aa106ade4515d65fea51edefebf5f430be3063e493455edc",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/mexico.json",
+      "source_sha256": "602f4f0e2dec6aacd14a44b9f0e6ffc22b33ae102a8159b85aec791d4adca6ab",
+      "copy_sha256": "602f4f0e2dec6aacd14a44b9f0e6ffc22b33ae102a8159b85aec791d4adca6ab",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/milan.json",
+      "source_sha256": "085ae44847f91dfcd01226e99f870165c6ed5a33b91aaf2fb487020230437b73",
+      "copy_sha256": "085ae44847f91dfcd01226e99f870165c6ed5a33b91aaf2fb487020230437b73",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/monaco.json",
+      "source_sha256": "ffbf097df7bb7dc852d18611028ca2ae713e5dd5e63c829ca610eca5142d5f73",
+      "copy_sha256": "ffbf097df7bb7dc852d18611028ca2ae713e5dd5e63c829ca610eca5142d5f73",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/monza.json",
+      "source_sha256": "36b2abc5f86c68c065eb4415ea08accfc2e71ebd9cf28b4d387d4822a811db37",
+      "copy_sha256": "36b2abc5f86c68c065eb4415ea08accfc2e71ebd9cf28b4d387d4822a811db37",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/morocco.json",
+      "source_sha256": "c7fa88a0a72a4368bf1e7da3bbb719306c72cd743525e4dd7b0ba435248c2a4e",
+      "copy_sha256": "c7fa88a0a72a4368bf1e7da3bbb719306c72cd743525e4dd7b0ba435248c2a4e",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/napoli.json",
+      "source_sha256": "9e982a34d534e1e2fc00b93562da552cd5700ebf09257eff07a69e8eb77e1d33",
+      "copy_sha256": "9e982a34d534e1e2fc00b93562da552cd5700ebf09257eff07a69e8eb77e1d33",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/netherlands.json",
+      "source_sha256": "629f8348a351fa06d30c5df6490df3889e40511a46858b7f587ff9687239d56e",
+      "copy_sha256": "629f8348a351fa06d30c5df6490df3889e40511a46858b7f587ff9687239d56e",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/newcastle_united.json",
+      "source_sha256": "6e92d09c2dd50d9ba3fbe85a4e7e4d5675d8beb76500b5e27dab77456b2deca4",
+      "copy_sha256": "6e92d09c2dd50d9ba3fbe85a4e7e4d5675d8beb76500b5e27dab77456b2deca4",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/norway.json",
+      "source_sha256": "a002f4c0698eceaa5a5aaf2125a0013295e05a6fd38ee2df1a96185cdf1b0eea",
+      "copy_sha256": "a002f4c0698eceaa5a5aaf2125a0013295e05a6fd38ee2df1a96185cdf1b0eea",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/nottingham_forest.json",
+      "source_sha256": "34f0f1b52a2e8d7245fb9a334f9ba07f21a223f1ccc3f83b69e975f9e31e7fa3",
+      "copy_sha256": "34f0f1b52a2e8d7245fb9a334f9ba07f21a223f1ccc3f83b69e975f9e31e7fa3",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/ogc_nice.json",
+      "source_sha256": "9a254ee9328cf8e73a00c63ef8e067e03410ef433106a08fbfe594872919f2e4",
+      "copy_sha256": "9a254ee9328cf8e73a00c63ef8e067e03410ef433106a08fbfe594872919f2e4",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/olympique_lyon.json",
+      "source_sha256": "9ee962d93c1bf5cdb4a495d551db5cb6195bc456214e6e0ad4fcdab2d75be1c5",
+      "copy_sha256": "9ee962d93c1bf5cdb4a495d551db5cb6195bc456214e6e0ad4fcdab2d75be1c5",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/olympique_marseille.json",
+      "source_sha256": "d0d7a58674f7ec908d1757643bb3188b3119d23f8c94cfe694500bcec7e472ce",
+      "copy_sha256": "d0d7a58674f7ec908d1757643bb3188b3119d23f8c94cfe694500bcec7e472ce",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/osasuna.json",
+      "source_sha256": "5a6ddbfc104ec4f2d15f000a3abe6272b242c60342e708083ad34df0afd74a76",
+      "copy_sha256": "5a6ddbfc104ec4f2d15f000a3abe6272b242c60342e708083ad34df0afd74a76",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/paderborn.json",
+      "source_sha256": "da987935962ff53c589c73aa68fa5395ff371a981bf8d82aeeb281f8d87c23b5",
+      "copy_sha256": "da987935962ff53c589c73aa68fa5395ff371a981bf8d82aeeb281f8d87c23b5",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/parma.json",
+      "source_sha256": "2b003f0c45709006b7ac3a1b9f3ae7ea5119a7946b7cc8ea844dda461ecaa975",
+      "copy_sha256": "2b003f0c45709006b7ac3a1b9f3ae7ea5119a7946b7cc8ea844dda461ecaa975",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/porto.json",
+      "source_sha256": "62f907de30050c4aa59a1005b36322dcbd6a27a293ea5250e1aac7e4ca35a46f",
+      "copy_sha256": "62f907de30050c4aa59a1005b36322dcbd6a27a293ea5250e1aac7e4ca35a46f",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/portugal.json",
+      "source_sha256": "e0041c39112857001b85f1264aafd7c736d18e26f6add8985ae3ecd7bc552e07",
+      "copy_sha256": "e0041c39112857001b85f1264aafd7c736d18e26f6add8985ae3ecd7bc552e07",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/psg.json",
+      "source_sha256": "322d01a7f389d30be160a3c8d6c21694b8b441b31a3c7ad61b44ecb779f6a54e",
+      "copy_sha256": "322d01a7f389d30be160a3c8d6c21694b8b441b31a3c7ad61b44ecb779f6a54e",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/racing_santander.json",
+      "source_sha256": "cfc00fd19d02675de95b306b3ea615a8eccc100205501e8fed9ddafa5c3fc1f3",
+      "copy_sha256": "cfc00fd19d02675de95b306b3ea615a8eccc100205501e8fed9ddafa5c3fc1f3",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/rayo_vallecano.json",
+      "source_sha256": "f3a2f8bf76907b65f6037ef03cd0fc7f11e54b98b34fbfc0a7ad30e06be00194",
+      "copy_sha256": "f3a2f8bf76907b65f6037ef03cd0fc7f11e54b98b34fbfc0a7ad30e06be00194",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/rb_leipzig.json",
+      "source_sha256": "b4ffbcfc241d2e8a897eb8e1e9233db74afa7ac527b3310b36bc146e97bdb829",
+      "copy_sha256": "b4ffbcfc241d2e8a897eb8e1e9233db74afa7ac527b3310b36bc146e97bdb829",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/real_betis.json",
+      "source_sha256": "a49e4e7e4ef55b7b724021d392b6c68f6f906e3c5d29408abf268f468c877f23",
+      "copy_sha256": "a49e4e7e4ef55b7b724021d392b6c68f6f906e3c5d29408abf268f468c877f23",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/real_madrid.json",
+      "source_sha256": "e0734f3bdd4bd4c6a9eb7fdfa1487d080c089891f1ab302b439653397d5ce222",
+      "copy_sha256": "e0734f3bdd4bd4c6a9eb7fdfa1487d080c089891f1ab302b439653397d5ce222",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/real_sociedad.json",
+      "source_sha256": "4ba2ebe1fea09e41a8a3bede2dc9c3675c5c17111365301d799e36af9f3392a1",
+      "copy_sha256": "4ba2ebe1fea09e41a8a3bede2dc9c3675c5c17111365301d799e36af9f3392a1",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/roma.json",
+      "source_sha256": "a30a13b1b8cd3bfb28e6aa2d7180878656223ed7e72c5e30a09c83ba16875e2a",
+      "copy_sha256": "a30a13b1b8cd3bfb28e6aa2d7180878656223ed7e72c5e30a09c83ba16875e2a",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/sassuolo.json",
+      "source_sha256": "d7cd483614c2a48337ae6ec3ac06fb1ca4a9118b40cd4da9c7f9f1583f0a40bf",
+      "copy_sha256": "d7cd483614c2a48337ae6ec3ac06fb1ca4a9118b40cd4da9c7f9f1583f0a40bf",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/schalke_04.json",
+      "source_sha256": "54b110b637051170c8b32da6d59ff776bb494c9147d70ee0ef00aa09b2307005",
+      "copy_sha256": "54b110b637051170c8b32da6d59ff776bb494c9147d70ee0ef00aa09b2307005",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/senegal.json",
+      "source_sha256": "c320c607878c13dbe858e224cf5e13e5944398ce897bfd13a586e76ca8869c13",
+      "copy_sha256": "c320c607878c13dbe858e224cf5e13e5944398ce897bfd13a586e76ca8869c13",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/sevilla.json",
+      "source_sha256": "c79451eff9d8a51c5492682223d2227f85dac7c55f02617f831fae4284a88dfd",
+      "copy_sha256": "c79451eff9d8a51c5492682223d2227f85dac7c55f02617f831fae4284a88dfd",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/spain.json",
+      "source_sha256": "b53da1bd6e0e77532d7b7c582bb6e5af9b0681e43b09e98dcb36afe2de369cf0",
+      "copy_sha256": "b53da1bd6e0e77532d7b7c582bb6e5af9b0681e43b09e98dcb36afe2de369cf0",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/stade_brest_29.json",
+      "source_sha256": "5d168468a296cad34716e5f572dcf17aa3ece50580438c834a127a092384ac4d",
+      "copy_sha256": "5d168468a296cad34716e5f572dcf17aa3ece50580438c834a127a092384ac4d",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/stade_rennais.json",
+      "source_sha256": "95b9f18f5c8323a99f2e543cc2e7b17d9d3e0c8fd3449304e2bd3387bee625c2",
+      "copy_sha256": "95b9f18f5c8323a99f2e543cc2e7b17d9d3e0c8fd3449304e2bd3387bee625c2",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/strasbourg_alsace.json",
+      "source_sha256": "8721be0c49c832f5a7d7d55bfa175ecfb85438c52041ea2602298a9b827b1bbc",
+      "copy_sha256": "8721be0c49c832f5a7d7d55bfa175ecfb85438c52041ea2602298a9b827b1bbc",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/sunderland.json",
+      "source_sha256": "9eaa9c763d18453024fb06b11a0db72a97ac7977b131ddd440efcce406750b6e",
+      "copy_sha256": "9eaa9c763d18453024fb06b11a0db72a97ac7977b131ddd440efcce406750b6e",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/sv_elversberg.json",
+      "source_sha256": "8505484719e04c3ffb8f9082aa71d1b7b45422985daee40e6d83220934bdb4c6",
+      "copy_sha256": "8505484719e04c3ffb8f9082aa71d1b7b45422985daee40e6d83220934bdb4c6",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/switzerland.json",
+      "source_sha256": "04615b53eb55510096a5c992017ce66b71c1cfd7f2e4d124a4ffdbdf8af85118",
+      "copy_sha256": "04615b53eb55510096a5c992017ce66b71c1cfd7f2e4d124a4ffdbdf8af85118",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/torino.json",
+      "source_sha256": "d829b510e1917e501da373a23056a17795bcceb0908a96ec8772072e3c09699b",
+      "copy_sha256": "d829b510e1917e501da373a23056a17795bcceb0908a96ec8772072e3c09699b",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/tottenham_hotspur.json",
+      "source_sha256": "71e851af8a5c251e85c66d52b8623be9383d6b3e2c5411340aeb3f0a9a781234",
+      "copy_sha256": "71e851af8a5c251e85c66d52b8623be9383d6b3e2c5411340aeb3f0a9a781234",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/toulouse.json",
+      "source_sha256": "901210ae39a2c3b29c8fa70a735256c1f8dbfad2ad79f6b659eb98b84d786d7c",
+      "copy_sha256": "901210ae39a2c3b29c8fa70a735256c1f8dbfad2ad79f6b659eb98b84d786d7c",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/tsg_hoffenheim.json",
+      "source_sha256": "868a232bc8f316a7374bdccdc6bd0f665ff9fcd9963dd6cc454d09ea9c53183e",
+      "copy_sha256": "868a232bc8f316a7374bdccdc6bd0f665ff9fcd9963dd6cc454d09ea9c53183e",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/udinese.json",
+      "source_sha256": "0eb93ec14d985af8aa9644261038f90c1efdaaaff20b65c1eda84ce4485e54ad",
+      "copy_sha256": "0eb93ec14d985af8aa9644261038f90c1efdaaaff20b65c1eda84ce4485e54ad",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/union_berlin.json",
+      "source_sha256": "4411cf8e5db6fa4a7b17bde29157e8f94fe0f8aea05c0a74730d0b7f0398a8cc",
+      "copy_sha256": "4411cf8e5db6fa4a7b17bde29157e8f94fe0f8aea05c0a74730d0b7f0398a8cc",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/uruguay.json",
+      "source_sha256": "89d343a396ec328eccc649be31f6c6a21b797653dddb9a9039ebf80993f2eb27",
+      "copy_sha256": "89d343a396ec328eccc649be31f6c6a21b797653dddb9a9039ebf80993f2eb27",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/usa.json",
+      "source_sha256": "3e673cc814daac0216c365a62ec58067d35ebc4537b145d95a88ffe0b0874402",
+      "copy_sha256": "3e673cc814daac0216c365a62ec58067d35ebc4537b145d95a88ffe0b0874402",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/valencia.json",
+      "source_sha256": "f149beeb37abb47ec64ccdad1f4e4e8c1789eaea9f59b330f33583bf74337f8a",
+      "copy_sha256": "f149beeb37abb47ec64ccdad1f4e4e8c1789eaea9f59b330f33583bf74337f8a",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/venezia.json",
+      "source_sha256": "76d953076bbdc6a1862bc280248197475ec4147d0adebaa53c101ae4eb92fa9b",
+      "copy_sha256": "76d953076bbdc6a1862bc280248197475ec4147d0adebaa53c101ae4eb92fa9b",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/vfb_stuttgart.json",
+      "source_sha256": "f14d9fb55d7870ea9bb674689549aa0d8eb6e723e70d079bee98e2d3813466c0",
+      "copy_sha256": "f14d9fb55d7870ea9bb674689549aa0d8eb6e723e70d079bee98e2d3813466c0",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/villarreal.json",
+      "source_sha256": "d43e5a4085f8c4b145d3f97ceed9b557a689db9cb2c65a831215f414be8abc42",
+      "copy_sha256": "d43e5a4085f8c4b145d3f97ceed9b557a689db9cb2c65a831215f414be8abc42",
+      "unchanged": true
+    },
+    {
+      "path": "data/rosters/werder_bremen.json",
+      "source_sha256": "d89cd501fc1ddb559702b06b0ce979fd03dcf9b4c4cee5233cdfb13635daf4fe",
+      "copy_sha256": "d89cd501fc1ddb559702b06b0ce979fd03dcf9b4c4cee5233cdfb13635daf4fe",
+      "unchanged": true
+    },
+    {
+      "path": "docs/ACCURACY.md",
+      "source_sha256": "66a24c490aadb913c6e87e0d8cd515617e8ffbbaa76b30b9165573d231f80029",
+      "copy_sha256": "66a24c490aadb913c6e87e0d8cd515617e8ffbbaa76b30b9165573d231f80029",
+      "unchanged": true
+    },
+    {
+      "path": "docs/HOW_TO_CHANGE_THINGS.md",
+      "source_sha256": "1569cc45a4fd9052a0434007248754180814dbe91cfadf7d2c421c122946b374",
+      "copy_sha256": "1569cc45a4fd9052a0434007248754180814dbe91cfadf7d2c421c122946b374",
+      "unchanged": true
+    },
+    {
+      "path": "docs/TECHNICAL_GUIDE.md",
+      "source_sha256": "f53a75adbfc5d82f67d046563920af155ebca01d0bfac243c7fc214b1817f8fc",
+      "copy_sha256": "f53a75adbfc5d82f67d046563920af155ebca01d0bfac243c7fc214b1817f8fc",
+      "unchanged": true
+    },
+    {
+      "path": "event_detector.py",
+      "source_sha256": "28bd57fc009262109f8058f1d7001d1b67e8366133468291398c66b1e939bdaf",
+      "copy_sha256": "28bd57fc009262109f8058f1d7001d1b67e8366133468291398c66b1e939bdaf",
+      "unchanged": true,
+      "definitions": [
+        "EventModel",
+        "EventDetector",
+        "__init__",
+        "forward",
+        "__init__",
+        "preprocess_frame",
+        "predict"
+      ]
+    },
+    {
+      "path": "event_logic.py",
+      "source_sha256": "69418654669ffd6432c38ba952865693e2baa2bc8f277712d8a77efeb7181ce4",
+      "copy_sha256": "69418654669ffd6432c38ba952865693e2baa2bc8f277712d8a77efeb7181ce4",
+      "unchanged": true,
+      "definitions": [
+        "EventLogic",
+        "__init__",
+        "update",
+        "_confirm",
+        "_recent_shot",
+        "_foul_condition",
+        "generate_summary"
+      ]
+    },
+    {
+      "path": "feature_flags.py",
+      "source_sha256": "e50005a5d7911039fdf29456f4a5a8fbc0a865e15b1e5e7367b7855a6bbb6774",
+      "copy_sha256": "e50005a5d7911039fdf29456f4a5a8fbc0a865e15b1e5e7367b7855a6bbb6774",
+      "unchanged": true,
+      "definitions": [
+        "Feature",
+        "_as_bool",
+        "_read_file",
+        "load_feature_details",
+        "load_features",
+        "visible_event_types"
+      ]
+    },
+    {
+      "path": "features.yaml",
+      "source_sha256": "d6bc0b858b194941075c436fee53f31ec899d95feddf2f787a691ef379eacf69",
+      "copy_sha256": "d6bc0b858b194941075c436fee53f31ec899d95feddf2f787a691ef379eacf69",
+      "unchanged": true
+    },
+    {
+      "path": "highlights/__init__.py",
+      "source_sha256": "91e496f5bb59b89179bc238798de955661d8566e03db8531a7990d0f7e9a6809",
+      "copy_sha256": "91e496f5bb59b89179bc238798de955661d8566e03db8531a7990d0f7e9a6809",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "highlights/encoder.py",
+      "source_sha256": "e7fbec9f7fecc8010539b073705c1843f37633c75bbc4fac5398b2fdb63fa554",
+      "copy_sha256": "e7fbec9f7fecc8010539b073705c1843f37633c75bbc4fac5398b2fdb63fa554",
+      "unchanged": true,
+      "definitions": [
+        "ffmpeg_binary",
+        "ffprobe_binary",
+        "SourceInfo",
+        "probe",
+        "target_bitrate",
+        "_run",
+        "cut_clip",
+        "concat_clips",
+        "open_mp4_writer"
+      ]
+    },
+    {
+      "path": "highlights/export.py",
+      "source_sha256": "5c3efe12b4ceb4b0cc18aba3878c492685c3ce3a2dc9ba490396caeb6b6c8037",
+      "copy_sha256": "5c3efe12b4ceb4b0cc18aba3878c492685c3ce3a2dc9ba490396caeb6b6c8037",
+      "unchanged": true,
+      "definitions": [
+        "_cut_with_opencv",
+        "export_highlights",
+        "clips_from_events"
+      ]
+    },
+    {
+      "path": "highlights/segments.py",
+      "source_sha256": "8a8c51cee980aee10cf9ffb7f192793fb12aab87990c938cfaa712a8545d8016",
+      "copy_sha256": "8a8c51cee980aee10cf9ffb7f192793fb12aab87990c938cfaa712a8545d8016",
+      "unchanged": true,
+      "definitions": [
+        "_priority",
+        "ClipPlan",
+        "shot_starts",
+        "shot_ends",
+        "_latest_in",
+        "_earliest_in",
+        "_fit",
+        "event_window",
+        "_free_piece",
+        "plan_clips",
+        "add",
+        "primary_type",
+        "frame_count",
+        "frames"
+      ]
+    },
+    {
+      "path": "identity/__init__.py",
+      "source_sha256": "76d2971e66fd82ab5ddc07fe452dc48cafabe5c71cbd60f56f1a172cc8967c6b",
+      "copy_sha256": "76d2971e66fd82ab5ddc07fe452dc48cafabe5c71cbd60f56f1a172cc8967c6b",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "identity/embedder.py",
+      "source_sha256": "96305814b267d369cc015f347bbddf64f18ef4beadef80451eeb7b257686c0b5",
+      "copy_sha256": "96305814b267d369cc015f347bbddf64f18ef4beadef80451eeb7b257686c0b5",
+      "unchanged": true,
+      "definitions": [
+        "body_crop",
+        "crop_quality",
+        "augment",
+        "ReidEmbedder",
+        "__init__",
+        "load",
+        "_prepare",
+        "embed"
+      ]
+    },
+    {
+      "path": "identity/enroll.py",
+      "source_sha256": "3bf73dc9d51d2868bff8ddefefa0efe7e2669bb3e5eba5701ee42e83d223a71f",
+      "copy_sha256": "3bf73dc9d51d2868bff8ddefefa0efe7e2669bb3e5eba5701ee42e83d223a71f",
+      "unchanged": true,
+      "definitions": [
+        "largest_person_crop",
+        "crops_from_images"
+      ]
+    },
+    {
+      "path": "identity/gallery.py",
+      "source_sha256": "3157a574ef8ac422bfc769b5946977b9c0f4bfb1ef09e4889d50375a389b672b",
+      "copy_sha256": "3157a574ef8ac422bfc769b5946977b9c0f4bfb1ef09e4889d50375a389b672b",
+      "unchanged": true,
+      "definitions": [
+        "team_key",
+        "TeamPrototypes",
+        "PlayerGallery",
+        "member_probabilities",
+        "best_similarity",
+        "__init__",
+        "player_dir",
+        "list_images",
+        "enroll",
+        "remove_image",
+        "members",
+        "team_prototypes",
+        "_cached_embeddings"
+      ]
+    },
+    {
+      "path": "identity/osnet.py",
+      "source_sha256": "8b820a786db42308b43e12db30a127e1c8171483d90ef73f8fcf562e0ce74839",
+      "copy_sha256": "8b820a786db42308b43e12db30a127e1c8171483d90ef73f8fcf562e0ce74839",
+      "unchanged": true,
+      "definitions": [
+        "_ConvLayer",
+        "_Conv1x1",
+        "_Conv1x1Linear",
+        "_LightConv3x3",
+        "_ChannelGate",
+        "_OSBlock",
+        "_make_layer",
+        "OSNet",
+        "load_osnet",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward"
+      ]
+    },
+    {
+      "path": "identity/posterior.py",
+      "source_sha256": "016db1bd2580474b7f5f83746b95aad37e5ce4d45e0c244665a1b0789ec6eb48",
+      "copy_sha256": "016db1bd2580474b7f5f83746b95aad37e5ce4d45e0c244665a1b0789ec6eb48",
+      "unchanged": true,
+      "definitions": [
+        "_Candidate",
+        "_Track",
+        "IdentityTracker",
+        "mean_embedding",
+        "probabilities",
+        "__init__",
+        "_track",
+        "appearance_loglik",
+        "observe",
+        "add_appearance",
+        "add_number_read",
+        "add_name_evidence",
+        "_apply_role",
+        "end_scene",
+        "_link_to_ended",
+        "_find",
+        "resolve",
+        "name_for",
+        "summary"
+      ]
+    },
+    {
+      "path": "input_videos/put_input_video_here.txt",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "input_videos/test.mp4",
+      "source_sha256": "d4d509478209e5374776af7b768d0fe90a369680bf8aea2a8e1a8036a405de86",
+      "copy_sha256": "d4d509478209e5374776af7b768d0fe90a369680bf8aea2a8e1a8036a405de86",
+      "unchanged": true
+    },
+    {
+      "path": "main.py",
+      "source_sha256": "64543f9406ce513857a7a0b45d135d82e3da627e2a96d516d091583841c9c8ab",
+      "copy_sha256": "64543f9406ce513857a7a0b45d135d82e3da627e2a96d516d091583841c9c8ab",
+      "unchanged": true,
+      "definitions": [
+        "build_parser",
+        "_optional_model",
+        "_drop_model_goals_near_pitch_goals",
+        "_drop_model_fouls_near_track_fouls",
+        "_save_scorer_image",
+        "_calibrate_teams",
+        "_assign_teams",
+        "_team_squads",
+        "_first_choice_keeper",
+        "_attach_pass_assisters",
+        "_role_record",
+        "_merge_role",
+        "_team_from_scoreboard",
+        "_correct_goal_team",
+        "_commentary_goal_roles",
+        "_apply_commentary",
+        "_name_keepers",
+        "_transcribe_commentary",
+        "_build_identity_tracker",
+        "_apply_identity",
+        "_record_ball_possession",
+        "_draw_team_labels",
+        "_frame_tracks",
+        "_resolve_identities",
+        "_roster_name",
+        "_back_caption_with_shared_name",
+        "_improve_goal_scorers",
+        "_actor_label",
+        "describe_event",
+        "final_score_by_team",
+        "_unname",
+        "apply_name_switches",
+        "goal_output_events",
+        "should_calibrate_teams",
+        "process_video",
+        "main",
+        "update_scenes",
+        "process_batch",
+        "resolution_order"
+      ]
+    },
+    {
+      "path": "match_config.py",
+      "source_sha256": "41de299b49b2328b5938f4a946bbf59390afff578db704e78381f08210560baa",
+      "copy_sha256": "41de299b49b2328b5938f4a946bbf59390afff578db704e78381f08210560baa",
+      "unchanged": true,
+      "definitions": [
+        "parse_hex_color",
+        "TeamConfig",
+        "MatchConfig",
+        "__post_init__",
+        "primary_color_bgr",
+        "from_user_input",
+        "from_detected_colors",
+        "teams"
+      ]
+    },
+    {
+      "path": "models/best.pt",
+      "source_sha256": "7f1b9039150b7a2825d54b4e91006350e3d4ee81491f949967d46c69a65ca009",
+      "copy_sha256": "7f1b9039150b7a2825d54b4e91006350e3d4ee81491f949967d46c69a65ca009",
+      "unchanged": true
+    },
+    {
+      "path": "models/final_model_80.pth",
+      "source_sha256": "d503e1e71153ac27d44e12697474b3281389587ebebf789beee38f5f287bb311",
+      "copy_sha256": "d503e1e71153ac27d44e12697474b3281389587ebebf789beee38f5f287bb311",
+      "unchanged": true
+    },
+    {
+      "path": "models/put_models_here.txt",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true
+    },
+    {
+      "path": "output_videos/cropped_image.jpg",
+      "source_sha256": "ff0cef53c4f8511c2c0b14ad2539471a4342876f57005cd1f96f4beeb573cf5c",
+      "copy_sha256": "ff0cef53c4f8511c2c0b14ad2539471a4342876f57005cd1f96f4beeb573cf5c",
+      "unchanged": true
+    },
+    {
+      "path": "output_videos/screenshot.png",
+      "source_sha256": "08c24e5ea523c469f8388f6ce1de5413dc3acfb2b74f8078d8e925fa0174cd41",
+      "copy_sha256": "08c24e5ea523c469f8388f6ce1de5413dc3acfb2b74f8078d8e925fa0174cd41",
+      "unchanged": true
+    },
+    {
+      "path": "output_videos/ui-desktop.png",
+      "source_sha256": "5bc3b1be0f5d4ed2ee66b810b8c880829648fa36d8c58e281ca44723f82d8e82",
+      "copy_sha256": "5bc3b1be0f5d4ed2ee66b810b8c880829648fa36d8c58e281ca44723f82d8e82",
+      "unchanged": true
+    },
+    {
+      "path": "output_videos/ui-mobile.png",
+      "source_sha256": "c0ae371ec5dbbdb05f1b6b310b74ec1f5afb5bde066139c0cfbec3559559d964",
+      "copy_sha256": "c0ae371ec5dbbdb05f1b6b310b74ec1f5afb5bde066139c0cfbec3559559d964",
+      "unchanged": true
+    },
+    {
+      "path": "pipeline_config.py",
+      "source_sha256": "ce29b77e5ae001d2cc9ce7a3f2058844efcf07c2d7d24c0563dca01ca40e79d4",
+      "copy_sha256": "ce29b77e5ae001d2cc9ce7a3f2058844efcf07c2d7d24c0563dca01ca40e79d4",
+      "unchanged": true,
+      "definitions": [
+        "PipelineConfig",
+        "scheduled_frames",
+        "PipelineMetrics",
+        "short_clip",
+        "analysis_fps",
+        "detector_size",
+        "add_time",
+        "increment",
+        "timer",
+        "summary",
+        "_Timer",
+        "__enter__",
+        "__exit__"
+      ]
+    },
+    {
+      "path": "pitch/__init__.py",
+      "source_sha256": "64f8c3dcb3bf5cb1f99a3bfcd6859cdf2a6390162f073c342e9168195af7c5d9",
+      "copy_sha256": "64f8c3dcb3bf5cb1f99a3bfcd6859cdf2a6390162f073c342e9168195af7c5d9",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "pitch/calibration.py",
+      "source_sha256": "fe442e5495186baba19eb6979d31399df3c8bbcc1d401c6a5d0b5217b3629ca1",
+      "copy_sha256": "fe442e5495186baba19eb6979d31399df3c8bbcc1d401c6a5d0b5217b3629ca1",
+      "unchanged": true,
+      "definitions": [
+        "PitchCalibration",
+        "fit_calibration",
+        "PitchCalibrator",
+        "to_pitch",
+        "to_image",
+        "__init__",
+        "_keypoints",
+        "update_from_keypoints",
+        "reset",
+        "valid_for",
+        "update",
+        "summary"
+      ]
+    },
+    {
+      "path": "pitch/layout.py",
+      "source_sha256": "a81e26a22cca3e979d4a3da45ccb080b264d9e7d60bda64a40dd0087d046c4f2",
+      "copy_sha256": "a81e26a22cca3e979d4a3da45ccb080b264d9e7d60bda64a40dd0087d046c4f2",
+      "unchanged": true,
+      "definitions": [
+        "end_of",
+        "goal_centre",
+        "penalty_spot",
+        "in_penalty_box",
+        "in_wide_channel",
+        "attacking_third",
+        "in_goal",
+        "within_pitch",
+        "distance"
+      ]
+    },
+    {
+      "path": "player_ball_assigner/__init__.py",
+      "source_sha256": "6087f3f3d4dc6a7dff921ff573f0e8775eb3d050c2c292048d4bc0b4203f3a7c",
+      "copy_sha256": "6087f3f3d4dc6a7dff921ff573f0e8775eb3d050c2c292048d4bc0b4203f3a7c",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "player_ball_assigner/player_ball_assigner.py",
+      "source_sha256": "8cc0cedee8e0bcc87f4f7b9e3df3926603918579371efe28e069a93f7860acd0",
+      "copy_sha256": "8cc0cedee8e0bcc87f4f7b9e3df3926603918579371efe28e069a93f7860acd0",
+      "unchanged": true,
+      "definitions": [
+        "PlayerBallAssigner",
+        "__init__",
+        "reach_for",
+        "assign_ball_to_player"
+      ]
+    },
+    {
+      "path": "requirements.txt",
+      "source_sha256": "8c333eef05c264c28ce45f612b89223f8e47d93585eef21aeb416289f4666392",
+      "copy_sha256": "bf5e11fb32211756af9ec79911a537c22df691751ef669c79e0d3fef75b51faa",
+      "unchanged": false
+    },
+    {
+      "path": "scene/__init__.py",
+      "source_sha256": "9359507b228f6ae6da430f2af1d0051d4fe2663cd93ff9dc952612857ffeda9d",
+      "copy_sha256": "9359507b228f6ae6da430f2af1d0051d4fe2663cd93ff9dc952612857ffeda9d",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "scene/cuts.py",
+      "source_sha256": "f349e499789b61b8646ec76ede54aeaca80e2d19e53885d30656b2221c654269",
+      "copy_sha256": "f349e499789b61b8646ec76ede54aeaca80e2d19e53885d30656b2221c654269",
+      "unchanged": true,
+      "definitions": [
+        "SceneBoundary",
+        "frame_signature",
+        "_distance",
+        "find_boundaries",
+        "detect_scene_boundaries",
+        "SceneTimeline",
+        "__init__",
+        "in_transition",
+        "starts_scene",
+        "latest_start_at_or_before",
+        "describe"
+      ]
+    },
+    {
+      "path": "scoreboard/__init__.py",
+      "source_sha256": "ed967432c5248a01f1660293b4425864884244e88869be6020dadf66dc6b933a",
+      "copy_sha256": "ed967432c5248a01f1660293b4425864884244e88869be6020dadf66dc6b933a",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "scoreboard/attribution.py",
+      "source_sha256": "31f1dd5ae5e25a6d3a10de50db10501c44a911a55d3fcd4390ada91e92721eee",
+      "copy_sha256": "31f1dd5ae5e25a6d3a10de50db10501c44a911a55d3fcd4390ada91e92721eee",
+      "unchanged": true,
+      "definitions": [
+        "_window",
+        "merge_board_goals",
+        "_score_line",
+        "_team_of",
+        "_shooter",
+        "_confidently_other",
+        "attribute_goals",
+        "in_window",
+        "free"
+      ]
+    },
+    {
+      "path": "scoreboard/parser.py",
+      "source_sha256": "0f64401e5a3cfb20a8ee1a9a7a4c73d04e38d64c81420718f7810086ef81a87e",
+      "copy_sha256": "0f64401e5a3cfb20a8ee1a9a7a4c73d04e38d64c81420718f7810086ef81a87e",
+      "unchanged": true,
+      "definitions": [
+        "Token",
+        "ScoreReading",
+        "_edit_distance",
+        "as_code",
+        "as_score_text",
+        "_union",
+        "_screen_order",
+        "find_codes",
+        "parse_one_line",
+        "_assign",
+        "parse_tokens",
+        "cx",
+        "cy",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "path": "scoreboard/reader.py",
+      "source_sha256": "88a13e186d0b2552cfce0502bc95b9a0718b49c08d678cceac22ec8aeed6166b",
+      "copy_sha256": "88a13e186d0b2552cfce0502bc95b9a0718b49c08d678cceac22ec8aeed6166b",
+      "unchanged": true,
+      "definitions": [
+        "paddle_ocr_fn",
+        "upscale_for",
+        "ScoreGoal",
+        "ScoreTracker",
+        "ScoreboardReader",
+        "run",
+        "observe",
+        "_accept",
+        "__init__",
+        "_tokens",
+        "_log_rejected_tokens",
+        "_scan",
+        "_snap",
+        "_read_region",
+        "_lock",
+        "trigger_burst",
+        "update",
+        "active",
+        "summary"
+      ]
+    },
+    {
+      "path": "scoreboard/teams.py",
+      "source_sha256": "a90dd24525cd1efb92380af13c115a5954ae596e1605cac45b4c78d958a59110",
+      "copy_sha256": "a90dd24525cd1efb92380af13c115a5954ae596e1605cac45b4c78d958a59110",
+      "unchanged": true,
+      "definitions": [
+        "_codes_in",
+        "expected_codes_for",
+        "code_spells_name",
+        "map_codes_to_teams",
+        "parse_code_option",
+        "combined_expected"
+      ]
+    },
+    {
+      "path": "scorer_identifier/__init__.py",
+      "source_sha256": "e379505da3cf85b5e48199afb7e77e8ecfc2b1897bdd4d8e0d4ae64000dcbe2c",
+      "copy_sha256": "e379505da3cf85b5e48199afb7e77e8ecfc2b1897bdd4d8e0d4ae64000dcbe2c",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "scorer_identifier/goal_scorer.py",
+      "source_sha256": "d95427a712e569775384042669e73b0a1fd7ab02e70390748c64f233d2b723d5",
+      "copy_sha256": "d95427a712e569775384042669e73b0a1fd7ab02e70390748c64f233d2b723d5",
+      "unchanged": true,
+      "definitions": [
+        "ScorerCandidate",
+        "_normalise_team",
+        "_load_squads",
+        "squad_for",
+        "_plain_words",
+        "_name_tokens",
+        "_distinctive_tokens",
+        "_word_matches",
+        "match_caption",
+        "match_caption_teams",
+        "_caption_regions",
+        "read_caption_candidates",
+        "celebration_candidates",
+        "live_candidate",
+        "fuse_scorer",
+        "label"
+      ]
+    },
+    {
+      "path": "scorer_identifier/identity.py",
+      "source_sha256": "8d8e6a1dc5c9f393b63e969eb33332d0f4a8b4991ae0f2402f917bcb394dbd41",
+      "copy_sha256": "8d8e6a1dc5c9f393b63e969eb33332d0f4a8b4991ae0f2402f917bcb394dbd41",
+      "unchanged": true,
+      "definitions": [
+        "PlayerIdentity",
+        "PlayerIdentityStore",
+        "PossessionSample",
+        "PossessionHistory",
+        "min_readable_box_height",
+        "ScorerIdentifier",
+        "format_goal_event",
+        "snapshot",
+        "__init__",
+        "_crop_jersey_region",
+        "_rear_facing_score",
+        "_crop_quality",
+        "update_player",
+        "update_frame",
+        "get",
+        "__init__",
+        "record",
+        "select_scorer",
+        "__init__",
+        "observe_players",
+        "record_possession",
+        "identify_goal",
+        "identify_track",
+        "identify_participants",
+        "_apply_read_result"
+      ]
+    },
+    {
+      "path": "scorer_identifier/jersey_reader.py",
+      "source_sha256": "33da0388c6dbd8cf353396900f133d5de4314937251b8eff6371eeeaff62b410",
+      "copy_sha256": "33da0388c6dbd8cf353396900f133d5de4314937251b8eff6371eeeaff62b410",
+      "unchanged": true,
+      "definitions": [
+        "TrackedCrop",
+        "OcrCandidate",
+        "IdentityReadResult",
+        "JerseyReader",
+        "__init__",
+        "_ensure_engine",
+        "_enhance_crop",
+        "_run_ocr",
+        "_extract_text_confidence",
+        "_candidate_values",
+        "_choose_consensus",
+        "fuse_candidates",
+        "read",
+        "read_variant"
+      ]
+    },
+    {
+      "path": "scripts/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "scripts/enroll_player.py",
+      "source_sha256": "5a2680587ba04e7b571c1c49ce466624a1617b627c05f3831ce6939122beb0fb",
+      "copy_sha256": "5a2680587ba04e7b571c1c49ce466624a1617b627c05f3831ce6939122beb0fb",
+      "unchanged": true,
+      "definitions": [
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/eval_events.py",
+      "source_sha256": "7099dc0efcc2e91b245c8de4942110cd00c4e8246e52a8194c3203dd18ce23a6",
+      "copy_sha256": "7099dc0efcc2e91b245c8de4942110cd00c4e8246e52a8194c3203dd18ce23a6",
+      "unchanged": true,
+      "definitions": [
+        "_fold",
+        "same_player",
+        "_named",
+        "_fps",
+        "video_path",
+        "run_clip",
+        "score_clip",
+        "_pct",
+        "totals",
+        "report",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/eval_spotting.py",
+      "source_sha256": "e636e24cebca54fb6c9d5ff97b98a1a79f0e69f536fb45b15b40398ad97aa0df",
+      "copy_sha256": "e636e24cebca54fb6c9d5ff97b98a1a79f0e69f536fb45b15b40398ad97aa0df",
+      "unchanged": true,
+      "definitions": [
+        "spot_clip",
+        "report",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/import_squads.py",
+      "source_sha256": "07ece84f3976b7c8a15d9565937c92944f75d003273c4acb821541e8da54cdbe",
+      "copy_sha256": "07ece84f3976b7c8a15d9565937c92944f75d003273c4acb821541e8da54cdbe",
+      "unchanged": true,
+      "definitions": [
+        "_existing_rosters",
+        "_slug",
+        "main"
+      ]
+    },
+    {
+      "path": "scripts/seed_roster.py",
+      "source_sha256": "70ba18d9f726613c3b31870356434507009ed0b022db25e18adce7ad4c9bdb8d",
+      "copy_sha256": "70ba18d9f726613c3b31870356434507009ed0b022db25e18adce7ad4c9bdb8d",
+      "unchanged": true,
+      "definitions": [
+        "_report",
+        "_print_summary",
+        "main"
+      ]
+    },
+    {
+      "path": "spotting/__init__.py",
+      "source_sha256": "304fe39737a3134dbf342941850d390d2130fa8f8ca27821dd986db9436f3025",
+      "copy_sha256": "304fe39737a3134dbf342941850d390d2130fa8f8ca27821dd986db9436f3025",
+      "unchanged": true,
+      "definitions": [
+        "SpottingBundle",
+        "load_spotting_bundle"
+      ]
+    },
+    {
+      "path": "spotting/fusion.py",
+      "source_sha256": "e20bf0526534546219668d699b0bdcfc1d344dc2563d31abe6681421973519e3",
+      "copy_sha256": "e20bf0526534546219668d699b0bdcfc1d344dc2563d31abe6681421973519e3",
+      "unchanged": true,
+      "definitions": [
+        "_frame",
+        "_nearest",
+        "fuse_spotted_events",
+        "_goal_from"
+      ]
+    },
+    {
+      "path": "spotting/labels.py",
+      "source_sha256": "c2d7805e2ba06b954fa1d69da645f8ad1d82dae21570b5a7b49a33099936d8c8",
+      "copy_sha256": "c2d7805e2ba06b954fa1d69da645f8ad1d82dae21570b5a7b49a33099936d8c8",
+      "unchanged": true,
+      "definitions": [
+        "load_labels",
+        "event_name"
+      ]
+    },
+    {
+      "path": "spotting/match_events.py",
+      "source_sha256": "4c635ba48c5fb5d008e2e7063b47174b2459259be68a3f2e09a8b49ce5050141",
+      "copy_sha256": "4c635ba48c5fb5d008e2e7063b47174b2459259be68a3f2e09a8b49ce5050141",
+      "unchanged": true,
+      "definitions": [
+        "_frame",
+        "_clean",
+        "commentary_cues",
+        "_strongest",
+        "fuse_fouls",
+        "fuse_cards",
+        "spotted_set_pieces",
+        "spotting_classes_for",
+        "words_near"
+      ]
+    },
+    {
+      "path": "spotting/model.py",
+      "source_sha256": "69490e13a0c7988d9e9f5136283ee17d1669d77bcc783118269ad3e1fd7d5f5f",
+      "copy_sha256": "69490e13a0c7988d9e9f5136283ee17d1669d77bcc783118269ad3e1fd7d5f5f",
+      "unchanged": true,
+      "definitions": [
+        "_GSM",
+        "_GatedShift",
+        "_FCPrediction",
+        "_GRUPrediction",
+        "SpottingNet",
+        "load_config",
+        "load_spotting_model",
+        "__init__",
+        "_shift_left",
+        "_shift_right",
+        "forward",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward",
+        "__init__",
+        "forward"
+      ]
+    },
+    {
+      "path": "spotting/spotter.py",
+      "source_sha256": "a4ce1589d11bf5696306fc85365be71581e296aec7ebb3ee7fc3f65099a1f036",
+      "copy_sha256": "a4ce1589d11bf5696306fc85365be71581e296aec7ebb3ee7fc3f65099a1f036",
+      "unchanged": true,
+      "definitions": [
+        "prepare_frame",
+        "to_tensor",
+        "ActionSpotter",
+        "__init__",
+        "wants",
+        "add_frame",
+        "_run_window",
+        "finish",
+        "scores",
+        "events"
+      ]
+    },
+    {
+      "path": "team_assigner/__init__.py",
+      "source_sha256": "53555e29f4a2b564fe929ea44ec69b642a8de944bd646c5c3928237bada7a184",
+      "copy_sha256": "53555e29f4a2b564fe929ea44ec69b642a8de944bd646c5c3928237bada7a184",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "team_assigner/calibration.py",
+      "source_sha256": "e27fa386ea2083ac5aa0255624b1e2dd6489c792519d071a8bfa5e8e58e1d363",
+      "copy_sha256": "e27fa386ea2083ac5aa0255624b1e2dd6489c792519d071a8bfa5e8e58e1d363",
+      "unchanged": true,
+      "definitions": [
+        "TeamSample",
+        "_clamp_box",
+        "safe_player_crop",
+        "crop_sharpness",
+        "kit_color_bgr",
+        "bgr_to_lab",
+        "_as_sample",
+        "cluster_team_samples",
+        "rank_team_samples",
+        "render_team_sample",
+        "area",
+        "presentation_score"
+      ]
+    },
+    {
+      "path": "team_assigner/team_assigner.py",
+      "source_sha256": "5d0d8f46f0665696ad4f75800c67221fd0b7478a75dbc792ab6f26b3a4c122f9",
+      "copy_sha256": "5d0d8f46f0665696ad4f75800c67221fd0b7478a75dbc792ab6f26b3a4c122f9",
+      "unchanged": true,
+      "definitions": [
+        "kit_feature",
+        "_feature_to_bgr",
+        "TeamAssigner",
+        "__init__",
+        "calibrate_from_samples",
+        "get_player_color",
+        "assign_team_color",
+        "_bgr_to_lab",
+        "match_color_to_team",
+        "_observe",
+        "_team_name",
+        "_unknown",
+        "get_player_assignment",
+        "get_player_team",
+        "forget_players"
+      ]
+    },
+    {
+      "path": "tests/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copy_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "tests/fixtures/goal_clips/README.md",
+      "source_sha256": "b2594885f1039030804ba0f517de70d461982f3e99b77d4d78b3624165f4b3a3",
+      "copy_sha256": "b2594885f1039030804ba0f517de70d461982f3e99b77d4d78b3624165f4b3a3",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/short_clips.json",
+      "source_sha256": "b8339c655accb2fd9bd355a98fe23510e21af4d77cb77ee8772b2cee68843b45",
+      "copy_sha256": "b8339c655accb2fd9bd355a98fe23510e21af4d77cb77ee8772b2cee68843b45",
+      "unchanged": true
+    },
+    {
+      "path": "tests/test_cleanup.py",
+      "source_sha256": "8d642b03542aaad16f0d2ec2ab7e89ab251cac4032f34ea80479c5482b0bd88c",
+      "copy_sha256": "8d642b03542aaad16f0d2ec2ab7e89ab251cac4032f34ea80479c5482b0bd88c",
+      "unchanged": true,
+      "definitions": [
+        "_write",
+        "SweepTests",
+        "DeleteUploadTests",
+        "setUp",
+        "tearDown",
+        "test_uploads_older_than_the_limit_go_unless_their_job_is_running",
+        "test_highlights_are_never_deleted_however_old",
+        "test_zero_keeps_uploads_forever",
+        "test_limit_comes_from_the_environment",
+        "test_deletes_inside_the_upload_folder_only"
+      ]
+    },
+    {
+      "path": "tests/test_commentary.py",
+      "source_sha256": "58661a411fc0e6f4678e2e8955eaaf7c9e9472b9018e64d136710725b098b28c",
+      "copy_sha256": "58661a411fc0e6f4678e2e8955eaaf7c9e9472b9018e64d136710725b098b28c",
+      "unchanged": true,
+      "definitions": [
+        "say",
+        "numbers",
+        "MentionTests",
+        "GoalRoleTests",
+        "FoulRoleTests",
+        "AttachTests",
+        "OtherSquadGoalRoleTests",
+        "SharedSurnameRoleTests",
+        "test_names_misspellings_particles_and_single_names",
+        "test_a_surname_that_is_a_word_needs_the_first_name",
+        "test_a_shared_surname_is_only_named_with_its_first_name",
+        "test_names_spelt_as_heard_and_split_names",
+        "test_two_ordinary_words_do_not_join_into_a_name",
+        "test_ruled_out",
+        "test_cross_from_the_assister_and_the_scorer_scores",
+        "test_named_in_turn_the_last_name_before_the_goal_scores",
+        "test_the_other_teams_players_are_not_the_scorer",
+        "test_no_names_no_roles",
+        "test_foul_by_and_foul_on",
+        "test_brings_him_down",
+        "test_a_spoken_name_goes_to_the_player_on_the_ball",
+        "test_a_name_of_the_other_team_is_not_attached_to_the_holder",
+        "test_a_clear_name_from_the_other_squad_can_be_the_scorer",
+        "test_not_when_the_score_graphic_decided_the_team",
+        "test_a_shared_surname_stays_with_the_goals_team",
+        "test_the_other_keeper_beaten_is_not_the_scorer",
+        "test_a_scorer_named_only_by_a_shared_surname_lists_the_others",
+        "test_a_full_name_is_not_shared"
+      ]
+    },
+    {
+      "path": "tests/test_event_logic.py",
+      "source_sha256": "683a43e6675811a64481c6553e80daaa21b8980ce679920dbf63080976c94760",
+      "copy_sha256": "683a43e6675811a64481c6553e80daaa21b8980ce679920dbf63080976c94760",
+      "unchanged": true,
+      "definitions": [
+        "goal",
+        "GoalGateTests",
+        "test_a_goal_after_a_shot_is_confirmed_without_the_ball_in_view",
+        "test_a_goal_without_a_recent_shot_is_rejected",
+        "test_a_weak_goal_proposal_is_rejected"
+      ]
+    },
+    {
+      "path": "tests/test_feature_flags.py",
+      "source_sha256": "3f511b497f48861a50fd68956c0316e039a234c867bf9ba7f5f1bc783bdf06ff",
+      "copy_sha256": "3f511b497f48861a50fd68956c0316e039a234c867bf9ba7f5f1bc783bdf06ff",
+      "unchanged": true,
+      "definitions": [
+        "_write",
+        "LoadFeaturesTests",
+        "ProfileTests",
+        "_goal",
+        "_pass",
+        "NameSwitchTests",
+        "test_the_shipped_file_parses_without_warnings_and_matches_todays_behaviour",
+        "test_yes_and_no_switch_features",
+        "test_a_bad_value_falls_back_to_the_default_and_warns",
+        "test_a_broken_or_missing_file_uses_every_default",
+        "test_rebuild_note_is_reported",
+        "test_switches_reach_the_job_profile",
+        "test_passer_name_needs_passes",
+        "test_everything_on_keeps_names",
+        "test_scorer_and_assister_switches",
+        "test_passer_name_off_keeps_the_pass_without_players"
+      ]
+    },
+    {
+      "path": "tests/test_fouls.py",
+      "source_sha256": "ec70fca83f7cec8f131a128590c1d822762f17622931ca65118f342cb704f02a",
+      "copy_sha256": "ec70fca83f7cec8f131a128590c1d822762f17622931ca65118f342cb704f02a",
+      "unchanged": true,
+      "definitions": [
+        "player",
+        "ball_at",
+        "crowd",
+        "run",
+        "approach",
+        "contact",
+        "FoulTests",
+        "fouls",
+        "test_player_down_after_contact_is_a_foul_on_him",
+        "test_play_stopping_at_the_duel_is_a_foul",
+        "test_a_clean_duel_is_not_a_foul",
+        "test_team_mates_touching_is_not_a_foul",
+        "test_a_fall_seen_just_before_a_camera_cut_still_counts",
+        "test_a_card_after_a_contact_names_the_booked_player_as_fouler",
+        "test_a_card_with_no_contact_still_records_a_foul"
+      ]
+    },
+    {
+      "path": "tests/test_fps_invariance.py",
+      "source_sha256": "2d2894568ebf85f19260012298569bdf8a19b2b1c9d283b8b140c08b3fbb4fd3",
+      "copy_sha256": "2d2894568ebf85f19260012298569bdf8a19b2b1c9d283b8b140c08b3fbb4fd3",
+      "unchanged": true,
+      "definitions": [
+        "goal_play",
+        "saved_play",
+        "run_play",
+        "FrameRateInvarianceTests",
+        "BallGateTests",
+        "SceneStartBetweenAnalysedFramesTests",
+        "test_a_goal_is_found_at_every_source_and_analysis_rate",
+        "test_a_held_ball_is_never_a_goal_at_any_rate",
+        "test_a_fast_shot_passes_the_gate_at_the_analysis_rate",
+        "test_a_teleport_is_still_rejected",
+        "test_a_cut_between_analysed_frames_is_reported_at_the_next_one",
+        "test_no_start_before_the_first_boundary"
+      ]
+    },
+    {
+      "path": "tests/test_goal_from_shot.py",
+      "source_sha256": "6b78ccdcd6aa4eeff1612ff37f7ee656c8edd9a91f20cf2039cd9d38ca572c1a",
+      "copy_sha256": "6b78ccdcd6aa4eeff1612ff37f7ee656c8edd9a91f20cf2039cd9d38ca572c1a",
+      "unchanged": true,
+      "definitions": [
+        "player",
+        "ball_at",
+        "scene",
+        "shot_then",
+        "run",
+        "GoalFromShotTests",
+        "test_ball_lost_in_the_net_after_a_shot_is_a_goal",
+        "test_a_stray_detection_after_the_ball_vanished_in_the_net_does_not_undo_the_goal",
+        "test_an_unread_shooter_scores_for_the_side_the_keeper_does_not_play_for",
+        "test_a_cut_right_after_the_ball_goes_in_is_still_a_goal",
+        "test_a_ball_held_by_the_keeper_is_a_save_not_a_goal",
+        "test_a_ball_that_comes_back_out_is_not_a_goal",
+        "test_without_a_goal_frame_nothing_is_claimed",
+        "unread_scene"
+      ]
+    },
+    {
+      "path": "tests/test_goal_merge.py",
+      "source_sha256": "fedd760cc4a38e29ac79bb331e342dd3d89c7037b0acc6a4d32acfa915ac4249",
+      "copy_sha256": "fedd760cc4a38e29ac79bb331e342dd3d89c7037b0acc6a4d32acfa915ac4249",
+      "unchanged": true,
+      "definitions": [
+        "goal",
+        "ReplayTests",
+        "named",
+        "NamedScorerReplayTests",
+        "SaveWithdrawalTests",
+        "test_a_replay_of_a_goal_without_a_scoreboard_is_dropped",
+        "test_two_goals_more_than_a_minute_apart_are_both_kept",
+        "test_a_goal_near_a_score_change_is_its_replay",
+        "test_score_changes_are_never_dropped",
+        "test_a_kick_off_between_two_goals_makes_the_second_a_new_goal",
+        "test_a_kick_off_does_not_split_a_goal_from_its_score_change",
+        "test_a_learned_model_goal_never_drops_a_video_goal",
+        "test_an_earlier_spotted_goal_does_not_drop_a_tracked_goal",
+        "test_other_events_pass_through",
+        "test_goals_more_than_twenty_seconds_apart_are_both_kept",
+        "test_different_named_scorers_close_together_are_two_goals",
+        "test_the_same_named_scorer_close_together_is_a_replay",
+        "test_a_replay_gives_its_name_to_the_unnamed_live_goal",
+        "test_a_name_from_a_shirt_number_alone_does_not_separate_goals",
+        "test_an_unconfirmed_or_weak_name_does_not_separate_goals",
+        "test_a_differently_named_goal_near_a_score_change_is_kept",
+        "test_kick_off_frames_can_be_passed_in",
+        "test_the_save_of_a_shot_that_went_in_is_withdrawn",
+        "test_a_real_save_stays"
+      ]
+    },
+    {
+      "path": "tests/test_goal_scorer.py",
+      "source_sha256": "c8fa7b76ddea3b6850f4f69345c737c49e36b11ec22ffb599ffb3f04784ce102",
+      "copy_sha256": "c8fa7b76ddea3b6850f4f69345c737c49e36b11ec22ffb599ffb3f04784ce102",
+      "unchanged": true,
+      "definitions": [
+        "CaptionMatchTests",
+        "FusionTests",
+        "CelebrationTests",
+        "CaptionReaderTests",
+        "BothSquadsTests",
+        "CaptionLeadTests",
+        "names",
+        "test_broadcast_caption_names_the_scorer",
+        "test_small_ocr_slips_still_match",
+        "test_a_shared_first_name_names_nobody",
+        "test_substitution_and_booking_graphics_are_ignored",
+        "test_the_assist_line_is_skipped",
+        "test_a_team_sheet_is_not_a_caption",
+        "test_accents_and_particles_are_folded",
+        "test_caption_alone_names_the_scorer",
+        "test_caption_outweighs_a_wrong_live_read",
+        "test_a_weak_lone_live_read_is_unconfirmed_and_unnamed",
+        "test_a_confident_lone_live_read_on_a_forward_is_named",
+        "test_live_and_celebration_agreeing_confirm_each_other",
+        "test_a_number_the_squad_lacks_is_discounted",
+        "test_keeper_rarely_scores",
+        "test_no_evidence_is_none",
+        "test_unconfirmed_goal_text",
+        "test_the_player_the_camera_follows_wins",
+        "test_reads_the_caption_that_appears_after_the_goal",
+        "test_no_squad_means_no_reads",
+        "test_a_full_name_picks_the_right_romero_across_both_squads",
+        "test_a_shared_surname_alone_falls_back_to_the_goals_team",
+        "test_fusion_keeps_the_team_of_a_caption_from_the_other_squad",
+        "test_fusion_without_squads_still_works_on_one_squad",
+        "test_a_caption_well_ahead_of_one_commentary_vote_is_confirmed",
+        "test_the_other_squads_caption_ahead_is_confirmed_too",
+        "test_a_caption_only_narrowly_ahead_stays_unconfirmed",
+        "fake_ocr"
+      ]
+    },
+    {
+      "path": "tests/test_highlights.py",
+      "source_sha256": "a48e0d69f2fdda370d5d2be6986e32b41154e833bd0f4b17dd0586acbe820a70",
+      "copy_sha256": "a48e0d69f2fdda370d5d2be6986e32b41154e833bd0f4b17dd0586acbe820a70",
+      "unchanged": true,
+      "definitions": [
+        "cut",
+        "dissolve",
+        "PlanClipsTests",
+        "BitrateTests",
+        "_probe",
+        "_top_level_atoms",
+        "_frame",
+        "FfmpegExportTests",
+        "test_shot_and_goal_of_one_moment_become_one_clip",
+        "test_a_save_on_its_own_gets_no_clip",
+        "test_start_snaps_to_the_cut_that_opens_the_play",
+        "test_a_cut_too_close_to_the_event_is_not_used",
+        "test_clip_opens_after_a_dissolve_not_inside_it",
+        "test_shot_clip_ends_when_the_camera_cuts_away",
+        "test_goal_clip_keeps_the_celebration_but_not_the_replay",
+        "test_without_cuts_the_default_window_is_used",
+        "test_no_clip_is_longer_than_ten_seconds",
+        "test_a_goal_gets_its_full_window_before_lesser_events",
+        "test_distant_events_stay_separate",
+        "test_window_is_clamped_to_the_video",
+        "test_an_over_long_chain_is_split_without_writing_footage_twice",
+        "test_clips_from_events_lists_each_clip_once",
+        "test_capped_by_the_source_and_by_resolution",
+        "test_clips_keep_audio_start_on_the_cut_and_join_into_a_reel"
+      ]
+    },
+    {
+      "path": "tests/test_identity.py",
+      "source_sha256": "bce4f0961ef4a00729e2d34208bcf6d15360bd20f326001c5200eeb41c09ad9b",
+      "copy_sha256": "bce4f0961ef4a00729e2d34208bcf6d15360bd20f326001c5200eeb41c09ad9b",
+      "unchanged": true,
+      "definitions": [
+        "unit",
+        "ColourEmbedder",
+        "prototypes",
+        "tracker",
+        "player",
+        "PosteriorTests",
+        "GalleryTests",
+        "embed",
+        "test_one_reference_image_names_a_matching_track",
+        "test_a_stranger_is_not_named",
+        "test_a_shirt_number_read_names_a_player_without_any_image",
+        "test_the_same_number_read_counts_once",
+        "test_two_players_on_screen_cannot_share_a_name",
+        "test_a_track_after_a_cut_inherits_the_matching_earlier_track",
+        "test_a_different_looking_track_after_a_cut_inherits_nothing",
+        "test_a_goalkeeper_track_prefers_the_keeper",
+        "test_an_unconfident_team_reading_is_not_tracked",
+        "test_positions_are_recorded_at_the_observation_stride",
+        "setUp",
+        "tearDown",
+        "crop",
+        "test_one_image_per_player_gives_prototypes",
+        "test_three_images_each_add_a_classifier",
+        "test_at_most_ten_images_per_player",
+        "test_removing_the_last_image_removes_the_player"
+      ]
+    },
+    {
+      "path": "tests/test_match_config.py",
+      "source_sha256": "8227defe1182626c60bb2774b7300bf373e66a5db65c9229205f6f3fd39be0fb",
+      "copy_sha256": "8227defe1182626c60bb2774b7300bf373e66a5db65c9229205f6f3fd39be0fb",
+      "unchanged": true,
+      "definitions": [
+        "MatchConfigTests",
+        "TeamVoteTests",
+        "test_detected_colors_do_not_require_hex_input",
+        "test_player_samples_produce_two_rgb_team_centers",
+        "test_hex_color_is_parsed_as_rgb",
+        "test_invalid_hex_color_is_rejected",
+        "test_player_color_maps_to_configured_team",
+        "test_ambiguous_team_color_is_unknown",
+        "test_distant_color_is_unknown",
+        "test_a_settled_track_flips_after_an_id_switch"
+      ]
+    },
+    {
+      "path": "tests/test_match_events.py",
+      "source_sha256": "41f538d191f7543fe636aa609741e690e9ba5e939bffd49b9732f79550382dc0",
+      "copy_sha256": "41f538d191f7543fe636aa609741e690e9ba5e939bffd49b9732f79550382dc0",
+      "unchanged": true,
+      "definitions": [
+        "at",
+        "track_foul",
+        "spot",
+        "words",
+        "FoulFusionTests",
+        "CardFusionTests",
+        "SetPieceTests",
+        "ScoreJumpTests",
+        "OneEachPlacementTests",
+        "EvaluatorTests",
+        "fouls",
+        "test_contact_alone_is_not_enough_with_the_double_check",
+        "test_contact_alone_is_kept_without_the_double_check",
+        "test_contact_and_the_commentary_make_a_foul_with_its_players",
+        "test_contact_and_a_spotted_foul_nearby_are_one_foul",
+        "test_a_strong_spotted_foul_stands_alone_without_players",
+        "test_a_weak_spotted_foul_needs_a_free_kick_after_it",
+        "test_an_indirect_free_kick_does_not_confirm_a_foul",
+        "test_other_events_pass_through",
+        "test_a_strong_spotted_card_stands_alone",
+        "test_a_weak_card_needs_commentary_or_a_foul",
+        "test_a_card_after_a_foul_takes_the_fouler",
+        "test_second_yellow_is_a_red_card",
+        "test_a_track_card_needs_a_second_source",
+        "test_only_switched_on_kinds_above_threshold_and_duplicates_merged",
+        "test_classes_follow_the_switches",
+        "test_free_kick_said_as_two_words_is_one_cue",
+        "tracker",
+        "test_one_each_jump_is_two_goals_when_switched_on",
+        "test_one_each_jump_is_rejected_when_switched_off",
+        "test_the_second_goal_of_a_jump_does_not_reuse_the_same_attack",
+        "test_same_player",
+        "test_score_clip_counts_found_missed_and_false"
+      ]
+    },
+    {
+      "path": "tests/test_persist_match.py",
+      "source_sha256": "2ff84304ceb00ebb963ba977aaa98d5635b1198f33b744eae6370ca15dfbe6eb",
+      "copy_sha256": "2ff84304ceb00ebb963ba977aaa98d5635b1198f33b744eae6370ca15dfbe6eb",
+      "unchanged": true,
+      "definitions": [
+        "_Base",
+        "_get_db",
+        "PersistMatchTests",
+        "setUp",
+        "_job",
+        "test_pass_stores_both_players_and_uses_roster_names",
+        "test_card_with_unknown_team_is_stored_with_null_team",
+        "test_unconfirmed_scorer_keeps_the_number_but_no_roster_name",
+        "test_match_summary_reports_the_scorer_not_the_assister"
+      ]
+    },
+    {
+      "path": "tests/test_pipeline_optimization.py",
+      "source_sha256": "5f0b71811b4456ce17a42deb4054a5b3d23d2e36a2186c6a3097c9e71cac14fa",
+      "copy_sha256": "5f0b71811b4456ce17a42deb4054a5b3d23d2e36a2186c6a3097c9e71cac14fa",
+      "unchanged": true,
+      "definitions": [
+        "PipelineConfigTests",
+        "RuntimeTests",
+        "HybridScoreboardTests",
+        "GoalOutputTests",
+        "person",
+        "RoleHelperTests",
+        "BothSquadsScorerTests",
+        "CaptionLedScorerTests",
+        "test_adaptive_schedule_preserves_source_frame_numbers",
+        "test_short_profile_detector_sizes",
+        "test_confirmed_upload_centres_skip_second_calibration",
+        "test_bundled_short_clip_annotations_are_complete",
+        "test_goal_profile_disables_non_goal_event_work",
+        "test_tracker_uses_injected_models_without_reloading",
+        "test_serial_queue_never_overlaps_jobs",
+        "test_stray_ocr_parentheses_do_not_hide_a_score",
+        "test_shot_burst_temporarily_uses_half_second_cadence",
+        "test_expected_code_filter_relaxes_after_repeated_misses",
+        "test_goal_only_output_keeps_internal_evidence_out",
+        "test_scoreboard_latest_state_is_authoritative",
+        "test_detected_goals_are_the_ocr_fallback",
+        "test_the_last_team_mate_pass_to_the_scorer_is_the_assist",
+        "test_the_number_one_keeper_is_shirt_one_else_the_lowest_number",
+        "test_a_save_names_the_roster_keeper_when_no_shirt_was_read",
+        "_goal",
+        "test_commentary_names_an_unconfirmed_scorer_and_adds_the_assister",
+        "test_commentary_does_not_overrule_a_confirmed_scorer",
+        "test_goal_only_output_can_include_fouls",
+        "_run",
+        "_ivan",
+        "_goal",
+        "test_a_caption_naming_the_other_squads_player_corrects_the_team",
+        "test_a_goal_without_a_tracked_scorer_gets_a_scorer_actor",
+        "test_the_score_graphics_team_is_not_corrected",
+        "test_commentary_does_not_overwrite_an_unconfirmed_caption_scorer",
+        "test_a_shared_spoken_surname_moves_to_the_captioned_player",
+        "test_a_clear_spoken_name_is_not_moved",
+        "job",
+        "fake_ocr"
+      ]
+    },
+    {
+      "path": "tests/test_pitch.py",
+      "source_sha256": "b6b29e78df850662531fb8083ad2cf24965450f5766ca370d23f419a3153c9f3",
+      "copy_sha256": "b6b29e78df850662531fb8083ad2cf24965450f5766ca370d23f419a3153c9f3",
+      "unchanged": true,
+      "definitions": [
+        "broadcast_view",
+        "project",
+        "CalibrationGateTests",
+        "LayoutTests",
+        "BallImageSizeTests",
+        "TenPixelsPerMetre",
+        "player_at",
+        "ball_px",
+        "run_with_pitch",
+        "pass_between",
+        "PitchAwareEventTests",
+        "setUp",
+        "test_consistent_keypoints_recover_pitch_metres",
+        "test_keypoints_with_scrambled_labels_are_rejected",
+        "test_four_exact_points_are_not_enough",
+        "test_low_confidence_keypoints_are_ignored",
+        "test_calibration_is_held_between_keyframes_then_expires",
+        "test_zones",
+        "test_in_goal_needs_the_ball_between_the_posts_and_inside_the_net",
+        "test_sizes",
+        "to_pitch",
+        "scene",
+        "test_ball_from_the_wing_into_the_box_is_a_cross",
+        "test_central_ball_into_the_box_is_a_pass",
+        "test_ball_behind_the_line_between_the_posts_is_a_goal",
+        "test_ball_behind_the_line_wide_of_the_post_is_not_a_goal",
+        "_penalty_frames",
+        "test_still_ball_on_the_spot_is_a_penalty_without_a_visible_keeper",
+        "test_still_ball_off_the_spot_is_not_a_penalty_even_with_a_keeper_in_place",
+        "test_shot_at_goal_is_recognised_without_a_visible_keeper",
+        "scene",
+        "scene",
+        "scene",
+        "scene"
+      ]
+    },
+    {
+      "path": "tests/test_players_api.py",
+      "source_sha256": "3030238ce009a3fe9e70bbf37fe6c4bac6b9bbcedce83f0b6f3232658a04e953",
+      "copy_sha256": "3030238ce009a3fe9e70bbf37fe6c4bac6b9bbcedce83f0b6f3232658a04e953",
+      "unchanged": true,
+      "definitions": [
+        "_Base",
+        "_get_db",
+        "png",
+        "_NoDetector",
+        "ReferenceImageApiTests",
+        "crops",
+        "setUp",
+        "tearDown",
+        "upload",
+        "test_one_image_is_stored_and_listed",
+        "test_an_image_without_a_player_is_rejected",
+        "test_more_than_ten_images_is_refused",
+        "test_a_player_without_a_shirt_number_cannot_be_enrolled",
+        "test_garbage_is_not_an_image",
+        "test_an_image_can_be_deleted"
+      ]
+    },
+    {
+      "path": "tests/test_roster_seed.py",
+      "source_sha256": "cc8ac910eb2cc0c9f215b6ebe4330f315ae6629dc7ddb9705f92da4f0574b547",
+      "copy_sha256": "cc8ac910eb2cc0c9f215b6ebe4330f315ae6629dc7ddb9705f92da4f0574b547",
+      "unchanged": true,
+      "definitions": [
+        "_Base",
+        "_get_db",
+        "NormaliseTeamNameTests",
+        "SeedRosterTests",
+        "ResolveTeamTests",
+        "LoadRosterFilesTests",
+        "ShippedRosterFilesTests",
+        "RosterLookupEndToEndTests",
+        "test_strips_club_affixes_punctuation_and_case",
+        "test_strips_accents_so_an_umlaut_is_optional",
+        "test_keeps_meaningful_tokens_that_distinguish_clubs",
+        "test_unusable_input_is_not_a_key",
+        "setUp",
+        "_seed",
+        "test_first_run_inserts_team_aliases_and_squad",
+        "test_second_run_writes_nothing",
+        "test_dry_run_reports_without_writing",
+        "test_adopts_the_unnamed_slot_the_pipeline_created",
+        "test_changed_number_overwrites_and_is_reported",
+        "test_entry_without_a_number_or_name_is_skipped",
+        "setUp",
+        "test_spelling_variants_resolve_to_the_seeded_team",
+        "test_a_genuinely_new_team_is_created_once_and_aliased",
+        "test_an_alias_is_not_stolen_from_another_team",
+        "test_skips_underscore_files_and_filters_by_team",
+        "test_missing_directory_is_an_error_not_an_empty_result",
+        "test_every_shipped_roster_is_valid",
+        "test_shipped_rosters_seed_without_collision",
+        "setUp",
+        "test_a_detected_shirt_number_resolves_to_the_roster_name",
+        "test_an_unknown_number_still_yields_a_slot_but_no_name",
+        "test_no_number_means_no_lookup"
+      ]
+    },
+    {
+      "path": "tests/test_scene_cuts.py",
+      "source_sha256": "9ae7a8901b46167434fa63c31d8cf154066916f1c09f67ae3ab218608ace4cb6",
+      "copy_sha256": "9ae7a8901b46167434fa63c31d8cf154066916f1c09f67ae3ab218608ace4cb6",
+      "unchanged": true,
+      "definitions": [
+        "texture",
+        "signatures",
+        "FindBoundariesTests",
+        "player",
+        "ball",
+        "ResetSceneTests",
+        "ConfidentOpponentIsNotTheScorerTests",
+        "test_hard_cut_and_dissolve_are_found",
+        "test_a_camera_pan_is_not_a_boundary",
+        "test_timeline_marks_blends_and_scene_starts",
+        "run_frames",
+        "test_without_a_cut_the_jump_reads_as_a_pass",
+        "test_no_pass_is_formed_across_a_cut",
+        "test_a_confidently_read_defender_is_not_credited"
+      ]
+    },
+    {
+      "path": "tests/test_schema_codes.py",
+      "source_sha256": "0466fe2f6b92eed1570ba234dd61ce0efb8c7e4f8794098ec70694a642340c9a",
+      "copy_sha256": "0466fe2f6b92eed1570ba234dd61ce0efb8c7e4f8794098ec70694a642340c9a",
+      "unchanged": true,
+      "definitions": [
+        "_Base",
+        "EnsureSchemaTests",
+        "SeedShortCodeTests",
+        "test_adds_the_column_to_an_existing_table_once",
+        "test_nothing_to_do_before_the_table_exists",
+        "test_adds_event_clip_times_once_and_keeps_existing_rows",
+        "setUp",
+        "payload",
+        "test_code_is_set_and_registered_as_an_alias",
+        "test_a_stored_code_is_never_overwritten",
+        "test_an_invalid_code_is_ignored",
+        "test_existing_team_row_is_adopted_under_its_stored_spelling"
+      ]
+    },
+    {
+      "path": "tests/test_scoreboard.py",
+      "source_sha256": "02a1f0550408a545082f288c8cdc072a3da80485fdf684469e78253ef47dded7",
+      "copy_sha256": "02a1f0550408a545082f288c8cdc072a3da80485fdf684469e78253ef47dded7",
+      "unchanged": true,
+      "definitions": [
+        "tok",
+        "stacked",
+        "OneLineParserTests",
+        "StackedParserTests",
+        "reading",
+        "ScoreTrackerTests",
+        "ReaderTests",
+        "TeamCodeTests",
+        "AttributionTests",
+        "MergeBoardGoalsTests",
+        "LaLigaBugTests",
+        "test_letter_o_read_for_zero",
+        "test_digit_run_into_the_code",
+        "test_clock_in_the_same_token",
+        "test_expected_codes_reject_other_words",
+        "test_each_score_goes_to_the_code_on_its_row",
+        "test_merged_token_covering_both_cells_is_split_top_to_bottom",
+        "test_remembered_layout_reads_digits_when_the_codes_are_missed",
+        "test_one_edit_of_tolerance_with_expected_codes",
+        "test_codes_alone_locate_the_graphic",
+        "test_captions_and_clocks_are_not_scores",
+        "test_a_confirmed_rise_is_one_goal_and_a_single_misread_is_not",
+        "test_implausible_jump_is_logged_not_scored",
+        "test_a_goal_taken_back_is_withdrawn",
+        "test_a_different_match_graphic_is_ignored",
+        "test_reader_locks_on_the_graphic_and_reports_the_change",
+        "test_spelling_rule",
+        "test_roster_codes",
+        "test_mapping_uses_known_codes_then_spelling_then_elimination",
+        "shot",
+        "test_the_shot_in_the_window_becomes_the_goal_and_names_the_scorer",
+        "test_a_shot_outside_the_window_is_not_used",
+        "test_a_shot_just_before_the_graphic_still_showed_the_old_score_is_used",
+        "test_a_misread_kit_does_not_lose_the_scorer",
+        "test_possession_is_the_fallback",
+        "test_a_detected_goal_is_confirmed_and_the_live_one_wins_over_its_replay",
+        "test_a_score_change_takes_any_shot_but_does_not_name_a_confident_opponent",
+        "board",
+        "proposal",
+        "test_a_proposal_inside_the_score_change_window_is_the_same_goal",
+        "test_a_goal_the_graphic_never_showed_is_kept",
+        "test_goals_are_kept_when_the_score_never_changed",
+        "test_other_events_pass_through",
+        "test_an_unread_old_score_falls_back_to_the_lookback",
+        "test_the_clocks_minutes_are_not_the_lower_score",
+        "test_a_missed_score_is_no_reading_not_the_clock",
+        "test_codes_come_from_the_first_confirmed_score_not_the_first_read",
+        "test_a_permissive_scan_snaps_a_misread_code_to_the_expected_one",
+        "test_a_region_read_once_is_given_up_quickly",
+        "fake_ocr",
+        "fake_ocr"
+      ]
+    },
+    {
+      "path": "tests/test_scorer_identifier.py",
+      "source_sha256": "0d83cc667f696fd7cd6055036bf4631f8d58df1be8bbeb1c4a2c1a1949de3228",
+      "copy_sha256": "0d83cc667f696fd7cd6055036bf4631f8d58df1be8bbeb1c4a2c1a1949de3228",
+      "unchanged": true,
+      "definitions": [
+        "JerseyConsensusTests",
+        "PossessionTests",
+        "IdentityStoreTests",
+        "GoalFormattingTests",
+        "setUp",
+        "test_repeated_number_wins_and_single_name_is_omitted",
+        "test_shirt_names_are_never_read",
+        "test_letters_inside_a_number_do_not_vote",
+        "test_common_digit_confusions_are_repaired",
+        "test_close_conflicting_numbers_are_rejected",
+        "test_paddle_v3_result_shape_is_supported",
+        "test_paddle_v2_result_shape_is_supported",
+        "test_latest_player_in_possession_is_selected",
+        "test_old_possession_is_not_used",
+        "test_track_snapshot_contains_team_and_crop_state",
+        "test_number_only_format_matches_required_fallback",
+        "test_visible_name_is_appended",
+        "test_end_to_end_identity_uses_last_touch_and_ocr_result",
+        "FakePaddleV3",
+        "FakePaddleV2",
+        "FakeReader",
+        "predict",
+        "ocr",
+        "read"
+      ]
+    },
+    {
+      "path": "tests/test_spotting.py",
+      "source_sha256": "e2f112e713cde286c38193b52043cf1885fe4b1fffe179204e7613b867fd551c",
+      "copy_sha256": "e2f112e713cde286c38193b52043cf1885fe4b1fffe179204e7613b867fd551c",
+      "unchanged": true,
+      "definitions": [
+        "FakeModel",
+        "frame",
+        "LabelOrderTests",
+        "SpotterTests",
+        "spotted",
+        "tracked_shot",
+        "FusionTests",
+        "forward",
+        "test_labels_are_the_sorted_order_e2e_spot_writes",
+        "test_samples_at_the_requested_rate_and_finds_the_peak",
+        "test_a_clip_shorter_than_one_window_is_still_scored",
+        "test_a_weak_spotted_goal_after_a_tracked_shot_becomes_that_shooters_goal",
+        "test_a_weak_spotted_goal_without_a_shot_is_ignored",
+        "test_a_confident_spotted_goal_stands_alone",
+        "test_a_spotted_goal_at_a_video_goal_only_adds_confidence",
+        "test_a_spotted_shot_fills_in_where_tracking_saw_none",
+        "test_a_spotted_shot_next_to_a_tracked_one_is_not_doubled",
+        "test_on_and_off_target_on_one_strike_make_one_shot",
+        "test_weak_shots_and_kick_offs_are_dropped"
+      ]
+    },
+    {
+      "path": "tests/test_squad_import.py",
+      "source_sha256": "4375b78ec75400952b5b39ab83a73924515ee969c166c59e7530b47180527bab",
+      "copy_sha256": "4375b78ec75400952b5b39ab83a73924515ee969c166c59e7530b47180527bab",
+      "unchanged": true,
+      "definitions": [
+        "_sheet_xml",
+        "write_xlsx",
+        "SquadImportTests",
+        "SchemaColumnTests",
+        "setUp",
+        "tearDown",
+        "test_sheets_become_rosters_with_position_codes",
+        "test_an_existing_file_keeps_its_code_and_aliases",
+        "test_position_and_role_are_added_once"
+      ]
+    },
+    {
+      "path": "tests/test_team_confirmation.py",
+      "source_sha256": "4537f3f0329c549995a53ac228d606f3ebe318325d58ab3a42ac5e3c082492e6",
+      "copy_sha256": "4537f3f0329c549995a53ac228d606f3ebe318325d58ab3a42ac5e3c082492e6",
+      "unchanged": true,
+      "definitions": [
+        "_Base",
+        "_get_db",
+        "_sample",
+        "RankTeamSamplesTests",
+        "TeamListAndConfirmationTests",
+        "setUp",
+        "test_first_choice_is_the_representative_cluster_team_samples_shows",
+        "test_alternatives_stay_in_their_kit_and_come_from_different_frames_first",
+        "test_fewer_samples_than_requested_returns_what_exists",
+        "setUp",
+        "test_team_list_offers_only_teams_with_a_named_squad",
+        "test_team_ids_resolve_to_the_stored_names",
+        "test_an_unknown_team_id_is_rejected",
+        "test_typed_names_from_older_clients_map_to_existing_teams",
+        "test_a_typed_name_no_team_matches_is_kept_as_typed",
+        "test_a_missing_team_is_rejected"
+      ]
+    },
+    {
+      "path": "tests/test_track_events.py",
+      "source_sha256": "c4cec3a092cad906f6ca6421019c10c0116321940ee9a246fac0242d2211954b",
+      "copy_sha256": "c4cec3a092cad906f6ca6421019c10c0116321940ee9a246fac0242d2211954b",
+      "unchanged": true,
+      "definitions": [
+        "player",
+        "ball_at",
+        "run",
+        "possession_then_flight",
+        "PassDetectionTests",
+        "CrossDetectionTests",
+        "ShotAndSaveTests",
+        "PenaltyDetectionTests",
+        "CardDetectionTests",
+        "test_ground_pass_between_team_mates",
+        "test_no_pass_between_opponents",
+        "test_track_id_switch_on_a_still_ball_is_not_a_pass",
+        "test_pass_count_summary",
+        "test_long_aerial_ball_landing_by_the_keeper_is_a_cross",
+        "test_short_ground_pass_near_keeper_is_not_a_cross",
+        "test_fast_ball_gathered_by_opposing_keeper_is_a_saved_shot",
+        "test_slow_back_pass_to_own_keeper_is_a_pass_not_a_save",
+        "test_still_ball_lone_taker_and_distant_keeper_then_kick",
+        "test_still_ball_with_players_crowding_it_is_not_a_penalty",
+        "_frame_with_card",
+        "test_yellow_rectangle_above_the_head_reads_as_yellow",
+        "test_sustained_yellow_card_is_emitted_with_nearest_player",
+        "test_red_card",
+        "test_coloured_kit_on_the_torso_is_not_a_card",
+        "test_tiny_referee_box_is_skipped",
+        "test_one_frame_flash_is_ignored",
+        "scene",
+        "scene"
+      ]
+    },
+    {
+      "path": "tests/test_tracker_helpers.py",
+      "source_sha256": "02392c83b449b87f6547aecf7e0d25127409ab0fc26ca037d67de0aca00caac0",
+      "copy_sha256": "02392c83b449b87f6547aecf7e0d25127409ab0fc26ca037d67de0aca00caac0",
+      "unchanged": true,
+      "definitions": [
+        "ClassNameTests",
+        "ImageSizeTests",
+        "OnPitchTests",
+        "BallSelectorTests",
+        "test_misspelled_referee_class_from_the_trained_weights_is_recognised",
+        "test_sizes_scale_with_source_resolution",
+        "test_feet_on_turf",
+        "test_feet_on_grey_concrete",
+        "test_box_cut_off_by_frame_edge_is_kept",
+        "test_rejects_candidates_far_larger_than_a_ball",
+        "test_prefers_the_candidate_near_the_last_ball_over_a_confident_far_one",
+        "test_far_candidate_is_dropped_while_the_trail_is_warm",
+        "test_any_plausible_candidate_is_accepted_once_the_trail_is_cold"
+      ]
+    },
+    {
+      "path": "track_events/__init__.py",
+      "source_sha256": "c83f7a1905326e946eeb543ba8603c3654f15963260e0fdae678fe961394f562",
+      "copy_sha256": "c83f7a1905326e946eeb543ba8603c3654f15963260e0fdae678fe961394f562",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "track_events/cards.py",
+      "source_sha256": "041868a8b953ad253ff53b1dded0bf67b28d6c6ab4ffaa0193d82aa7192d184a",
+      "copy_sha256": "041868a8b953ad253ff53b1dded0bf67b28d6c6ab4ffaa0193d82aa7192d184a",
+      "unchanged": true,
+      "definitions": [
+        "_Sighting",
+        "card_colour_in_region",
+        "_card_region",
+        "CardDetector",
+        "__init__",
+        "reset",
+        "_nearest_player",
+        "update"
+      ]
+    },
+    {
+      "path": "track_events/detector.py",
+      "source_sha256": "14e0f494824610113a2b2ffdbfa5622f243aacd7636527c3b57cefb3f22356a1",
+      "copy_sha256": "14e0f494824610113a2b2ffdbfa5622f243aacd7636527c3b57cefb3f22356a1",
+      "unchanged": true,
+      "definitions": [
+        "Participant",
+        "_Segment",
+        "_Keeper",
+        "_centre",
+        "_foot",
+        "_distance",
+        "TrackEventDetector",
+        "summarise_passes",
+        "from_player",
+        "participant",
+        "absorb",
+        "__init__",
+        "scale",
+        "_update_scale",
+        "_opposing_keeper",
+        "_seconds",
+        "_cooldown_ok",
+        "_emit",
+        "_ball_between",
+        "_release_velocity",
+        "_keeper_near",
+        "_angle_between",
+        "update",
+        "_collect",
+        "_foul_events",
+        "_foul_for_card",
+        "_update_possession",
+        "_ball_pitch_at",
+        "_on_transition",
+        "_pitch_cross",
+        "_is_aerial",
+        "_is_cross",
+        "_on_release_without_receiver",
+        "_pitch_heading",
+        "_pitch_shot_without_keeper",
+        "_update_goal_line",
+        "_direction_reversed",
+        "_update_penalty",
+        "_search_goal_mouth",
+        "_mouth_at",
+        "_judge_goal_checks",
+        "_judge_goal",
+        "reset_scene",
+        "finish"
+      ]
+    },
+    {
+      "path": "track_events/fouls.py",
+      "source_sha256": "c30073017ea865eae1441f3e9e1458e0a02779a59ad71e568ea4d72317b317f4",
+      "copy_sha256": "c30073017ea865eae1441f3e9e1458e0a02779a59ad71e568ea4d72317b317f4",
+      "unchanged": true,
+      "definitions": [
+        "_foot",
+        "_iou",
+        "_snapshot",
+        "Contact",
+        "FoulDetector",
+        "pair",
+        "__init__",
+        "update",
+        "reset_scene",
+        "finish",
+        "contact_for_card",
+        "proposal_for_card",
+        "_record_heights",
+        "_standing_height",
+        "_ball_near",
+        "_find_contacts",
+        "_watch_consequences",
+        "_ball_stopped",
+        "_resolve",
+        "_proposal",
+        "_trim_history"
+      ]
+    },
+    {
+      "path": "track_events/goal_merge.py",
+      "source_sha256": "0528637758c0b2b04d8ef687d691c90a1da78f08d09c0c8e2e4e11a94c8cdbf2",
+      "copy_sha256": "0528637758c0b2b04d8ef687d691c90a1da78f08d09c0c8e2e4e11a94c8cdbf2",
+      "unchanged": true,
+      "definitions": [
+        "named_scorer",
+        "_different_scorers",
+        "_adopt_scorer",
+        "drop_replayed_goals",
+        "withdraw_saves_of_goals",
+        "restarted_between"
+      ]
+    },
+    {
+      "path": "track_events/goal_mouth.py",
+      "source_sha256": "f56101ac6939aa93cf1ca195782445f2fc606d5a3c3cab2a3b61a0b9528a2c2f",
+      "copy_sha256": "f56101ac6939aa93cf1ca195782445f2fc606d5a3c3cab2a3b61a0b9528a2c2f",
+      "unchanged": true,
+      "definitions": [
+        "_masks",
+        "_coverage",
+        "_posts",
+        "_on_grass",
+        "find_goal_mouth",
+        "mouth_height",
+        "in_mouth"
+      ]
+    },
+    {
+      "path": "trackers/__init__.py",
+      "source_sha256": "020c9e02e15a0bb150421d57120759a616a211bb73c8714d94d6af4d9ddc72ed",
+      "copy_sha256": "020c9e02e15a0bb150421d57120759a616a211bb73c8714d94d6af4d9ddc72ed",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "trackers/tracker.py",
+      "source_sha256": "a70186d7ba77f9dbb111d3ed6a24ea063c4a229c905555890167c712aa52af27",
+      "copy_sha256": "a70186d7ba77f9dbb111d3ed6a24ea063c4a229c905555890167c712aa52af27",
+      "unchanged": true,
+      "definitions": [
+        "_is_referee_name",
+        "choose_image_size",
+        "choose_ball_image_size",
+        "grass_fraction",
+        "is_on_pitch",
+        "BallSelector",
+        "Tracker",
+        "_boxes_overlap",
+        "__init__",
+        "reset",
+        "_predicted_position",
+        "select",
+        "__init__",
+        "reset_tracking",
+        "_image_size_for",
+        "detect_outfield_players",
+        "add_position_to_tracks",
+        "interpolate_ball_positions",
+        "detect_balls",
+        "detect_frames",
+        "_role_for",
+        "get_object_tracks",
+        "draw_ellipse",
+        "draw_traingle",
+        "draw_annotations"
+      ]
+    },
+    {
+      "path": "training/train_pitch_and_ball_colab.ipynb",
+      "source_sha256": "61adffc69f35c76611bf20d8a31db4c1daf0a3ff2324edcfbdad76dbffd3bea3",
+      "copy_sha256": "61adffc69f35c76611bf20d8a31db4c1daf0a3ff2324edcfbdad76dbffd3bea3",
+      "unchanged": true
+    },
+    {
+      "path": "utils/__init__.py",
+      "source_sha256": "5aedb8a64ac91e223374ff12836055850c3b696ab31159f002dde0294d3efc08",
+      "copy_sha256": "5aedb8a64ac91e223374ff12836055850c3b696ab31159f002dde0294d3efc08",
+      "unchanged": true,
+      "definitions": []
+    },
+    {
+      "path": "utils/bbox_utils.py",
+      "source_sha256": "55957b51bebe306a86e1709cd1698bcbe04edc8c0ec1c45ae023ea65505a2acb",
+      "copy_sha256": "55957b51bebe306a86e1709cd1698bcbe04edc8c0ec1c45ae023ea65505a2acb",
+      "unchanged": true,
+      "definitions": [
+        "get_center_of_bbox",
+        "get_bbox_width",
+        "measure_distance",
+        "measure_xy_distance",
+        "get_foot_position"
+      ]
+    }
+  ],
+  "missing": []
+}

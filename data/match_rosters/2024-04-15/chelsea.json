@@ -1,0 +1,88 @@
+{
+  "team_name": "Chelsea",
+  "match_date": "2024-04-15",
+  "scope": "Matchday lineup including substitutes",
+  "source": "https://www.skysports.com/football/chelsea-vs-everton/teams/482915",
+  "players": [
+    {
+      "jersey_no": 28,
+      "name": "Djordje Petrovic"
+    },
+    {
+      "jersey_no": 27,
+      "name": "Malo Gusto"
+    },
+    {
+      "jersey_no": 14,
+      "name": "Trevoh Chalobah"
+    },
+    {
+      "jersey_no": 6,
+      "name": "Thiago Silva"
+    },
+    {
+      "jersey_no": 3,
+      "name": "Marc Cucurella"
+    },
+    {
+      "jersey_no": 25,
+      "name": "Moises Caicedo"
+    },
+    {
+      "jersey_no": 23,
+      "name": "Conor Gallagher"
+    },
+    {
+      "jersey_no": 11,
+      "name": "Noni Madueke"
+    },
+    {
+      "jersey_no": 20,
+      "name": "Cole Palmer"
+    },
+    {
+      "jersey_no": 10,
+      "name": "Mykhailo Mudryk"
+    },
+    {
+      "jersey_no": 15,
+      "name": "Nicolas Jackson"
+    },
+    {
+      "jersey_no": 5,
+      "name": "Benoit Badiashile"
+    },
+    {
+      "jersey_no": 13,
+      "name": "Marcus Bettinelli"
+    },
+    {
+      "jersey_no": 17,
+      "name": "Carney Chukwuemeka"
+    },
+    {
+      "jersey_no": 21,
+      "name": "Ben Chilwell"
+    },
+    {
+      "jersey_no": 31,
+      "name": "Cesare Casadei"
+    },
+    {
+      "jersey_no": 36,
+      "name": "Deivid Washington"
+    },
+    {
+      "jersey_no": 42,
+      "name": "Alfie Gilchrist"
+    },
+    {
+      "jersey_no": 67,
+      "name": "Tyrique George"
+    },
+    {
+      "jersey_no": 78,
+      "name": "Kiano Dyer"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "job_id": "c18dbddd-ce4f-4ddd-9829-858f417c8b72",
+  "result": {
+    "db_response": {
+      "success": true,
+      "matchId": 2
+    },
+    "match_id": 2,
+    "events": [
+      {
+        "event": "goal",
+        "frame": 200,
+        "end_frame": 200,
+        "confidence": 0.85,
+        "team_id": 1,
+        "team_name": "Portugal",
+        "source": "scoreboard",
+        "participants": [
+          {
+            "role": "scorer",
+            "track_id": 25,
+            "team_id": 1,
+            "team_name": "Portugal",
+            "team_confidence": 0.0
+          }
+        ],
+        "details": {
+          "score_before": "POR 0-0 EGY",
+          "score_after": "POR 1-0 EGY",
+          "scoreboard_code": "POR",
+          "scoreboard_frame": 422,
+          "window_start_frame": 362,
+          "attribution": "no goal detected; last player of the scoring team in possession",
+          "detected_goal": false,
+          "detected_by": null,
+          "scorer_evidence": [
+            {
+              "source": "caption",
+              "team_id": 1,
+              "jersey_number": 7,
+              "player_name": "Cristiano Ronaldo",
+              "weight": 6.0
+            }
+          ],
+          "commentary": "ruled out? commentator: 'ruled out'"
+        },
+        "actors": [
+          {
+            "track_id": 25,
+            "team_id": 1,
+            "team_name": "Portugal",
+            "team_confidence": 1.0,
+            "jersey_number": 7,
+            "jersey_confidence": 1.0,
+            "player_name": "Cristiano Ronaldo",
+            "name_confidence": 0.0,
+            "ocr_error": null,
+            "role": "scorer",
+            "scorer_confidence": 1.0,
+            "unconfirmed": false,
+            "scorer_sources": [
+              "caption"
+            ],
+            "scorer_alternatives": {}
+          }
+        ],
+        "scorer": {
+          "track_id": 25,
+          "team_id": 1,
+          "team_name": "Portugal",
+          "team_confidence": 1.0,
+          "jersey_number": 7,
+          "jersey_confidence": 1.0,
+          "player_name": "Cristiano Ronaldo",
+          "name_confidence": 0.0,
+          "ocr_error": null,
+          "role": "scorer",
+          "scorer_confidence": 1.0,
+          "unconfirmed": false,
+          "scorer_sources": [
+            "caption"
+          ],
+          "scorer_alternatives": {}
+        },
+        "description": "GOAL \u2014 Portugal \u2014 #7 Cristiano Ronaldo scored (POR 1-0 EGY)",
+        "clip_path": "C:\\Users\\W10\\Desktop\\Final_version_Footy_AI\\backend\\static\\clips\\c18dbddd-ce4f-4ddd-9829-858f417c8b72\\goal-01.mp4",
+        "clip_index": 1,
+        "clip_start_seconds": 1.667,
+        "clip_end_seconds": 10.7,
+        "clip_offset_seconds": 5.0,
+        "clip_url": "/api/processing/clips/c18dbddd-ce4f-4ddd-9829-858f417c8b72/goal-01.mp4"
+      }
+    ],
+    "event_counts": {
+      "goal": 1
+    },
+    "shots_on_target": {},
+    "pass_summary": {},
+    "score_sheet": [
+      {
+        "team_name": "Portugal",
+        "score": 1
+      },
+      {
+        "team_name": "Egypt",
+        "score": 0
+      }
+    ],
+    "players": [
+      {
+        "team_name": "Portugal",
+        "jersey_number": 7,
+        "player_name": "Cristiano Ronaldo",
+        "player_image": null,
+        "name_source": null,
+        "assister": null,
+        "time_seconds": 6.666666666666667,
+        "clip_url": "/api/processing/clips/c18dbddd-ce4f-4ddd-9829-858f417c8b72/goal-01.mp4"
+      }
+    ],
+    "clips": [
+      {
+        "index": 1,
+        "url": "/api/processing/clips/c18dbddd-ce4f-4ddd-9829-858f417c8b72/goal-01.mp4",
+        "start_seconds": 1.667,
+        "end_seconds": 10.7,
+        "event_types": [
+          "goal"
+        ]
+      }
+    ],
+    "reel": null,
+    "pipeline_metrics": {
+      "phases_seconds": {
+        "commentary": 29.225,
+        "scene_analysis": 2.963,
+        "scoreboard_ocr": 36.733,
+        "player_identity": 0.01,
+        "scorer_ocr": 73.207,
+        "highlights": 1.829,
+        "person_detection": 61.57,
+        "ball_detection": 0.0,
+        "team_sampling": 76.468,
+        "persistence": 0.096
+      },
+      "counts": {
+        "decoded_frames": 786,
+        "analysed_frames": 315,
+        "person_inference_frames": 315,
+        "ball_inference_frames": 0,
+        "scoreboard_ocr_calls": 15,
+        "scorer_ocr_calls": 32
+      }
+    },
+    "features": {
+      "action_spotting": true,
+      "assister_name": true,
+      "card_double_check": true,
+      "commentary_names": true,
+      "detect_cards": false,
+      "detect_corners": false,
+      "detect_crosses": false,
+      "detect_fouls": true,
+      "detect_free_kicks": false,
+      "detect_goals": true,
+      "detect_offsides": false,
+      "detect_passes": false,
+      "detect_penalties": false,
+      "detect_saves": false,
+      "detect_shots": false,
+      "detect_substitutions": false,
+      "foul_double_check": true,
+      "fouler_name": true,
+      "goal_scorer_name": true,
+      "highlight_clips": true,
+      "passer_name": false,
+      "read_scoreboard": true,
+      "score_jump_goals": false
+    }
+  },
+  "persisted_summary": {
+    "match": {
+      "matchId": 2,
+      "matchDate": "2026-11-13T19:50:29.330000",
+      "location": "Uploaded video",
+      "userId": 1
+    },
+    "reelUrl": null,
+    "teams": [
+      {
+        "teamId": 84,
+        "teamName": "Portugal",
+        "primaryColor": "#773317"
+      },
+      {
+        "teamId": 117,
+        "teamName": "Egypt",
+        "primaryColor": "#C1C8B1"
+      }
+    ],
+    "play": [
+      {
+        "playId": 3,
+        "teamId": 84,
+        "matchId": 2,
+        "score": 1
+      },
+      {
+        "playId": 4,
+        "teamId": 117,
+        "matchId": 2,
+        "score": 0
+      }
+    ],
+    "events": [
+      {
+        "eventId": 2,
+        "eventType": "goal",
+        "eventName": "Goal",
+        "description": "GOAL \u2014 Portugal \u2014 #7 Cristiano Ronaldo scored",
+        "clipFileLocation": "/api/processing/clips/c18dbddd-ce4f-4ddd-9829-858f417c8b72/goal-01.mp4",
+        "timeSec": 6.666666666666667,
+        "clipStartSec": 1.667,
+        "clipEndSec": 10.7,
+        "teamName": "Portugal",
+        "jerseyNumber": 7,
+        "playerName": "Cristiano Ronaldo"
+      }
+    ],
+    "occurBy": [
+      {
+        "occurId": 2,
+        "eventId": 2,
+        "playId": 3,
+        "playerId": 2273,
+        "startTime": 6.666666666666667,
+        "endTime": 6.666666666666667,
+        "detectedPlayerTrackId": 25,
+        "detectedJerseyNo": 7,
+        "detectedPlayerName": "Cristiano Ronaldo",
+        "teamName": "Portugal",
+        "teamConfidence": 1.0,
+        "jerseyConfidence": 1.0,
+        "nameConfidence": 0.0,
+        "role": "scorer"
+      }
+    ],
+    "players": [
+      {
+        "playerId": 2273,
+        "name": "Cristiano Ronaldo",
+        "jerseyNo": 7,
+        "teamId": 84
+      }
+    ]
+  },
+  "clip_checks": [
+    {
+      "url": "/api/processing/clips/c18dbddd-ce4f-4ddd-9829-858f417c8b72/goal-01.mp4",
+      "range_status": 206
+    }
+  ]
+}

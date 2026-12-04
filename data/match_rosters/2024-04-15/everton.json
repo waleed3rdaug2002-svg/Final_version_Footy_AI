@@ -1,0 +1,88 @@
+{
+  "team_name": "Everton",
+  "match_date": "2024-04-15",
+  "scope": "Matchday lineup including substitutes",
+  "source": "https://www.skysports.com/football/chelsea-vs-everton/teams/482915",
+  "players": [
+    {
+      "jersey_no": 1,
+      "name": "Jordan Pickford"
+    },
+    {
+      "jersey_no": 23,
+      "name": "Seamus Coleman"
+    },
+    {
+      "jersey_no": 6,
+      "name": "James Tarkowski"
+    },
+    {
+      "jersey_no": 32,
+      "name": "Jarrad Branthwaite"
+    },
+    {
+      "jersey_no": 19,
+      "name": "Vitaliy Mykolenko"
+    },
+    {
+      "jersey_no": 18,
+      "name": "Ashley Young"
+    },
+    {
+      "jersey_no": 8,
+      "name": "Amadou Onana"
+    },
+    {
+      "jersey_no": 37,
+      "name": "James Garner"
+    },
+    {
+      "jersey_no": 7,
+      "name": "Dwight McNeil"
+    },
+    {
+      "jersey_no": 16,
+      "name": "Abdoulaye Doucoure"
+    },
+    {
+      "jersey_no": 14,
+      "name": "Beto"
+    },
+    {
+      "jersey_no": 2,
+      "name": "Nathan Patterson"
+    },
+    {
+      "jersey_no": 5,
+      "name": "Michael Keane"
+    },
+    {
+      "jersey_no": 10,
+      "name": "Arnaut Danjuma"
+    },
+    {
+      "jersey_no": 11,
+      "name": "Jack Harrison"
+    },
+    {
+      "jersey_no": 12,
+      "name": "Joao Virginia"
+    },
+    {
+      "jersey_no": 21,
+      "name": "Andre Gomes"
+    },
+    {
+      "jersey_no": 22,
+      "name": "Ben Godfrey"
+    },
+    {
+      "jersey_no": 28,
+      "name": "Youssef Chermiti"
+    },
+    {
+      "jersey_no": 51,
+      "name": "Lewis Warrington"
+    }
+  ]
+}

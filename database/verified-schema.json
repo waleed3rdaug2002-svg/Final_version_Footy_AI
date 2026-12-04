@@ -1,0 +1,715 @@
+{
+  "database": "Final_version_Footy_Ai_DB",
+  "tables": {
+    "users": {
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(150) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        },
+        {
+          "name": "password_hash",
+          "type": "VARCHAR(255) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "user_id"
+        ],
+        "name": "PK__users__B9BE370F4765080B",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "ix_users_email",
+          "unique": true,
+          "column_names": [
+            "email"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        },
+        {
+          "name": "UQ__users__F3DBC572BD3903DD",
+          "unique": true,
+          "column_names": [
+            "username"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "ix_users_email",
+          "unique": true,
+          "column_names": [
+            "email"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        },
+        {
+          "name": "UQ__users__F3DBC572BD3903DD",
+          "unique": true,
+          "column_names": [
+            "username"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "rows": 1
+    },
+    "teams": {
+      "columns": [
+        {
+          "name": "team_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "team_name",
+          "type": "VARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        },
+        {
+          "name": "primary_color",
+          "type": "VARCHAR(7) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "short_code",
+          "type": "VARCHAR(3) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "team_id"
+        ],
+        "name": "PK__teams__F82DEDBC97FD6786",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "ix_teams_short_code",
+          "unique": false,
+          "column_names": [
+            "short_code"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        },
+        {
+          "name": "UQ__teams__29E35E0CCC1AF4FE",
+          "unique": true,
+          "column_names": [
+            "team_name"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "UQ__teams__29E35E0CCC1AF4FE",
+          "unique": true,
+          "column_names": [
+            "team_name"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "rows": 117
+    },
+    "team_aliases": {
+      "columns": [
+        {
+          "name": "alias_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "alias",
+          "type": "VARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        },
+        {
+          "name": "team_id",
+          "type": "INTEGER",
+          "nullable": false
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "alias_id"
+        ],
+        "name": "PK__team_ali__BAC08C222CB2969C",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__team_alia__team___4F7CD00D",
+          "constrained_columns": [
+            "team_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "teams",
+          "referred_columns": [
+            "team_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_team_aliases_alias",
+          "unique": true,
+          "column_names": [
+            "alias"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "ix_team_aliases_alias",
+          "unique": true,
+          "column_names": [
+            "alias"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "rows": 152
+    },
+    "players": {
+      "columns": [
+        {
+          "name": "player_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "NVARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "jersey_no",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "team_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "position",
+          "type": "VARCHAR(2) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "player_id"
+        ],
+        "name": "PK__players__44DA120CC3479B7A",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__players__team_id__534D60F1",
+          "constrained_columns": [
+            "team_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "teams",
+          "referred_columns": [
+            "team_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_player_team_jersey",
+          "unique": true,
+          "column_names": [
+            "team_id",
+            "jersey_no"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_player_team_jersey",
+          "unique": true,
+          "column_names": [
+            "team_id",
+            "jersey_no"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "rows": 3171
+    },
+    "matches": {
+      "columns": [
+        {
+          "name": "match_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "match_date",
+          "type": "DATETIME",
+          "nullable": false
+        },
+        {
+          "name": "location",
+          "type": "VARCHAR(200) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "job_id",
+          "type": "VARCHAR(36) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "source_video",
+          "type": "VARCHAR(500) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(30) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "match_id"
+        ],
+        "name": "PK__matches__9D7FCBA378C94A95",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__matches__user_id__571DF1D5",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [
+        {
+          "name": "UQ__matches__6E32B6A45107EEA3",
+          "unique": true,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "UQ__matches__6E32B6A45107EEA3",
+          "unique": true,
+          "column_names": [
+            "job_id"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "rows": 2
+    },
+    "plays": {
+      "columns": [
+        {
+          "name": "play_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "team_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "match_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "score",
+          "type": "INTEGER",
+          "nullable": false
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "play_id"
+        ],
+        "name": "PK__plays__98A6CA09D831F8A1",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__plays__match_id__5DCAEF64",
+          "constrained_columns": [
+            "match_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "matches",
+          "referred_columns": [
+            "match_id"
+          ],
+          "options": {}
+        },
+        {
+          "name": "FK__plays__team_id__5CD6CB2B",
+          "constrained_columns": [
+            "team_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "teams",
+          "referred_columns": [
+            "team_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [],
+      "unique_constraints": [],
+      "rows": 4
+    },
+    "events": {
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "match_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "event_type",
+          "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        },
+        {
+          "name": "event_name",
+          "type": "VARCHAR(150) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(500) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "video_path",
+          "type": "VARCHAR(500) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "time_seconds",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "clip_start_seconds",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "clip_end_seconds",
+          "type": "FLOAT",
+          "nullable": true
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "event_id"
+        ],
+        "name": "PK__events__2370F727BF1207A9",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__events__match_id__60A75C0F",
+          "constrained_columns": [
+            "match_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "matches",
+          "referred_columns": [
+            "match_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [],
+      "unique_constraints": [],
+      "rows": 2
+    },
+    "occurrences": {
+      "columns": [
+        {
+          "name": "occurrence_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "event_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "play_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "player_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "start_time",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "end_time",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "detected_track_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "detected_jersey_no",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "detected_player_name",
+          "type": "NVARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "detected_team_name",
+          "type": "VARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "team_confidence",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "jersey_confidence",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "name_confidence",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(20) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "occurrence_id"
+        ],
+        "name": "PK__occurren__674D4A80976AE23B",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__occurrenc__event__6383C8BA",
+          "constrained_columns": [
+            "event_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "events",
+          "referred_columns": [
+            "event_id"
+          ],
+          "options": {}
+        },
+        {
+          "name": "FK__occurrenc__play___6477ECF3",
+          "constrained_columns": [
+            "play_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "plays",
+          "referred_columns": [
+            "play_id"
+          ],
+          "options": {}
+        },
+        {
+          "name": "FK__occurrenc__playe__656C112C",
+          "constrained_columns": [
+            "player_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "players",
+          "referred_columns": [
+            "player_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [],
+      "unique_constraints": [],
+      "rows": 2
+    },
+    "user_logs": {
+      "columns": [
+        {
+          "name": "log_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "action",
+          "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        },
+        {
+          "name": "timestamp",
+          "type": "DATETIME",
+          "nullable": false
+        },
+        {
+          "name": "ip_address",
+          "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "log_id"
+        ],
+        "name": "PK__user_log__9E2397E02DC842A9",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__user_logs__user___59FA5E80",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [],
+      "unique_constraints": [],
+      "rows": 6
+    }
+  }
+}

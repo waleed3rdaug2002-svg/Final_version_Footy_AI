@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Footy AI: Backend", "type": "process", "command": "powershell", "args": ["-NoProfile", "-Command", "$env:FOOTY_SQL_DATABASE='Final_version_Footy_Ai_DB'; $env:PYTHONUTF8='1'; $env:HF_HUB_DISABLE_XET='1'; $env:HF_HUB_DOWNLOAD_TIMEOUT='60'; $env:YOLO_CONFIG_DIR=Join-Path $PWD '.cache/ultralytics'; $env:FFMPEG_BINARY=(& './.venv/Scripts/python.exe' -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())'); & './.venv/Scripts/python.exe' -m uvicorn backend.app:app --host 0.0.0.0 --port 8000"], "options": { "cwd": "${workspaceFolder}" }, "problemMatcher": [] },
+    { "label": "Footy AI: React Native", "type": "shell", "command": "npm.cmd", "args": ["start"], "options": { "cwd": "${workspaceFolder}/mobile" }, "problemMatcher": [] },
+    { "label": "Footy AI: Frontend checks", "type": "shell", "command": "npm.cmd", "args": ["run", "typecheck"], "options": { "cwd": "${workspaceFolder}/mobile" }, "problemMatcher": ["$tsc"] }
+  ]
+}
