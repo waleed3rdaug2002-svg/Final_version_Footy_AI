@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { Api } from "./api";
-import { normalizeBaseUrl, type User } from "./domain";
+import { normalizeBaseUrl } from "./domain";
 import {
   Page,
   Title,
@@ -15,23 +15,16 @@ import {
   Heading,
 } from "./ui";
 
-export function AuthScreen({
-  api,
-  onLogin,
-  onSettings,
-}: {
-  api: Api;
-  onLogin: (user: User) => Promise<void>;
-  onSettings: () => void;
-}) {
-  const [signup, setSignup] = useState(false),
-    [email, setEmail] = useState(""),
-    [password, setPassword] = useState(""),
-    [confirmation, setConfirmation] = useState(""),
-    [showPassword, setShowPassword] = useState(false),
-    [username, setUsername] = useState(""),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState("");
+export function AuthScreen({ api, onLogin, onSettings }) {
+  const [signup, setSignup] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [username, setUsername] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
   async function submit() {
     setError("");
     if (!email.trim() || !password || (signup && !username.trim())) {
@@ -49,18 +42,36 @@ export function AuthScreen({
         : await api.login(email.trim(), password);
       if (!result.success || !result.user)
         throw new Error("The server did not return an account.");
-      await onLogin(result.user);
+      await onLogin({
+        ...result.user,
+        favoriteToken: result.favoriteToken,
+      });
     } catch (e) {
-      setError((e as Error).message);
+      setError(e.message);
     } finally {
       setBusy(false);
     }
   }
+
   return (
     <Page>
-      <View style={{ paddingTop: 45, gap: 14, paddingBottom: 20 }}>
-        <Text style={[styles.title, { fontSize: 35 }]}>
-          Footy<Text style={{ color: colors.primary }}>AI</Text>
+      <View
+        style={{
+          paddingTop: 45,
+          gap: 14,
+          paddingBottom: 20,
+        }}
+      >
+        <Text
+          style={[
+            styles.title,
+            {
+              fontSize: 35,
+            },
+          ]}
+        >
+          Footy
+          <Text style={{ color: colors.primary }}>AI</Text>
         </Text>
         <Title>
           {signup ? "Create your account" : "Welcome back, log in to FootyAI"}
@@ -146,6 +157,7 @@ export function AuthScreen({
     </Page>
   );
 }
+
 export function SettingsScreen({
   api,
   defaultBase,
@@ -153,30 +165,25 @@ export function SettingsScreen({
   onReset,
   user,
   onLogout,
-}: {
-  api: Api;
-  defaultBase: string;
-  onSave: (url: string) => Promise<void>;
-  onReset: () => Promise<void>;
-  user: User | null;
-  onLogout: () => void;
 }) {
-  const [value, setValue] = useState(api.base),
-    [message, setMessage] = useState(""),
-    [error, setError] = useState(""),
-    [busy, setBusy] = useState(false);
-  async function run(action: () => Promise<void>) {
+  const [value, setValue] = useState(api.base);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function run(action) {
     setError("");
     setMessage("");
     setBusy(true);
     try {
       await action();
     } catch (e) {
-      setError((e as Error).message);
+      setError(e.message);
     } finally {
       setBusy(false);
     }
   }
+
   return (
     <Page>
       <Title>Settings</Title>

@@ -33,6 +33,7 @@ class SeedStats:
     teams_created: int = 0
     teams_matched: int = 0
     aliases_added: int = 0
+    aliases_reassigned: int = 0
     players_inserted: int = 0
     players_named: int = 0
     players_renamed: int = 0
@@ -45,6 +46,7 @@ class SeedStats:
         self.teams_created += other.teams_created
         self.teams_matched += other.teams_matched
         self.aliases_added += other.aliases_added
+        self.aliases_reassigned += other.aliases_reassigned
         self.players_inserted += other.players_inserted
         self.players_named += other.players_named
         self.players_renamed += other.players_renamed
@@ -59,6 +61,7 @@ class SeedStats:
             self.teams_created
             or self.positions_set
             or self.aliases_added
+            or self.aliases_reassigned
             or self.players_inserted
             or self.players_named
             or self.players_renamed
@@ -113,6 +116,17 @@ def add_alias(db: Session, team: Team, raw_alias: str) -> bool:
     db.add(TeamAlias(alias=key, team_id=team.team_id))
     db.flush()
     return True
+
+
+def confirmed_team(db: Session, name: str) -> Team | None:
+    """A roster alias can supersede an empty team left by an earlier typed upload."""
+    team = find_team(db, name)
+    if team is None or any(player.name for player in team.players):
+        return team
+    alias = db.scalar(select(TeamAlias).where(TeamAlias.alias == normalise_team_name(name)))
+    if alias and alias.team_id != team.team_id and any(p.name for p in alias.team.players):
+        return alias.team
+    return team
 
 
 def resolve_team(db: Session, name: str, color: str | None = None) -> Team:
@@ -191,7 +205,23 @@ def seed_roster(db: Session, payload: dict, dry_run: bool = False) -> SeedStats:
     else:
         stats.teams_matched += 1
 
-    for raw_alias in [team_name, *(payload.get("aliases") or [])]:
+    if add_alias(db, team, team_name):
+        stats.aliases_added += 1
+    for raw_alias in payload.get("aliases") or []:
+        key = normalise_team_name(raw_alias)
+        existing = db.scalar(select(TeamAlias).where(TeamAlias.alias == key))
+        if (existing and existing.team_id != team.team_id
+                and normalise_team_name(existing.team.team_name) == key
+                and not any(p.name for p in existing.team.players)
+                and any(p.get("name") for p in payload.get("players") or [])):
+            # Only replace a placeholder's own spelling with an explicit roster alias.
+            # Leave its historical matches and team row intact.
+            stats.notes.append(f"{raw_alias}: roster alias for {team_name}")
+            stats.aliases_reassigned += 1
+            if not dry_run:
+                existing.team = team
+                db.flush()
+            continue
         if add_alias(db, team, raw_alias):
             stats.aliases_added += 1
 

@@ -1,0 +1,89 @@
+{
+  "team_name": "Chelsea",
+  "match_date": "2023-11-06",
+  "source": "https://www.espn.com/soccer/lineups/_/gameId/671139",
+  "scope": "Matchday lineup including substitutes",
+  "players": [
+    {
+      "jersey_no": 1,
+      "name": "Robert Sánchez",
+      "position": "GK"
+    },
+    {
+      "jersey_no": 6,
+      "name": "Thiago Silva"
+    },
+    {
+      "jersey_no": 2,
+      "name": "Axel Disasi"
+    },
+    {
+      "jersey_no": 26,
+      "name": "Levi Colwill"
+    },
+    {
+      "jersey_no": 24,
+      "name": "Reece James"
+    },
+    {
+      "jersey_no": 23,
+      "name": "Conor Gallagher"
+    },
+    {
+      "jersey_no": 8,
+      "name": "Enzo Fernández"
+    },
+    {
+      "jersey_no": 25,
+      "name": "Moisés Caicedo"
+    },
+    {
+      "jersey_no": 15,
+      "name": "Nicolas Jackson"
+    },
+    {
+      "jersey_no": 7,
+      "name": "Raheem Sterling"
+    },
+    {
+      "jersey_no": 20,
+      "name": "Cole Palmer"
+    },
+    {
+      "jersey_no": 29,
+      "name": "Ian Maatsen"
+    },
+    {
+      "jersey_no": 27,
+      "name": "Malo Gusto"
+    },
+    {
+      "jersey_no": 3,
+      "name": "Marc Cucurella"
+    },
+    {
+      "jersey_no": 10,
+      "name": "Mykhailo Mudryk"
+    },
+    {
+      "jersey_no": 36,
+      "name": "Deivid Washington"
+    },
+    {
+      "jersey_no": 28,
+      "name": "Djordje Petrovic"
+    },
+    {
+      "jersey_no": 16,
+      "name": "Lesley Ugochukwu"
+    },
+    {
+      "jersey_no": 11,
+      "name": "Noni Madueke"
+    },
+    {
+      "jersey_no": 5,
+      "name": "Benoît Badiashile"
+    }
+  ]
+}

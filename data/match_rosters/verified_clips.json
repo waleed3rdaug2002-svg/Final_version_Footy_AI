@@ -1,0 +1,26 @@
+[
+  {
+    "size": 13007256,
+    "sha256": "914d0bf7a029b0ea8baf5c92ecea1dd14b0703e349929a048078415fae1e8070",
+    "teams": ["Chelsea", "Manchester City"],
+    "match_date": "2023-11-12"
+  },
+  {
+    "size": 17442802,
+    "sha256": "4e9382c6af951a9f35fbac910cca0153b8855fbc863a68d7cddc78bc7c12f348",
+    "teams": ["Chelsea", "Manchester City"],
+    "match_date": "2023-11-12"
+  },
+  {
+    "size": 130626404,
+    "sha256": "08e7e1117919b855bc404a51e22d7026e501826a47208a19b87d8f949f4eb283",
+    "teams": ["Chelsea", "Tottenham Hotspur"],
+    "match_date": "2023-11-06"
+  },
+  {
+    "size": 155098253,
+    "sha256": "9df6c72c8b743717aeb3b8ec673d19075a28c06ebb7d036fc4ff9f1bfa1abe07",
+    "teams": ["Chelsea", "Manchester United"],
+    "match_date": "2024-04-04"
+  }
+]

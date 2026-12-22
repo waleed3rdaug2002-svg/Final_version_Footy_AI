@@ -4,8 +4,8 @@
 #
 #  Turn each feature on or off by writing  yes  or  no  after "enabled:".
 #
-#  enabled: yes   -> the analysis does it AND the phone app shows it
-#  enabled: no    -> the analysis skips it AND the phone app hides it
+#  enabled: yes   -> allow the indicated feature
+#  enabled: no    -> turn off just that feature
 #
 #  When does a change take effect?
 #    * The NEXT video you analyse uses the new switches. No server restart.
@@ -18,7 +18,7 @@
 #    no  -> just change "enabled" and analyse a video. The installed app
 #           (the 2026-11-07 build or newer) follows the switch on its own.
 #    yes -> the app has no screen for this yet; a developer must change the
-#           Flutter app and build a new APK before you can see it.
+#           React Native app and build a new APK before you can see it.
 #    This line is information for you. Changing it does nothing.
 #
 #  Accuracy notes say how well each feature was measured. "Unmeasured" means
@@ -56,7 +56,8 @@ goal_scorer_name:
   accuracy: 4 of 4 on one commentated match (the match the rules were tuned on); otherwise unmeasured.
 
 assister_name:
-  enabled: yes
+  # Paused: the last detected pass can falsely credit an assist on a direct penalty.
+  enabled: no
   app_rebuild_needed: no
   what_it_does: Names the player who passed to the scorer (last team-mate pass, or commentary).
   accuracy: Unmeasured.
@@ -184,3 +185,197 @@ action_spotting:
   app_rebuild_needed: no
   what_it_does: A trained model that spots shots and goals; helps find goals the other rules miss.
   accuracy: Good at shots, weak at goals; used only alongside other evidence.
+
+# ---- React Native screens and storage. Detection settings above stay independent. ----
+
+authentication:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Yes shows Sign In, Sign Up and Logout. No opens Home after Splash.
+  accuracy: Only changes the React Native account screens. Match detection stays the same.
+
+refresh_player_samples:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows Refresh player during team confirmation to cycle through existing detected kit photos in single and batch uploads. Does not retry event player identification.
+  accuracy: Not applicable; shows another available sample of the same detected kit.
+
+batch_uploads:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Analyses multiple chunks of one match and builds a final highlight after all included chunks finish.
+  accuracy: Match-clock order requires two advancing OCR readings; otherwise upload order is used after timed chunks.
+
+show_assister_on_goal:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows the assister's name and available shirt number under the matching goal.
+  accuracy: Uses the assister saved for that goal. Skips unknown names.
+
+summary_team_filter:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Click a team to see its goals, fouls, passes, highlights and written summary. All Teams restores the match.
+  accuracy: Uses the team assigned to each event. Unassigned events remain in All Teams.
+
+summary_team_chips:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Yes puts team buttons at the top right of Match Summary. No puts them on the scoreboard.
+  accuracy: Only changes the layout. Requires summary_team_filter.
+
+save_written_summary:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Saves the paragraph for a single or combined match. Regenerate Summary updates the same row.
+  accuracy: Each team has its own summary. Turning this off keeps new summaries on screen only.
+
+show_goal_build_up:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows up to three connected passes leading to each goal, in playing order.
+  accuracy: Needs saved pass and player details. Stops at a broken link or a change of possession in the recorded events.
+
+show_pass_count:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows one pass total per team, including passes from all clips.
+  accuracy: Counts each saved pass or cross once.
+
+show_pass_details:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows who passed to whom. With totals on, each team has its own list.
+  accuracy: Uses saved passers and receivers. Shows just the shirt number if the name is missing.
+
+team_performance:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows goals scored and fouls committed by each team across saved matches.
+  accuracy: Uses team assignments from saved events.
+
+player_performance:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows goals scored and fouls committed by each player across saved matches.
+  accuracy: Uses player names and roles from saved events.
+
+performance_search:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Lets you search or select a player or team. When off, click a name in the table.
+  accuracy: Only changes the controls on the Performance screen.
+
+performance_include_assisters:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Adds saved assists to Player Performance and its match history.
+  accuracy: Uses existing goal records. The assister_name switch controls detection separately.
+
+team_performance_chart:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Compares teams and shows the selected team's match breakdown.
+  accuracy: Uses the same saved counts as the team table.
+
+player_performance_chart:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Compares players and shows the selected player's match breakdown.
+  accuracy: Uses the same saved counts as the player table.
+
+show_teams_initially:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Opens Team Performance with the list of all teams in saved history.
+  accuracy: Only changes the starting view.
+
+show_team_chart_initially:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Adds a comparison above the initial team list when team_performance_chart is on.
+  accuracy: Uses the same team totals as the table.
+
+show_players_initially:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Opens Player Performance with all eligible players in saved history.
+  accuracy: The performance_include_assisters switch still controls who qualifies.
+
+show_player_chart_initially:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Adds a comparison above the initial player list when player_performance_chart is on.
+  accuracy: Uses the same player totals as the table.
+
+player_team_filter:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Choose a team for the selected player or view all their teams.
+  accuracy: Uses the team credited for each saved event.
+
+player_full_name_match:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Groups records by full name and lists roster teams even without saved events.
+  accuracy: Different people with the same full name can be grouped together.
+
+player_reference_images:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Opens Player photos from Home to manage reference images.
+  accuracy: Hiding the screen keeps saved photos and player detection unchanged.
+
+show_history_events:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Lets you view goals and fouls directly in Match History.
+  accuracy: Uses saved events and their individual clips.
+
+home_highlights:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Shows the Highlights button in Quick Actions on Home.
+  accuracy: The button stays hidden if both groups below are off.
+
+all_match_highlights:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows All, Goals and Fouls for clips from all saved matches.
+  accuracy: All includes individual goal and foul clips only.
+
+master_highlights:
+  enabled: yes
+  app_rebuild_needed: no
+  what_it_does: Shows Master Highlights for complete match reels.
+  accuracy: Each combined match has one entry when its master reel is available.
+
+delete_match:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Adds a Delete button and confirmation to each saved match card.
+  accuracy: Deletes only the selected results. Keeps video files, teams and players.
+
+favorite_matches:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Saves a separate favorites list on this device for each account.
+  accuracy: Removing a favorite keeps the original match in History.
+
+favorite_matches_backend:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: Saves favorites in SQL Server for the signed-in account. Sign in after enabling.
+  accuracy: The device list stays separate. Remove keeps the match and its videos.
+
+guest_favorites_backend:
+  enabled: no
+  app_rebuild_needed: no
+  what_it_does: All guests share one Favorites list in SQL Server.
+  accuracy: Only stores card IDs. Guest uploads still have no owner.
+
+separate_goal_foul_reels:
+  enabled: false
+  app_rebuild_needed: no
+  what_it_does: Creates separate goal and foul videos alongside the full reel. Requires highlight_clips.
+  accuracy: Uses the events already detected in each clip.

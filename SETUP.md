@@ -1,8 +1,29 @@
 # Running your independent Footy AI project
 
+## Native update
+
+The local phone build produces `artifacts/Footy-AI.apk`. See [Android installation](docs/ANDROID_INSTALL.md) for build instructions.
+It uses the existing app ID. Install as an update with `adb install -r` to retain
+local settings. Restart the backend after a source update. The release APK has
+its JavaScript bundled and uses port 18000 over USB.
+
+Guest mode is on by default. Enable `authentication` in `features.yaml` to sign
+in with an existing account. Match history is shared in both modes. Under
+**Home → Performance**, search by name or use the dropdown. Under **Upload**,
+select one video or several from the same match. Confirm the kits once for a batch.
+Choose **Automatic** unless the video belongs to the archived lineup listed there.
+
+## Written match summaries
+
+Keep the existing Ollama service running on port 11434. If needed, run
+`& "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" serve` in PowerShell.
+The installed `gemma3:4b` runs locally. Under **History → View full summary**,
+select All Teams or a team and tap **Generate written summary**. A saved
+paragraph loads automatically the next time. Regenerate updates only that view.
+
 Project folder: `C:\Users\W10\Desktop\Final_version_Footy_AI`.
 
-The mobile frontend is **React Native with Expo**, written in TypeScript. The
+The mobile frontend is **React Native with Expo**, written in JavaScript and JSX. The
 backend is the original Python/FastAPI application. SQL Server Express stores
 data only in **Final_version_Footy_Ai_DB**. The existing browser frontend remains
 available at the backend root as a compatibility/reference client.
@@ -23,18 +44,20 @@ $env:FFMPEG_BINARY = (& .\.venv\Scripts\python.exe -c "import imageio_ffmpeg; pr
 ```
 
 Keep the backend terminal running. In a second terminal, connect the unlocked
-Galaxy A51 with USB debugging authorized and open the installed standalone app:
+Galaxy A51 with USB debugging authorized. Run the install line once for this update and repeat the reverse and start lines after reconnecting:
 
 ```powershell
+cd C:\Users\W10\Desktop\Final_version_Footy_AI
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb devices
-& $adb -s R58N859K21V reverse tcp:18000 tcp:8000
-& $adb -s R58N859K21V shell am start -n com.footyai.finalapp/.MainActivity
+& $adb -d install -r .\artifacts\Footy-AI.apk
+& $adb -d reverse tcp:18000 tcp:8000
+& $adb -d shell am start -n com.footyai.finalapp/.MainActivity
 ```
 
 In the app's Settings, save `http://127.0.0.1:18000` as the API address, then tap
 Test connection. Repeat the reverse command after reconnecting the cable.
-The installed APK contains the frontend; it needs neither Expo Go nor Metro.
+The standalone APK includes the frontend. Expo Go and Metro are optional for development.
 See [Android installation](docs/ANDROID_INSTALL.md) to install or rebuild it.
 
 For an optional browser preview of the React Native frontend:
@@ -48,12 +71,12 @@ The backend uses port 8000. The React Native development server normally uses
 8081. The original browser client is at `http://localhost:8000`, and API docs at
 `http://localhost:8000/docs`.
 
-The original demo account is preserved: `demo@footyai.com` / `password123`.
+If authentication is enabled, sign in with your existing account.
 You can also create your own account from Sign Up.
 
 ## Connecting a phone
 
-Open **Server settings** on the login screen, or **Settings** after login.
+Open **Settings** on Home, or **Server settings** on the login screen.
 Use `http://<your-PC-Wi-Fi-IP>:8000` on a physical phone on the same network.
 Android emulator defaults to `http://10.0.2.2:8000`; browser and iOS simulator
 default to `http://localhost:8000`. The address is saved per installation.
@@ -113,6 +136,6 @@ Jobs are kept in memory and disappear when the backend restarts. Saved match
 summaries and media remain available in history. Run only one backend worker,
 because the original queue and model cache are process-local.
 
-The original login API returns a user ID rather than an authorization token.
-This copy preserves that API behavior. Its intended setup is the same local
-development/LAN setup as the source project.
+Login still returns a user ID. When database favorites are enabled, login also
+returns a token for that account's bookmarks. Match history is shared. Keep this
+server on a trusted local connection. Deletion requires a local or USB connection.

@@ -6,7 +6,7 @@ import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import { Body, Button, Card, ErrorText, Heading } from "./ui";
 
-function Player({ url }: { url: string }) {
+function Player({ url }) {
   const player = useVideoPlayer(url, (instance) => {
     instance.loop = false;
     instance.play();
@@ -14,12 +14,15 @@ function Player({ url }: { url: string }) {
   const { status, error } = useEvent(player, "statusChange", {
     status: player.status,
   });
+
   return (
     <>
       <VideoView
         player={player}
         nativeControls
-        fullscreenOptions={{ enable: true }}
+        fullscreenOptions={{
+          enable: true,
+        }}
         contentFit="contain"
         style={{
           width: "100%",
@@ -38,20 +41,17 @@ function Player({ url }: { url: string }) {
     </>
   );
 }
+
 export function VideoCard({
   url,
   title,
-  detail,
+  detail = undefined,
   playLabel = "▶ Play highlight",
-}: {
-  url: string;
-  title: string;
-  detail?: string;
-  playLabel?: string;
 }) {
-  const [playing, setPlaying] = useState(false),
-    [error, setError] = useState(""),
-    [saving, setSaving] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
   async function download() {
     setError("");
     setSaving(true);
@@ -72,14 +72,17 @@ export function VideoCard({
           dialogTitle: "Save or share highlight",
         });
       } finally {
-        await FileSystem.deleteAsync(file.uri, { idempotent: true });
+        await FileSystem.deleteAsync(file.uri, {
+          idempotent: true,
+        });
       }
     } catch (e) {
-      setError((e as Error).message);
+      setError(e.message);
     } finally {
       setSaving(false);
     }
   }
+
   return (
     <Card>
       <Heading>{title}</Heading>
@@ -100,14 +103,14 @@ export function VideoCard({
         </View>
       )}
       {/* Download/share disabled at the user's request; handler retained above.
-      <Button
+       <Button
         secondary
         title={saving ? "Downloading…" : "Download / share"}
         disabled={saving}
         onPress={download}
-      />
-      <ErrorText message={error} />
-      */}
+       />
+       <ErrorText message={error} />
+       */}
     </Card>
   );
 }

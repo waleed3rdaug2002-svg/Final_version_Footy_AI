@@ -4,8 +4,9 @@ import re
 import threading
 from pathlib import Path
 from uuid import uuid4
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, File, Form, UploadFile
 from pydantic import BaseModel
+from feature_flags import load_features, separate_reels_enabled
 
 router = APIRouter(prefix='/api/batches', tags=['batches'])
 ROOT = Path(__file__).resolve().parents[1] / 'batch_state'
@@ -16,7 +17,9 @@ def recover_interrupted_combines():
     for path in ROOT.glob('*.json'):
         with lock:
             batch=load(path.stem)
-            if batch['status']=='combining':
+            if batch.get('sequential') and batch['status'] not in ('completed', 'combine_failed'):
+                restore_queue(batch)
+            elif batch['status']=='combining':
                 batch.update(status='combine_failed',error='Server restarted while combining. Retry the combined highlight.')
                 save(batch)
 
@@ -49,12 +52,22 @@ def validate_teams(batch_id, first, second):
 class Create(BaseModel):
     user_id: int
     names: list[str]
+    sequential: bool = False
+    fixture_id: str | None = None
 
 @router.post('')
 def create(payload: Create):
+    if not load_features(log=False)["batch_uploads"]:
+        raise HTTPException(403, "Multiple uploads are disabled.")
+    if payload.fixture_id:
+        from ..match_lineups import validate_selection
+        try:
+            validate_selection(payload.fixture_id)
+        except ValueError as err:
+            raise HTTPException(422, str(err)) from err
     if not 2 <= len(payload.names) <= 50:
         raise HTTPException(422, 'Choose between 2 and 50 clips')
-    batch = dict(id=str(uuid4()), user_id=payload.user_id, status='uploading', reel=None,
+    batch = dict(id=str(uuid4()), user_id=payload.user_id, fixture_id=payload.fixture_id, sequential=payload.sequential, status='uploading', reel=None,
                  clips=[dict(id=str(uuid4()), name=n, upload_index=i, status='pending', clock=None,
                              job_id=None, excluded=False) for i,n in enumerate(payload.names)])
     with lock: save(batch)
@@ -67,19 +80,78 @@ def status(batch_id: str):
         batch = load(batch_id)
         for clip in batch['clips']:
             job = p._job_snapshot(clip.get('job_id'))
-            if job:
+            if job and not (batch.get('sequential') and job['status']=='completed' and not clip.get('persistence_job')):
                 clip.update(status=job['status'], progress_percent=job.get('progress_percent',0),
                             stage=job.get('stage'), error=job.get('error'),
                             team_candidates=job.get('team_candidates'), result=job.get('result'))
-            elif clip['status'] not in ('pending','completed','failed'):
+            elif not job and clip['status'] not in ('pending','completed','failed'):
                 clip.update(status='failed', error='Server restarted. Retry this clip.')
         save(batch)
         result = dict(batch)
-        result['clips'] = ordered(batch['clips'])
+        result['clips'] = [{k:v for k,v in c.items() if k != 'queued_path'} for c in ordered(batch['clips'])]
         return result
 
 class Attach(BaseModel):
     job_id: str
+
+
+@router.post('/{batch_id}/clips/{clip_id}/written-summary')
+def write_clip_summary(batch_id: str, clip_id: str):
+    from ..written_summary import MODEL, generate_summary
+    with lock:
+        batch = load(batch_id)
+    clip = next((item for item in batch['clips'] if item['id'] == clip_id), None)
+    if not clip or clip.get('excluded'):
+        raise HTTPException(404, 'Clip not found')
+    if clip['status'] != 'completed' or not clip.get('result'):
+        raise HTTPException(409, 'Finish analysing this clip first')
+    result = clip['result']
+    events = summary_events(result)
+    teams = [{'teamName': row['team_name']} for row in result['score_sheet']]
+    return {'clip_id': clip_id, 'model': MODEL,
+            'summary': generate_summary({'events': events, 'teams': teams})}
+
+def summary_events(result):
+    fps = result.get('fps') or 0
+    events = []
+    for event in result['events']:
+        actor = next((a for a in event.get('actors', []) if a.get('role') == 'fouler'), None) or event.get('scorer') or {}
+        events.append({
+            'eventType': event['event'],
+            'timeSec': event['frame'] / fps if fps > 0 and event.get('frame') is not None else None,
+            'teamName': actor.get('team_name') or event.get('team_name'),
+            'playerName': actor.get('player_name'),
+            'identityUnconfirmed': actor.get('unconfirmed'),
+        })
+    return events
+
+
+@router.get('/{batch_id}/written-summary')
+def saved_batch_summary(batch_id: str, team: str | None = None):
+    from .processing import read_match_summary
+    with lock:
+        match_id = load(batch_id).get("match_id")
+    return read_match_summary(match_id, team) if match_id else {"summary": None}
+
+
+@router.post('/{batch_id}/written-summary')
+def write_batch_summary(batch_id: str, team: str | None = None):
+    from .. import written_summary as recaps
+    with lock:
+        batch = load(batch_id)
+    if batch.get("match_id"):
+        from .processing import write_match_summary
+        return write_match_summary(batch["match_id"], team)
+    clips = [{"teams": [{"teamName": r["team_name"]} for r in c["result"]["score_sheet"]],
+              "events": summary_events(c["result"])} for c in ordered(batch["clips"])
+             if not c["excluded"] and c["status"] == "completed" and c.get("result")]
+    if not clips:
+        raise HTTPException(409, "Waiting for the first completed clip")
+    selected = recaps.selected_team(team, load_features(log=False), clips)
+    if selected:
+        clips = [recaps.for_team(c, selected) for c in clips]
+    return {"model": recaps.MODEL, "summary": recaps.generate_batch_summary(clips)}
+
 
 @router.post('/{batch_id}/clips/{clip_id}/attach')
 def attach(batch_id: str, clip_id: str, payload: Attach):
@@ -92,6 +164,8 @@ def attach(batch_id: str, clip_id: str, payload: Attach):
             raise HTTPException(404, 'Clip not found')
         if clip['status'] not in ('pending','failed') or batch['status'] in ('combining','completed'):
             raise HTTPException(409, 'This clip cannot be replaced')
+        if batch.get('sequential'):
+            raise HTTPException(409, 'Use the batch clip upload endpoint')
         if job.get('batch_id'):
             raise HTTPException(409, 'Job already belongs to a batch')
         if job['status'] not in ('queued','detecting_teams','awaiting_team_confirmation'):
@@ -103,6 +177,133 @@ def attach(batch_id: str, clip_id: str, payload: Attach):
         save(batch)
     p.job_queue.submit(read_clock, batch_id, clip_id, payload.job_id)
     return status(batch_id)
+
+REFERENCE_FIELDS = ('team_a_name', 'team_a_color', 'team_b_name', 'team_b_color', 'match_date')
+
+
+def next_clip(batch):
+    """Analyse in selection order; present results in match-clock order."""
+    included = sorted((c for c in batch['clips'] if not c['excluded']),
+                      key=lambda c: c['upload_index'])
+    return next((c for c in included if c['status'] != 'completed'), None)
+
+
+@router.post('/{batch_id}/clips/{clip_id}/upload', status_code=202)
+async def upload_clip(batch_id: str, clip_id: str, user_id: int = Form(...), video: UploadFile = File(...)):
+    from . import processing as p
+
+    def target():
+        batch = load(batch_id)
+        clip = next((c for c in batch['clips'] if c['id'] == clip_id), None)
+        if not clip or batch['user_id'] != user_id or not batch.get('sequential'):
+            raise HTTPException(404, 'Batch clip not found')
+        if clip['excluded'] or batch['status'] in ('completed','combining'):
+            raise HTTPException(409, 'Batch clip is closed')
+        return batch, clip
+
+    with lock:
+        _, clip = target()
+        if clip.get('job_id') and clip['status'] != 'failed':
+            return {'job_id': clip['job_id']}
+    path = await p._store_upload(video)
+    try:
+        with lock:
+            batch, clip = target()
+            if clip.get('job_id') and clip['status'] != 'failed':
+                path.unlink(missing_ok=True)
+                return {'job_id': clip['job_id']}
+            job_id = p._create_job(path, user_id)
+            p._set_job(job_id, batch_id=batch_id, serial_batch=True, status='waiting', stage='In queue')
+            clip.update(job_id=job_id, queued_path=str(path), status='waiting', clock=None,
+                        clock_checked=False, result=None, error=None)
+            batch['status'] = 'processing'
+            save(batch)
+    except Exception:
+        path.unlink(missing_ok=True)
+        raise
+    advance(batch_id)
+    return {'job_id': job_id}
+
+
+def advance(batch_id):
+    """Claim one ready upload, or enqueue the final reel, even with the app closed."""
+    from . import processing as p
+    with lock:
+        batch = load(batch_id)
+        if batch['status'] in ('completed', 'combining', 'combine_failed'):
+            return
+        clip = next_clip(batch)
+        if clip is None:
+            if any(not c['excluded'] for c in batch['clips']):
+                finish(batch_id)
+            return
+        if clip['status'] != 'waiting':
+            return
+        reference = batch.get('kit_reference')
+        job_id = clip['job_id']
+        clip['status'] = 'queued'
+        p._set_job(job_id, status='queued', stage='Starting clip', fixture_id=batch.get('fixture_id'), **(reference or {}))
+        save(batch)
+        p.job_queue.submit(start_clip, batch_id, clip['id'], job_id, bool(reference))
+
+
+def start_clip(batch_id, clip_id, job_id, has_reference):
+    from . import processing as p
+    read_clock(batch_id, clip_id, job_id)
+    if has_reference:
+        run_analysis(batch_id, job_id)
+    else:
+        p._detect_team_candidates(job_id)
+        record_failure(batch_id, job_id)
+
+
+def confirm_reference(batch_id, job_id, job):
+    from . import processing as p
+    with lock:
+        batch = load(batch_id)
+        batch['kit_reference'] = {key: job.get(key) for key in REFERENCE_FIELDS}
+        save(batch)
+        p.job_queue.submit(run_analysis, batch_id, job_id)
+
+
+def record_failure(batch_id, job_id):
+    from . import processing as p
+    job = p._job_snapshot(job_id)
+    if job and job['status'] == 'failed':
+        with lock:
+            batch = load(batch_id)
+            clip = next((c for c in batch['clips'] if c['job_id'] == job_id), None)
+            if clip:
+                clip.update(status='failed', error=job.get('error'))
+                save(batch)
+
+
+def run_analysis(batch_id, job_id):
+    from . import processing as p
+    p._process_job(job_id)
+    record_failure(batch_id, job_id)
+    advance(batch_id)
+
+
+def restore_queue(batch):
+    from . import processing as p
+    if batch['status'] == 'combining':
+        batch.update(status='combine_failed', error='Combining was interrupted. Resume to finish.')
+        save(batch)
+        return
+    for clip in batch['clips']:
+        if clip['excluded'] or clip['status'] in ('completed','failed','pending'):
+            continue
+        path = Path(clip.get('queued_path') or '')
+        if not path.is_file():
+            clip.update(status='failed', error='Upload unavailable after restart.')
+            continue
+        job_id = p._create_job(path, batch['user_id'])
+        p._set_job(job_id, batch_id=batch['id'], serial_batch=True, status='waiting', stage='In queue')
+        clip.update(job_id=job_id, status='waiting')
+    save(batch)
+    advance(batch['id'])
+
 
 def read_clock(batch_id, clip_id, job_id):
     import cv2
@@ -138,6 +339,8 @@ def read_clock(batch_id, clip_id, job_id):
     with lock:
         batch=load(batch_id)
         clip=next(c for c in batch['clips'] if c['id']==clip_id)
+        if clip.get('job_id') != job_id:
+            return
         clip.update(clock=value, clock_checked=True)
         save(batch)
 
@@ -150,6 +353,8 @@ def exclude(batch_id: str, clip_id: str):
             raise HTTPException(409,'Only failed or unuploaded clips can be excluded')
         clip['excluded']=True
         save(batch)
+        if batch.get('sequential'):
+            advance(batch_id)
     return status(batch_id)
 
 def checkpoint(batch_id, job_id):
@@ -159,16 +364,17 @@ def checkpoint(batch_id, job_id):
         clip=next(c for c in batch['clips'] if c['job_id']==job_id)
         job=p._job_snapshot(job_id)
         clip.update(result=job['result'], status=job['status'], progress_percent=100,
-                    persistence_job={k:job.get(k) for k in ('job_id','video_path','original_video_path','user_id','team_a_name','team_a_color','team_b_name','team_b_color','match_date')})
+                    persistence_job={k:job.get(k) for k in ('job_id','video_path','original_video_path','user_id','team_a_name','team_a_color','team_b_name','team_b_color','match_date','fixture_id')})
         save(batch)
 
 @router.post('/{batch_id}/finish')
 def finish(batch_id: str):
     from . import processing as p
     with lock:
-        batch=status(batch_id)
+        status(batch_id)
+        batch=load(batch_id)
         included=[c for c in batch['clips'] if not c['excluded']]
-        if not included or any(c['status']!='completed' or not c.get('clock_checked') for c in included):
+        if not included or any(c['status']!='completed' or not c.get('clock_checked') or not c.get('persistence_job') for c in included):
             raise HTTPException(409,'All included clips must finish first')
         if batch['status'] in ('combining','completed'): return batch
         teams=[{c['persistence_job']['team_a_name'],c['persistence_job']['team_b_name']} for c in included]
@@ -190,6 +396,7 @@ def combine(batch_id):
         folder=p.CLIP_DIR / batch_id
         folder.mkdir(exist_ok=True)
         normalized=[]
+        kinds=[]
         events=[]
         first=clips[0]['persistence_job']
         for clip in clips:
@@ -223,9 +430,20 @@ def combine(batch_id):
                     command[command.index('0:a:0?')]='1:a:0'
                 subprocess.run(command,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=600)
                 normalized.append(str(target))
+                kinds.append(highlight.get("event_types", []))
         reel=folder/'reel.mp4'
         if normalized and not concat_clips(normalized,str(reel)):
             raise RuntimeError('Could not combine highlights')
+        if separate_reels_enabled():
+            from highlights.export import EVENT_REEL_FILES
+            import logging
+            for kind, name in EVENT_REEL_FILES.items():
+                paths = [path for path, types in zip(normalized, kinds) if kind in types]
+                if paths:
+                    try:
+                        concat_clips(paths, str(folder / name))
+                    except OSError:
+                        logging.exception("Using individual highlights for %s", kind)
         # One persisted match for the batch; per-clip URLs and local times stay intact.
         job=dict(first, job_id=batch_id)
         match_id=p._persist_match(job,events,1.0)

@@ -9,6 +9,7 @@ its schema.
 import sys
 import types
 import unittest
+from unittest.mock import patch
 
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
@@ -228,6 +229,26 @@ class PersistMatchTests(unittest.TestCase):
             self.assertIsNone(occurrence.detected_player_name)
             self.assertIsNone(occurrence.player_id)
 
+    def test_performance_uses_saved_assists_independently_of_detection(self):
+        from backend.routers import history
+
+        scorer = dict(role="scorer", track_id=1, team_name="Real Madrid", jersey_number=7)
+        helper = dict(role="assister", track_id=2, team_name="Real Madrid", jersey_number=10)
+        event = dict(event="goal", frame=250, actors=[scorer, helper], scorer=scorer)
+        mid = processing._persist_match(self._job(), [event], fps=25)
+        with _fake_database.SessionLocal() as db:
+            for detection in (False, True):
+                for display in (False, True):
+                    flags = {"assister_name": detection, "player_performance": True,
+                             "performance_include_assisters": display}
+                    with patch.object(history, "load_features", return_value=flags):
+                        for performance in (True, False):
+                            rows = history.history_summaries(db=db, performance=performance)
+                            self.assertEqual([r["match"]["matchId"] for r in rows], [mid])
+                            roles = [o["role"] for o in rows[0]["occurBy"]]
+                            self.assertEqual("assister" in roles, display if performance else detection)
+                            self.assertEqual(rows[0]["events"][0]["jerseyNumber"], 7)
+
     def test_match_summary_reports_the_scorer_not_the_assister(self):
         # Regression: the summary used the LAST occurrence of each event, so a
         # goal with an assist showed the assister as the scorer.
@@ -241,7 +262,12 @@ class PersistMatchTests(unittest.TestCase):
         ]
         match_id = processing._persist_match(self._job(), events, fps=25.0)
         with _fake_database.SessionLocal() as db:
-            summary = processing.get_match_summary(match_id, db)
+            with patch.object(processing, "load_features", return_value={"assister_name": False}):
+                hidden = processing.get_match_summary(match_id, db)
+            with patch.object(processing, "load_features", return_value={"assister_name": True}):
+                summary = processing.get_match_summary(match_id, db)
+        self.assertEqual([row["role"] for row in hidden["occurBy"]], ["scorer"])
+        self.assertEqual(hidden["events"], summary["events"])
         goal = summary["events"][0]
         self.assertEqual(goal["jerseyNumber"], 7)
         self.assertEqual(goal["playerName"], "Vinicius")

@@ -133,6 +133,7 @@ def goal_roles(
     next_goal_seconds: Optional[float] = None,
     previous_goal_seconds: Optional[float] = None,
     other_team: bool = True,
+    *, name_assister: bool = True,
 ) -> Dict[str, Optional[dict]]:
     """Scorer, assister and a ruled-out phrase for a goal from the commentary.
 
@@ -178,7 +179,8 @@ def goal_roles(
             "passing" in mention.cues_after and "scoring" not in mention.cues_after
         )
         if credited_with_pass:
-            assist_scores[key] = assist_scores.get(key, 0.0) + (candidate.score + 1.5) * factor
+            if name_assister:
+                assist_scores[key] = assist_scores.get(key, 0.0) + (candidate.score + 1.5) * factor
             continue
         weight = candidate.score
         if "scoring" in mention.cues_before or "scoring" in mention.cues_after:
@@ -202,6 +204,8 @@ def goal_roles(
                 said[key][0], score, said[key][1], sum(scorer_scores.values()),
                 shared_with=None if key in named_clearly else shared.get(key),
             )
+    if not name_assister:
+        return result
     scorer_key = (
         (result["scorer"]["team_id"], result["scorer"]["jersey_number"]) if result["scorer"] else None
     )

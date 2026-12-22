@@ -57,7 +57,7 @@ def _report() -> int:
 def _print_summary(stats: SeedStats, dry_run: bool) -> None:
     verb = "would change" if dry_run else "changed"
     print(f"\nteams created {stats.teams_created}, matched {stats.teams_matched}")
-    print(f"aliases added {stats.aliases_added}")
+    print(f"aliases added {stats.aliases_added}, reassigned {stats.aliases_reassigned}")
     print(f"short codes {'to set' if dry_run else 'set'}: {stats.codes_set}")
     print(
         f"players {verb}: {stats.players_inserted} inserted, "

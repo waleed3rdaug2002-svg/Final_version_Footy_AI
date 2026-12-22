@@ -1,4 +1,65 @@
+# React Native update · December 2026
+
+The entry file `mobile/index.js` loads `mobile/App.jsx`. Screens and UI components use `.jsx`, while API calls and other logic use `.js`. Open `features.yaml` in the top project folder.
+Change one `enabled` value to `yes` or `no`, save and reopen the screen. Switches that
+affect analysis apply to future jobs. The existing detector settings remain in force.
+
+| What you want to change | Where to look |
+|---|---|
+| Guest mode or sign-in | `authentication`, `mobile/src/AuthSettings.jsx` |
+| Quick Actions, history and favorites | `mobile/src/Matches.jsx`, `backend/routers/favorites.py` |
+| Team and player records, name search and charts | `mobile/src/Performance.jsx`, `mobile/src/services/performance.js` |
+| Player photo picker and shirt numbers | `player_reference_images`, `mobile/src/RosterScreen.jsx` |
+| Video selection and upload progress | `mobile/src/UploadScreen.jsx`, `Transfer.jsx`, `api.js` |
+| Multi-clip queue and team photos | `batch_uploads`, `refresh_player_samples`, `BatchScreen.jsx`, `TeamPicker.jsx` |
+| Master reel and individual videos | `mobile/src/Highlights.jsx`, `highlights/export.py` |
+| Team filters, passes and goal build-up | `mobile/src/SummaryScreen.jsx`, `mobile/src/services/eventVisibility.js` |
+| Save or regenerate a recap | `save_written_summary`, `mobile/src/WrittenMatchSummary.jsx`, `backend/written_summary.py` |
+
+Open **Home → AI Analysis** to see shared history. Tap a star to save a favorite.
+Removing a star keeps the saved match. **Delete match** removes the selected results
+and saved summaries for everyone after confirmation. It keeps the source video, clips
+and roster. Set `delete_match` to `no` to hide and disable this action.
+
+## Performance
+
+Open **Performance** from Home or Match History. Start typing or pick a name.
+One remaining result opens automatically. **Clear** resets the selection.
+The main player dropdown only lists players credited in saved events.
+**Filter by team** can also show a team with no events for that player.
+The table opens the saved summary when you tap a match. Back keeps the filter.
+
+- `team_performance` and `player_performance` control the tabs and entry buttons.
+- `performance_search` controls search and the main dropdown. With search off,
+  select a table row. Use **Show all** if the table starts hidden.
+- `performance_include_assisters` includes existing assist records when enabled.
+  It leaves the settings for future video analysis unchanged.
+- `show_teams_initially` and `show_players_initially` show the comparison tables.
+  `show_team_chart_initially` and `show_player_chart_initially` control comparison
+  charts above visible lists. The main `team_performance_chart` and
+  `player_performance_chart` switches control all charts on their respective tabs.
+- `player_team_filter` enables the second dropdown. With it on,
+  `player_full_name_match` combines normalized names across rosters. With name
+  matching off, a checkbox offers to combine eligible separate player IDs.
+
+The older notes below describe the inherited source. Use `mobile/` for phone changes.
+
+---
+
 # Footy AI — How to Change Things (plain-language guide)
+
+Foul highlights show the shirt number and name recorded for the player who
+committed the foul. The mobile label is formatted in `mobile/src/domain.js`.
+
+On the multi-clip screen, read each clip’s results on its card. Once the
+batch is complete, tap **Open match summary** for the combined match.
+
+The two verified Chelsea–Manchester City clips from 12 November 2023 use
+the team sheets in `data/match_rosters/2023-11-12/` when you upload the
+original files again. Renaming a file is fine. Trimming or recompressing
+it changes its fingerprint and requires a new verified entry. If the two teams
+entered for a recognized clip differ from its fixture, the app asks you to
+correct the teams before analysis starts.
 
 ## Speech and missed-event fixes (27 November 2026)
 
@@ -20,17 +81,22 @@ Scorer-caption OCR in `scorer_identifier/goal_scorer.py` requires matching
 reads on two frames before it can override speech; a transient OCR name
 is not treated as an established scorer caption.
 
+For a known spelling mistake, add the spelling to the club roster's aliases and
+seed that club. For example, typing “Brendford” loads Brentford's squad even if
+an earlier upload saved a team with no named players under that spelling.
+
 When a challenge and a later penalty kick are linked, the scorer lookup
 excludes the identified offender from that kick. If the broadcast introduces
 the taker opposite the goalkeeper and later gives the taker's full name, the
 two mentions can resolve a single misspelled surname.
+This pairing also works when the transcript joins “or” to the goalkeeper's surname.
 
 The completed-analysis "Goals & players" heading, empty message, and player
-cards are commented out in `mobile/src/UploadScreen.tsx` at the user's request.
+cards are commented out in `mobile/src/UploadScreen.jsx` at the user's request.
 Restore the marked JSX block to show that section again.
 
 The match-date field and its help text are commented out in
-`mobile/src/UploadScreen.tsx` at the user's request (24 November 2026).
+`mobile/src/UploadScreen.jsx` at the user's request (24 November 2026).
 Restore that JSX block to show them again. New mobile analyses default to
 the current roster without a date; historical lineup selection remains in the API.
 
@@ -66,14 +132,18 @@ commands in [SETUP.md](../SETUP.md); the launch scripts have been removed.
 The standalone APK includes the frontend and needs no Metro server.
 The original Flutter paths and database names below are historical references.
 
-Current screen changes: `mobile/src/TeamPicker.tsx` now displays typed team-name
-fields beside the kit images. Its old dropdown and Another player controls are
-commented out. Download/share controls in `VideoCard.tsx` and another-analysis
-buttons in `UploadScreen.tsx` are also commented out. Home > Upload Match still
+For single and multi-clip uploads, tap **Choose team** under each kit photo.
+Search by name, code or alias and select the team. **Refresh player** cycles
+through the photos for that kit and keeps the selection.
+Download/share controls in `VideoCard.jsx` and another-analysis
+buttons in `UploadScreen.jsx` are also commented out. Home > Upload Match still
 starts a new upload after a completed or failed analysis when you leave and
 reopen that screen. Original video playback appears above event highlights in
 both the completed analysis and saved match screens.
-The player Reference images button in `mobile/src/Matches.tsx` is also commented
+To restore the Goal and Foul buttons in Highlights, comment out the category
+filter in `mobile/src/Matches.jsx`. All includes both kinds of clips.
+
+The player Reference images button in `mobile/src/Matches.jsx` is also commented
 out; its existing screen and backend remain available in the source.
 
 This guide is for anyone, including people who don't write code. It tells you
@@ -137,7 +207,7 @@ later) follows them by itself.
 |---|---|---|---|
 | `detect_goals` | Finds goals | Yes | No |
 | `goal_scorer_name` | Names who scored | Yes | No |
-| `assister_name` | Names who gave the assist | Yes | No |
+| `assister_name` | Enables assist attribution and displays saved assisters | No | No |
 | `score_jump_goals` | Counts a goal the score graphic shows only as a jump of one for each team. Its time and scorer are a guess | No | No |
 | `detect_shots` | Lists shots on target, with a clip | No | No |
 | `detect_saves` | Lists goalkeeper saves (no clip) | No | No |
@@ -297,11 +367,22 @@ phone and open it to install.
 
 ## Multiple-clip match uploads
 
-`mobile/src/BatchScreen.tsx` provides the multiple-clip workflow alongside the
+Choose **Upload multiple match clips**, select the videos together or use **Add more clips** to pick them individually, then tap **Upload 2 clips** (the count changes with your selection).
+
+`mobile/src/BatchScreen.jsx` provides the multiple-clip workflow alongside the
 unchanged single-upload screen. Only the active batch is shown; there is no
 previous-batches list. `backend/routers/batches.py` stores atomic JSON snapshots
 under `backend/batch_state`, reads clock text separately for ordering, and combines
 normalized event clips after all included clips complete. Each clip uses the
 existing processing pipeline. Batch clips defer SQL persistence until one combined
 match is saved. Failed clips can be reselected for retry or excluded. Refresh
-player in `TeamPicker.tsx` cycles samples without modifying the name field.
+player in `TeamPicker.jsx` cycles samples without modifying the name field.
+## Written match summaries
+
+Edit the **Clip Summary** card and button in `mobile/src/WrittenMatchSummary.jsx`.
+Edit the local Gemma prompt and event selection in `backend/written_summary.py`.
+Open a saved match or a completed batch clip to test the button against its event list.
+
+### Sequential match batches
+
+The mobile upload flow sends each selected file to its batch clip URL. The first clip supplies the kit samples. Later clips use the confirmed team names and kit colours. Change queue scheduling in `backend/routers/batches.py` and the live Highlights view in `mobile/src/BatchScreen.jsx`. The view refreshes every 2.5 seconds.

@@ -423,7 +423,7 @@ def _correct_goal_team(event, team_id, team_names, evidence):
             actor["team_id"], actor["team_name"] = event["team_id"], event["team_name"]
 
 
-def _commentary_goal_roles(events, words, mentions, fps):
+def _commentary_goal_roles(events, words, mentions, fps, *, name_assister=True):
     """{id(goal event): roles} - scorer, assister, ruled-out phrase from the commentary.
 
     Each goal's window stops at its neighbours, so a name said in the next
@@ -458,6 +458,7 @@ def _commentary_goal_roles(events, words, mentions, fps):
             next_goal_seconds=times[index + 1] if index + 1 < len(times) else None,
             previous_goal_seconds=times[index - 1] if index else None,
             other_team=not _team_from_scoreboard(goal),
+            name_assister=name_assister,
         )
     return roles
 
@@ -475,7 +476,8 @@ def _apply_commentary(events, words, mentions, fps, team_names, identity_tracker
     from commentary import foul_roles
 
     fps = max(float(fps), 1.0)
-    goal_roles_by_event = goal_roles_by_event or _commentary_goal_roles(events, words, mentions, fps)
+    if goal_roles_by_event is None:
+        goal_roles_by_event = _commentary_goal_roles(events, words, mentions, fps)
     for event in events:
         kind = str(event.get("event", "")).lower()
         seconds = int(event.get("frame", 0)) / fps
@@ -1539,7 +1541,8 @@ def process_video(args, progress_cb=None):
     pending_events = withdraw_saves_of_goals(pending_events)
     pending_events.sort(key=lambda event: int(event.get("frame", 0)))
     # Before passes are hidden: the last team-mate pass to the scorer.
-    _attach_pass_assisters(pending_events, fps)
+    if config.name_assister:
+        _attach_pass_assisters(pending_events, fps)
 
     # Shots and saves remain available above as attribution evidence. The web
     # profile exposes and persists only the configured event types.
@@ -1582,7 +1585,8 @@ def process_video(args, progress_cb=None):
     ):
         caption_ocr = paddle_ocr_fn(jersey_reader.engine)
     commentary_roles = (
-        _commentary_goal_roles(pending_events, commentary_words, commentary_mentions, fps)
+        _commentary_goal_roles(pending_events, commentary_words, commentary_mentions, fps,
+                               name_assister=config.name_assister)
         if commentary_mentions or commentary_words
         else {}
     )

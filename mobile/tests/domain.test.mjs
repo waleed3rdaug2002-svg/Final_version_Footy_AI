@@ -5,10 +5,31 @@ import {
   matchTeams,
   scoreboard,
   eventView,
+  clipEventTitle,
+  highlightTitle,
   visibleEvents,
   chronological,
   mediaUrl,
-} from "../src/domain.ts";
+} from "../src/domain.js";
+
+test("foul highlights use the fouler's shirt in saved and batch results", () => {
+  const event = { eventId: 1, eventType: "foul", jerseyNumber: 8 };
+  const victim = { eventId: 1, role: "fouled", detectedJerseyNo: 8 };
+  const fouler = { eventId: 1, role: "fouler", detectedPlayerName: "Antony", detectedJerseyNo: 21 };
+  const features = { flags: { fouler_name: true } };
+  assert.equal(eventView(event, [victim, fouler], features).title, "Foul — #21 Antony");
+  assert.equal(eventView(event, [victim], features).title, "Fouler unknown");
+  assert.equal(eventView(event, [fouler], { flags: {} }).title, "Foul");
+  assert.equal(clipEventTitle({ event: "foul", actors: [
+    { role: "fouled", jersey_number: 8 },
+    { role: "fouler", jersey_number: 20, player_name: "Diogo Dalot" },
+  ] }), "Foul — #20 Diogo Dalot");
+  assert.equal(highlightTitle({ url: "/clip", event_types: ["foul", "goal"] }, [
+    { event: "foul", clip_url: "/other", actors: [{ role: "fouler", jersey_number: 4 }] },
+    { event: "foul", clip_url: "/clip", actors: [{ role: "fouler", jersey_number: 21 }] },
+    { event: "goal", clip_url: "/clip" },
+  ]), "Foul — #21 · goal");
+});
 
 const teams = [
   {
@@ -45,7 +66,7 @@ test("server validation rejects credentials and paths, supports LAN and IPv6", (
   ])
     assert.throws(() => normalizeBaseUrl(value));
 });
-test("scoreboard joins scores by team ID rather than incidental ordering", () => {
+test("scoreboard counts clip goals instead of broadcast totals", () => {
   assert.deepEqual(
     scoreboard({
       teams: [
@@ -56,9 +77,14 @@ test("scoreboard joins scores by team ID rather than incidental ordering", () =>
         { teamId: 1, score: 3 },
         { teamId: 2, score: 1 },
       ],
+      events: [{ eventId: 9, eventType: "goal", teamName: "Away" }],
+      occurBy: [
+        { eventId: 9, role: "assister", teamName: "Away" },
+        { eventId: 9, role: "scorer", teamName: "Away" },
+      ],
     }),
     [
-      { team_name: "Home", score: 3 },
+      { team_name: "Home", score: 0 },
       { team_name: "Away", score: 1 },
     ],
   );

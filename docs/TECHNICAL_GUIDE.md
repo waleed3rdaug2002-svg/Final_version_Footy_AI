@@ -1,4 +1,82 @@
+# Native integration · 882c7a1
+
+Source [updated-footballmatch-summary-2.0](https://github.com/ayeshakaneez/footballmatchsummary/tree/882c7a1da96aa8133d9d3cd48061cb4d6b0ce9c2).
+The Python package is at the project root. The Expo client uses the event and
+performance services from the reference with typed declarations and native controls.
+
+- The server reads `features.yaml` via `feature_flags.py`. `GET /api/features`
+  supplies `mobile/src/features.js` on navigation and foregrounding.
+- `GET /api/history` returns shared saved cards. `GET /api/history/summaries?limit=3`
+  supplies the recent cards. Omit the limit for full history or statistics.
+  `GET /api/matches?user_id=...` remains available for legacy clients.
+- Each batch still saves one SQL match. Use its `matchId` for favorites and summaries.
+  `sourceMatchId` separates per-clip clocks when matching saved passes.
+  `GET /api/processing/lineups` supplies optional archived lineups for file uploads.
+  Automatic mode uses the existing verified footage and squad selection code.
+- The `favorites` and `favorite_sessions` tables store bookmarks and hashed bearer
+  tokens. `GET /api/favorites` lists card IDs. PUT or DELETE `/api/favorites/match:68`
+  changes a bookmark. Guests share a SQL list if `guest_favorites_backend` is enabled.
+  Accounts use `favorite_matches_backend`. When the relevant server switch is disabled,
+  `favorite_matches` enables device storage scoped by account and server.
+- `DELETE /api/matches/{id}` is local or USB only and requires `delete_match`.
+  It removes linked results, saved text and favorite links in one SQL transaction.
+- GET and POST `/api/matches/{id}/written-summary` read or generate a paragraph.
+  Optional `?team=` selects a team. A finished batch delegates to that match.
+  `match_summaries` has one row per match and selected team. An empty team
+  represents all teams. In-progress recaps are temporary. Regeneration replaces
+  the selected paragraph only after successful local generation.
+- `GET /api/players/roster` and `/api/players/roster-teams` supply the photo and
+  performance pickers. The app uses saved occurrence shirt numbers first.
+- The media exporter can use installed imageio-ffmpeg and PyAV when standalone
+  FFmpeg tools are missing. The optional separate reels reuse exported clips.
+
+The web setup script is for the upstream project. The native app uses SETUP.md
+and only `Final_version_Footy_Ai_DB`. Keep the API on a trusted local connection.
+The public history, guest features and local deletion are intended for local use.
+
+## Performance data flow
+
+The frontend uses plain JavaScript with JSX, React hooks and React Native controls. The entry point is `mobile/index.js`. Shared styles are at the end of `mobile/src/ui.jsx`.
+
+The Performance route in `mobile/App.jsx` retains its current state behind an
+opened match. `mobile/src/Performance.jsx` calls `Api.fetchAllMatches()` for
+`/api/history/summaries?performance=true`. This returns one row per saved match
+with occurrence roles and local clip information. Combined uploads already have a
+single SQL match ID. This ID opens the same summary route as a single upload.
+The history router uses `performance_include_assisters` to read previously
+saved assists independently of the detection setting.
+
+`services/performance.js` counts historical events by role. `services/performanceView.js`
+applies the twelve switches, selects records and prepares chart data without
+reordering the table. Only automatic name matching requests `/api/players/roster-teams`.
+Roster rows can add filter options but never add matches or performance counts.
+
+Run `npm.cmd test` in `mobile` for the records, filters and chart tests. Run
+`tests/test_persist_match.py` separately to check saved assist visibility.
+
+## Test isolation
+
+Run `tests/integration/native_favorites.py`, `tests/test_players_api.py` and
+`tests/test_persist_match.py` in separate pytest processes. Each uses its own
+temporary stand-in for the database module. Run `npm test` and `npm run typecheck`
+in `mobile/`. The historical reference follows.
+
+---
+
 # Footy AI - Technical Guide
+
+Mobile foul titles use the fouler’s `detectedJerseyNo` in saved matches and
+`jersey_number` in batch results. Both use the shared `foulTitle` formatter.
+
+`mobile/src/BatchScreen.jsx` renders results on each clip card and opens
+the completed batch’s `match_id` through **Open match summary**.
+
+At team confirmation, `backend.match_rosters.verified_clip_fixture` checks
+file size and SHA-256 against `data/match_rosters/verified_clips.json`.
+For recognized files the API validates the team pair before saving a batch
+confirmation. An explicit match date takes precedence over the fixture date.
+A match selects the dated lineup for analysis and persistence. All other
+undated clips use the normal database roster.
 
 ## Corroborated event recovery (27 November 2026)
 
@@ -32,19 +110,25 @@ Caption candidates must reach the existing two-frame agreement count before
 fusion. This prevents a one-frame text misread from defeating a clear spoken
 scorer. Candidate details are included in `details.scorer_evidence` for audit.
 
+Typed kit confirmation prefers a registered roster alias over a literal team
+without named players. Seeding an explicit roster alias may reassign an empty
+placeholder's own spelling. Existing match IDs and team rows are preserved.
+
 A named offender is excluded from commentary scorer candidates when the foul's
 recorded supporting penalty frame is within two seconds of the goal.
 `find_mentions` also recognizes a taker/keeper pairing when the transcript
 later spells the taker's full name exactly. It checks roster uniqueness and
 the opposing goalkeeper before using this evidence for a single sound-alike.
+It also checks whether Whisper combined “or”, “vs” or “versus” with an exact
+goalkeeper name in one token. A token that already names a roster player stays intact.
 
 The completed-analysis Goals & players section is commented out in
-`mobile/src/UploadScreen.tsx`. This hides its heading, empty state, scorer images,
+`mobile/src/UploadScreen.jsx`. This hides its heading, empty state, scorer images,
 names, and assist details on that screen only; result data and the separate
 match summary are unchanged.
 
 As of 24 November 2026, the team-confirmation match-date input and help text
-are commented out in `mobile/src/UploadScreen.tsx`. Date state and API support
+are commented out in `mobile/src/UploadScreen.jsx`. Date state and API support
 are retained; fresh mobile uploads omit the empty date and use current rosters.
 An Android rebuild/install is required for the installed standalone client to
 display this UI change.
@@ -80,13 +164,16 @@ For the installed standalone APK, forward phone port 18000 to PC port 8000 and
 save `http://127.0.0.1:18000` in app Settings. No Metro server is required.
 The upstream Flutter paths and branch references below are historical.
 
-The current mobile client submits `team_1_name` and `team_2_name` through the
-existing confirmation API, without requiring roster dropdown IDs. The former
-dropdown, alternate-player, another-analysis and download/share controls remain
-commented in the source. Completed/failed active-job storage is cleared so
+Single and multi-clip uploads use `mobile/src/TeamPicker.jsx` to load
+`GET /api/teams` during kit confirmation. Each clip submits the selected
+`team_1_id`, `team_2_id` and corresponding names through the confirmation API.
+Completed/failed active-job storage is cleared so
 returning to Upload Match can start a new job.
-The player Reference images action in `mobile/src/Matches.tsx` is commented
-out; `ReferencesScreen.tsx` and its API endpoints are retained.
+In `mobile/src/Matches.jsx`, the Highlights button list excludes goal and foul.
+The All view still includes those events and the match highlight reel.
+
+The player Reference images action in `mobile/src/Matches.jsx` is commented
+out; `ReferencesScreen.jsx` and its API endpoints are retained.
 
 Completed uploads are copied byte-for-byte into `backend/originals/` before
 persistence and temporary-upload cleanup. The existing `matches.source_video`
@@ -474,7 +561,7 @@ deleting the file changes nothing.
 | --- | --- | --- | --- | --- |
 | `detect_goals` | Goals | yes | `goal` | yes |
 | `goal_scorer_name` | Goal scorer name | yes | - | yes |
-| `assister_name` | Assist name | yes | - | yes |
+| `assister_name` | Assist name | no | - | no |
 | `detect_shots` | Shots on target | no | `shot` | no |
 | `detect_saves` | Saves | no | `save` | no |
 | `detect_fouls` | Fouls | yes | `foul` | yes |
@@ -503,7 +590,7 @@ its own partial dict (tests do).
 | --- | --- | --- |
 | `detect_goals` | `output_events` (via `visible_event_types`) | Goals are still detected internally (the scoreboard, shot, spotting and merge logic still run) but are filtered out by `goal_output_events(...)` before naming, so they are not named, not clipped, not stored. The final score can still come from the score graphic (`final_score_by_team`), otherwise it is 0-0. |
 | `goal_scorer_name` | `name_goal_scorer` | `_improve_goal_scorers` (caption OCR, celebration vote, commentary vote, fusion) is skipped; `apply_name_switches` then clears `jersey_number`, `player_name`, confidences and `identity_source` on the scorer and scorer actors. The per-goal live OCR inside `_resolve_identities` still runs. |
-| `assister_name` | `name_assister` | `apply_name_switches` removes actors with role `assister` from goals. `_attach_pass_assisters` and the commentary still compute it first. |
+| `assister_name` | `name_assister` | When disabled, pass tracking and commentary skip assist attribution. Saved match responses omit assister rows. Re-enabling the switch makes previously stored assisters visible again. |
 | `detect_shots` | `output_events` | Shots are still detected (they drive goals, saves and score-change attribution) but are not returned/stored. |
 | `detect_saves` | `output_events` | Same as shots. |
 | `detect_fouls` | `detect_fouls`, `output_events` | `TrackEventDetector` is built with `detect_fouls=False`, so `FoulDetector` is not created at all (`track_events/detector.py`, `__init__`). |
@@ -2665,6 +2752,7 @@ traced by reading, not observed on a device or a live database.
 ## Batch orchestration
 
 POST /api/batches creates a persistent batch manifest with ordered upload slots.
+The mobile picker collects files across selections and creates the batch when the user taps Upload. A missing server batch clears the saved local ID so selection can resume.
 Existing submit-file and confirm-teams APIs still process each clip. The attach
 endpoint marks a job as a batch member before team confirmation. Batch members
 skip individual SQL match creation, retaining their per-clip results and media;
@@ -2676,3 +2764,17 @@ Media normalization uses H.264 1280x720/25fps and AAC stereo before concatenatio
 AsyncStorage stores the active batch ID; atomic server JSON preserves results.
 After a server restart, unfinished clip jobs require retry (reselect the source).
 No detector models, thresholds or event/identity logic are changed.
+## Written match summaries
+
+`POST /api/matches/{match_id}/written-summary` returns `match_id`, `model` and
+`summary` from the saved SQL event rows. A completed batch clip uses
+`POST /api/batches/{batch_id}/clips/{clip_id}/written-summary` and returns its
+`clip_id` instead. The combined match omits clip-relative timestamps from the prompt.
+Ollama serves `gemma3:4b` on loopback port 11434. Event counts cover every saved
+event. Up to 20 incidents supply details, with goals, fouls, penalties and cards
+prioritized. Empty clips return a fixed sentence. The paragraph lives in the open
+screen; generation does not run the detector or write to the match.
+
+### Sequential match batches
+
+Create with `POST /api/batches` and `sequential: true`, then send each file and user ID to `POST /api/batches/{id}/clips/{clip_id}/upload`. The worker runs in selection order, persists the first confirmed kit mapping and match date, and passes them to the ordinary per-clip pipeline. Player identification uses each clip's own frames. Status lists results in match-clock order. The server starts the combined reel after all included clips finish, even with the client closed. The batch written-summary endpoint summarises completed clips.

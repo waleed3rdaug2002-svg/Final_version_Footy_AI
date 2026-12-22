@@ -87,7 +87,8 @@ def _pass():
 class NameSwitchTests(unittest.TestCase):
     def test_everything_on_keeps_names(self):
         events = [_goal(), _pass()]
-        apply_name_switches(events, PipelineConfig.short_clip(features=dict(DEFAULTS, detect_passes=True, passer_name=True)))
+        apply_name_switches(events, PipelineConfig.short_clip(features=dict(
+            DEFAULTS, assister_name=True, detect_passes=True, passer_name=True)))
         self.assertEqual(events[0]["scorer"]["player_name"], "Vinicius Junior")
         self.assertEqual(len(events[0]["actors"]), 2)
         self.assertIn("Modric", describe_event(events[1]))

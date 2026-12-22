@@ -28,6 +28,23 @@ GO
 CREATE UNIQUE INDEX ix_users_email ON users (email);
 GO
 
+CREATE TABLE favorite_sessions (
+	token_hash VARCHAR(64) NOT NULL, 
+	user_id INTEGER NOT NULL, 
+	expires_at DATETIME NOT NULL, 
+	PRIMARY KEY (token_hash), 
+	FOREIGN KEY(user_id) REFERENCES users (user_id)
+);
+GO
+
+CREATE TABLE favorites (
+	user_id INTEGER NOT NULL, 
+	card_id VARCHAR(50) NOT NULL, 
+	PRIMARY KEY (user_id, card_id), 
+	FOREIGN KEY(user_id) REFERENCES users (user_id)
+);
+GO
+
 CREATE TABLE matches (
 	match_id INTEGER NOT NULL IDENTITY, 
 	match_date DATETIME NOT NULL, 
@@ -89,6 +106,19 @@ CREATE TABLE events (
 	clip_end_seconds FLOAT NULL, 
 	PRIMARY KEY (event_id), 
 	FOREIGN KEY(match_id) REFERENCES matches (match_id)
+);
+GO
+
+CREATE TABLE match_summaries (
+	summary_id INTEGER NOT NULL IDENTITY, 
+	match_id INTEGER NULL, 
+	batch_id VARCHAR(36) NULL, 
+	team NVARCHAR(100) NULL, 
+	summary_text NVARCHAR(max) NOT NULL, 
+	PRIMARY KEY (summary_id), 
+	CHECK ((match_id IS NULL AND batch_id IS NOT NULL) OR (match_id IS NOT NULL AND batch_id IS NULL)), 
+	CONSTRAINT uq_match_summary_team UNIQUE (match_id, batch_id, team), 
+	FOREIGN KEY(match_id) REFERENCES matches (match_id) ON DELETE CASCADE
 );
 GO
 

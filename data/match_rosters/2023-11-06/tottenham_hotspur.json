@@ -1,0 +1,89 @@
+{
+  "team_name": "Tottenham Hotspur",
+  "match_date": "2023-11-06",
+  "source": "https://www.espn.com/soccer/lineups/_/gameId/671139",
+  "scope": "Matchday lineup including substitutes",
+  "players": [
+    {
+      "jersey_no": 13,
+      "name": "Guglielmo Vicario",
+      "position": "GK"
+    },
+    {
+      "jersey_no": 37,
+      "name": "Micky van de Ven"
+    },
+    {
+      "jersey_no": 17,
+      "name": "Cristian Romero"
+    },
+    {
+      "jersey_no": 38,
+      "name": "Destiny Udogie"
+    },
+    {
+      "jersey_no": 23,
+      "name": "Pedro Porro"
+    },
+    {
+      "jersey_no": 10,
+      "name": "James Maddison"
+    },
+    {
+      "jersey_no": 8,
+      "name": "Yves Bissouma"
+    },
+    {
+      "jersey_no": 29,
+      "name": "Pape Matar Sarr"
+    },
+    {
+      "jersey_no": 7,
+      "name": "Son Heung-Min"
+    },
+    {
+      "jersey_no": 22,
+      "name": "Brennan Johnson"
+    },
+    {
+      "jersey_no": 21,
+      "name": "Dejan Kulusevski"
+    },
+    {
+      "jersey_no": 18,
+      "name": "Giovani Lo Celso"
+    },
+    {
+      "jersey_no": 11,
+      "name": "Bryan Gil"
+    },
+    {
+      "jersey_no": 15,
+      "name": "Eric Dier"
+    },
+    {
+      "jersey_no": 5,
+      "name": "Pierre-Emile Højbjerg"
+    },
+    {
+      "jersey_no": 20,
+      "name": "Fraser Forster"
+    },
+    {
+      "jersey_no": 4,
+      "name": "Oliver Skipp"
+    },
+    {
+      "jersey_no": 9,
+      "name": "Richarlison"
+    },
+    {
+      "jersey_no": 12,
+      "name": "Emerson Royal"
+    },
+    {
+      "jersey_no": 30,
+      "name": "Rodrigo Bentancur"
+    }
+  ]
+}

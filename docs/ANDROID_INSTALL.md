@@ -17,13 +17,12 @@ publishing to a store requires a separate release-signing setup.
    ```powershell
    $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
    & $adb devices
-   & $adb -s R58N859K21V reverse tcp:18000 tcp:8000
-   & $adb -s R58N859K21V shell am start -n com.footyai.finalapp/.MainActivity
+   & $adb -d reverse tcp:18000 tcp:8000
+   & $adb -d shell am start -n com.footyai.finalapp/.MainActivity
    ```
 
    In app Settings, save `http://127.0.0.1:18000` and tap Test connection.
-4. Log in to Footy AI. The original demo login is `demo@footyai.com` with password
-   `password123`.
+4. Sign in if authentication is enabled. Guest mode is the default.
 
 The APK build default is `http://127.0.0.1:8000`; the saved app setting above
 overrides it. ADB reverse forwards phone port 18000 to PC port 8000.
@@ -38,15 +37,15 @@ for example `http://192.168.1.10:8000`, with both devices on the same network.
 With the project dependencies, Android SDK and Java 17 installed, run:
 
 ```powershell
-.\Build-Android.ps1
+.\Build-Android.ps1 -ApiBaseUrl 'http://127.0.0.1:18000'
 ```
 
 Install or update the APK with Android platform tools:
 
 ```powershell
 & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d install -r .\artifacts\Footy-AI.apk
-& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -s R58N859K21V reverse tcp:18000 tcp:8000
-& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -s R58N859K21V shell am start -n com.footyai.finalapp/.MainActivity
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d reverse tcp:18000 tcp:8000
+& "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -d shell am start -n com.footyai.finalapp/.MainActivity
 ```
 
 This APK targets ARM64 phones, including the connected Samsung Galaxy A51.

@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 from time import perf_counter
 from typing import Dict, Iterator
+from feature_flags import load_features
 
 
 @dataclass(frozen=True)
@@ -40,7 +41,7 @@ class PipelineConfig:
     # Who to name. Off = the event is kept but its players stay unnamed (and,
     # for passes, no shirt reading or identity work is spent on them).
     name_goal_scorer: bool = True
-    name_assister: bool = True
+    name_assister: bool = field(default_factory=lambda: load_features(log=False)["assister_name"])
     name_pass_players: bool = True
     name_foul_players: bool = True
     # A foul / card needs two kinds of evidence (spotting/match_events.py).

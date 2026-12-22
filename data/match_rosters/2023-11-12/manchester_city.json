@@ -1,0 +1,85 @@
+{
+  "team_name": "Manchester City",
+  "match_date": "2023-11-12",
+  "scope": "Matchday lineup including substitutes",
+  "source": "https://www.espn.com/soccer/lineups/_/gameId/671150",
+  "players": [
+    {
+      "jersey_no": 10,
+      "name": "Jack Grealish"
+    },
+    {
+      "jersey_no": 82,
+      "name": "Rico Lewis"
+    },
+    {
+      "jersey_no": 33,
+      "name": "Scott Carson"
+    },
+    {
+      "jersey_no": 52,
+      "name": "Oscar Bobb"
+    },
+    {
+      "jersey_no": 18,
+      "name": "Stefan Ortega"
+    },
+    {
+      "jersey_no": 4,
+      "name": "Kalvin Phillips"
+    },
+    {
+      "jersey_no": 27,
+      "name": "Matheus Nunes"
+    },
+    {
+      "jersey_no": 8,
+      "name": "Mateo Kovacic"
+    },
+    {
+      "jersey_no": 31,
+      "name": "Ederson",
+      "position": "GK"
+    },
+    {
+      "jersey_no": 3,
+      "name": "Rúben Dias"
+    },
+    {
+      "jersey_no": 24,
+      "name": "Josko Gvardiol"
+    },
+    {
+      "jersey_no": 2,
+      "name": "Kyle Walker"
+    },
+    {
+      "jersey_no": 25,
+      "name": "Manuel Akanji"
+    },
+    {
+      "jersey_no": 16,
+      "name": "Rodri"
+    },
+    {
+      "jersey_no": 11,
+      "name": "Jérémy Doku"
+    },
+    {
+      "jersey_no": 47,
+      "name": "Phil Foden"
+    },
+    {
+      "jersey_no": 9,
+      "name": "Erling Haaland"
+    },
+    {
+      "jersey_no": 20,
+      "name": "Bernardo Silva"
+    },
+    {
+      "jersey_no": 19,
+      "name": "Julián Álvarez"
+    }
+  ]
+}

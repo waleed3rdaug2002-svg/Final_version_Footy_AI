@@ -1,4 +1,5 @@
 """Date-scoped lineups; never replace today's database roster for an old video."""
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
@@ -11,6 +12,18 @@ LINEUP_DIR = Path(__file__).resolve().parents[1] / "data" / "match_rosters"
 def team_key(name: str) -> str:
     value = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "_", value).strip("_")
+
+
+def verified_clip_fixture(video: Path) -> dict | None:
+    """Resolve known footage against its fixture before loading the squads."""
+    index = json.loads((LINEUP_DIR / "verified_clips.json").read_text(encoding="utf-8"))
+    size = video.stat().st_size
+    candidates = [entry for entry in index if entry["size"] == size]
+    if candidates:
+        with video.open("rb") as source:
+            digest = hashlib.file_digest(source, "sha256").hexdigest()
+        return next((entry for entry in candidates if entry["sha256"] == digest), None)
+    return None
 
 
 def match_squad(team_name: str, match_date: str, root: Path = LINEUP_DIR) -> list[dict]:

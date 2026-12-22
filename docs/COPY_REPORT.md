@@ -27,7 +27,7 @@ function names. Reference checkouts and their Git metadata are not delivery file
 
 ## Intentional differences
 
-1. `mobile/` is a React Native/Expo TypeScript port of the linked mobile client's
+1. `mobile/` is a React Native/Expo JavaScript port of the linked mobile client's
    live screens, using the same FastAPI endpoints. The original mobile client's
    white/green palette, Lexend typeface, navigation labels, and staged workflow
    are retained. Native UI controls replace Flutter widgets and browser elements.
@@ -54,22 +54,22 @@ ORM models, relationship definitions, and migrations are unchanged.
 
 | Original behavior | React Native implementation |
 | --- | --- |
-| Splash/session restoration | `mobile/App.tsx`, local session storage |
-| Login, signup, password confirmation/visibility/strength | `src/AuthSettings.tsx` |
-| Home and recent five analyses | `src/Matches.tsx` |
-| AI Predictions (the source actually lists analyzed matches by date) | `src/Matches.tsx`, history refresh every 8 seconds |
-| File upload (2 GB; MP4/MOV/AVI/MKV) | `src/UploadScreen.tsx`, native document picker |
-| Direct video URL from the source web client | `src/UploadScreen.tsx` |
-| Queue/progress/failure and two-second status polling | `src/UploadScreen.tsx` |
-| Evidence images, Another player, searchable teams, aliases/codes/accents | `src/TeamPicker.tsx`, `src/domain.ts` |
-| Confirm both distinct teams through unchanged payloads | `src/api.ts` |
-| Full-time score, scorer image/number/name, assister, unknown identities | `src/UploadScreen.tsx`, `src/Matches.tsx` |
-| Persisted summaries and participant roles | `src/Matches.tsx`, `src/domain.ts` |
-| Server feature switches for all event types | `src/api.ts`, `src/domain.ts`, `src/Matches.tsx` |
-| Highlight filters, individual clips, reel, play/pause/seek/fullscreen | `src/Matches.tsx`, `src/VideoCard.tsx` |
-| Clip download/export | `src/VideoCard.tsx`, native save/share sheet |
-| Server address setting/reset and session persistence | `src/AuthSettings.tsx`, `mobile/App.tsx` |
-| Player reference-image API (previously no screen) | Original API retained; `src/ReferencesScreen.tsx` exposes it for match players |
+| Splash/session restoration | `mobile/App.jsx`, local session storage |
+| Login, signup, password confirmation/visibility/strength | `src/AuthSettings.jsx` |
+| Home and recent five analyses | `src/Matches.jsx` |
+| AI Predictions (the source actually lists analyzed matches by date) | `src/Matches.jsx`, history refresh every 8 seconds |
+| File upload (2 GB; MP4/MOV/AVI/MKV) | `src/UploadScreen.jsx`, native document picker |
+| Direct video URL from the source web client | `src/UploadScreen.jsx` |
+| Queue/progress/failure and two-second status polling | `src/UploadScreen.jsx` |
+| Evidence images, Another player, searchable teams, aliases/codes/accents | `src/TeamPicker.jsx`, `src/domain.js` |
+| Confirm both distinct teams through unchanged payloads | `src/api.js` |
+| Full-time score, scorer image/number/name, assister, unknown identities | `src/UploadScreen.jsx`, `src/Matches.jsx` |
+| Persisted summaries and participant roles | `src/Matches.jsx`, `src/domain.js` |
+| Server feature switches for all event types | `src/api.js`, `src/domain.js`, `src/Matches.jsx` |
+| Highlight filters, individual clips, reel, play/pause/seek/fullscreen | `src/Matches.jsx`, `src/VideoCard.jsx` |
+| Clip download/export | `src/VideoCard.jsx`, native save/share sheet |
+| Server address setting/reset and session persistence | `src/AuthSettings.jsx`, `mobile/App.jsx` |
+| Player reference-image API (previously no screen) | Original API retained; `src/ReferencesScreen.jsx` exposes it for match players |
 | Rosters, spreadsheet import, CLI enrollment, evaluation/training tools | Original Python scripts retained |
 
 The unrelated frozen C# backend and obsolete Node helper in the *reference mobile

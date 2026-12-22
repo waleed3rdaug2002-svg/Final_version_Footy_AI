@@ -272,13 +272,24 @@ def find_mentions(words: Sequence[Word], squads: Dict[int, Sequence[dict]]) -> L
                 full_support.setdefault(span[-1], []).append((words[at].start, key, similarity))
     repeated_sound_support = {}
     token_counts = Counter(flat)
+    keeper_teams = {}
+    roster_tokens = {k.tokens[0] for k in keys if len(k.tokens) == 1}
+    for key in keys:
+        if len(key.tokens) == 1 and key.player.get("position") == "GK":
+            keeper_teams.setdefault(key.tokens[0], set()).add(key.team_id)
     for at, spoken in enumerate(flat):
         if len(spoken) < 5 or spoken in COMMON_WORDS:
             continue
         keepers = set()
-        if at + 2 < len(flat) and flat[at + 1] in {"or", "vs", "versus"}:
-            keepers = {k.team_id for k in by_letter.get(flat[at + 2][:1], ())
-                       if k.tokens == (flat[at + 2],) and k.player.get("position") == "GK"}
+        if at + 1 < len(flat):
+            following = flat[at + 1]
+            for connector in ("or", "vs", "versus"):
+                if following == connector and at + 2 < len(flat):
+                    keepers.update(keeper_teams.get(flat[at + 2], ()))
+                elif following.startswith(connector) and following not in roster_tokens:
+                    # Whisper can join the connector and keeper's surname in one word.
+                    # Accept only an exact roster keeper after removing the connector.
+                    keepers.update(keeper_teams.get(following[len(connector):], ()))
         context = flat[max(0, at - CUE_WINDOW):at + CUE_WINDOW + 1]
         repeated = token_counts[spoken] >= 2 and any(
             t in SCORING_CUES | {"penalty", "penalties", "versus"} for t in context)

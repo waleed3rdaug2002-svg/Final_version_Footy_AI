@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import * as DocumentPicker from "expo-document-picker";
-import { Api, type ReferenceListing } from "./api";
 import {
   Page,
   Title,
@@ -12,17 +11,12 @@ import {
   Loading,
 } from "./ui";
 
-export function ReferencesScreen({
-  api,
-  playerId,
-}: {
-  api: Api;
-  playerId: number;
-}) {
-  const [listing, setListing] = useState<ReferenceListing | null>(null),
-    [error, setError] = useState(""),
-    [busy, setBusy] = useState(false),
-    [message, setMessage] = useState("");
+export function ReferencesScreen({ api, playerId }) {
+  const [listing, setListing] = useState(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
   useEffect(() => {
     let alive = true;
     api
@@ -37,18 +31,20 @@ export function ReferencesScreen({
       alive = false;
     };
   }, [api, playerId]);
-  async function run(action: () => Promise<void>) {
+
+  async function run(action) {
     setBusy(true);
     setError("");
     setMessage("");
     try {
       await action();
     } catch (e) {
-      setError((e as Error).message);
+      setError(e.message);
     } finally {
       setBusy(false);
     }
   }
+
   return (
     <Page>
       <Title>Player reference images</Title>

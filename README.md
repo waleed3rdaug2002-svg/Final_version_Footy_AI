@@ -1,3 +1,12 @@
+# Footy AI for React Native
+
+See [SETUP.md](SETUP.md) for the phone and local server, [feature controls](features.yaml)
+for the switches and [the native integration guide](docs/TECHNICAL_GUIDE.md) for the
+December 2026 update from commit 882c7a1. The existing detector configuration,
+SQL Server database, match records, media directories and model paths are retained.
+
+---
+
 # Final Footy AI — React Native + FastAPI
 
 This copy uses the React Native app in `mobile/` and its own SQL Server database,

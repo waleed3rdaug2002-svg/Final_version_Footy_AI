@@ -32,7 +32,14 @@ BITRATE_CEILINGS = ((1080, 8_000_000), (720, 5_000_000), (0, 2_500_000))
 
 
 def ffmpeg_binary() -> Optional[str]:
-    return os.environ.get("FFMPEG_BINARY") or shutil.which("ffmpeg")
+    configured = os.environ.get("FFMPEG_BINARY") or shutil.which("ffmpeg")
+    if configured:
+        return configured
+    try:
+        from imageio_ffmpeg import get_ffmpeg_exe
+        return get_ffmpeg_exe()
+    except (ImportError, RuntimeError, OSError):
+        return None
 
 
 def ffprobe_binary() -> Optional[str]:
@@ -48,10 +55,19 @@ class SourceInfo:
 
 
 def probe(path: str) -> Optional[SourceInfo]:
-    """Size, audio presence and video bitrate of a file, or None without ffprobe."""
+    """Read video metadata with ffprobe or the existing PyAV installation."""
     ffprobe = ffprobe_binary()
     if not ffprobe:
-        return None
+        try:
+            import av
+            with av.open(path) as source:
+                if not source.streams.video:
+                    return None
+                video = source.streams.video[0]
+                return SourceInfo(video.width, video.height, bool(source.streams.audio),
+                                  video.bit_rate or source.bit_rate or None)
+        except (ImportError, OSError, ValueError):
+            return None
     try:
         completed = subprocess.run(
             [

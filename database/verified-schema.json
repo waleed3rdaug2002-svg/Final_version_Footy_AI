@@ -82,7 +82,93 @@
           }
         }
       ],
-      "rows": 1
+      "rows": 3
+    },
+    "favorites": {
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "card_id",
+          "type": "VARCHAR(50) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "user_id",
+          "card_id"
+        ],
+        "name": "PK__favorite__72611712CC22BA9D",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__favorites__user___6FE99F9F",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [],
+      "unique_constraints": [],
+      "rows": 0
+    },
+    "favorite_sessions": {
+      "columns": [
+        {
+          "name": "token_hash",
+          "type": "VARCHAR(64) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "expires_at",
+          "type": "DATETIME",
+          "nullable": false
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "token_hash"
+        ],
+        "name": "PK__favorite__9F6BDB124210C0F1",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__favorite___user___72C60C4A",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "users",
+          "referred_columns": [
+            "user_id"
+          ],
+          "options": {}
+        }
+      ],
+      "indexes": [],
+      "unique_constraints": [],
+      "rows": 0
     },
     "teams": {
       "columns": [
@@ -154,7 +240,7 @@
           }
         }
       ],
-      "rows": 117
+      "rows": 118
     },
     "team_aliases": {
       "columns": [
@@ -223,7 +309,7 @@
           }
         }
       ],
-      "rows": 152
+      "rows": 153
     },
     "players": {
       "columns": [
@@ -304,7 +390,7 @@
           }
         }
       ],
-      "rows": 3171
+      "rows": 3174
     },
     "matches": {
       "columns": [
@@ -393,7 +479,92 @@
           }
         }
       ],
-      "rows": 2
+      "rows": 70
+    },
+    "match_summaries": {
+      "columns": [
+        {
+          "name": "summary_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "match_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "batch_id",
+          "type": "VARCHAR(36) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "team",
+          "type": "NVARCHAR(100) COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": true
+        },
+        {
+          "name": "summary_text",
+          "type": "NVARCHAR COLLATE \"SQL_Latin1_General_CP1_CI_AS\"",
+          "nullable": false
+        }
+      ],
+      "primary_key": {
+        "constrained_columns": [
+          "summary_id"
+        ],
+        "name": "PK__match_su__85F93E83053443A6",
+        "dialect_options": {
+          "mssql_clustered": true
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "FK__match_sum__match__778AC167",
+          "constrained_columns": [
+            "match_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "matches",
+          "referred_columns": [
+            "match_id"
+          ],
+          "options": {
+            "ondelete": "CASCADE"
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_match_summary_team",
+          "unique": true,
+          "column_names": [
+            "match_id",
+            "batch_id",
+            "team"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "unique_constraints": [
+        {
+          "name": "uq_match_summary_team",
+          "unique": true,
+          "column_names": [
+            "match_id",
+            "batch_id",
+            "team"
+          ],
+          "dialect_options": {
+            "mssql_include": [],
+            "mssql_clustered": false
+          }
+        }
+      ],
+      "rows": 0
     },
     "plays": {
       "columns": [
@@ -455,7 +626,7 @@
       ],
       "indexes": [],
       "unique_constraints": [],
-      "rows": 4
+      "rows": 140
     },
     "events": {
       "columns": [
@@ -530,7 +701,7 @@
       ],
       "indexes": [],
       "unique_constraints": [],
-      "rows": 2
+      "rows": 125
     },
     "occurrences": {
       "columns": [
@@ -654,7 +825,7 @@
       ],
       "indexes": [],
       "unique_constraints": [],
-      "rows": 2
+      "rows": 145
     },
     "user_logs": {
       "columns": [
@@ -709,7 +880,7 @@
       ],
       "indexes": [],
       "unique_constraints": [],
-      "rows": 6
+      "rows": 12
     }
   }
 }

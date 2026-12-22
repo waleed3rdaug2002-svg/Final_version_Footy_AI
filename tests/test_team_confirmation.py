@@ -137,11 +137,38 @@ class TeamListAndConfirmationTests(unittest.TestCase):
         payload = TeamConfirmationRequest(team_1_name="Real Madrid", team_2_name="Sunday League XI")
         self.assertEqual(processing._confirmed_team_names(payload), ("Real Madrid", "Sunday League XI"))
 
+    def test_known_roster_spelling_supersedes_a_previous_empty_team(self):
+        from backend.roster import add_alias, seed_roster
+        payload = {"team_name": "Atletico Madrid", "aliases": ["Athletico Madrid"],
+                   "players": [{"jersey_no": 19, "name": "Julian Alvarez"}]}
+        with database.SessionLocal() as db:
+            placeholder = db.get(models.Team, self.ids["Athletico Madrid"])
+            add_alias(db, placeholder, "Athletico Madrid")
+            self.assertEqual(seed_roster(db, payload).aliases_reassigned, 1)
+            self.assertEqual(seed_roster(db, payload).aliases_reassigned, 0)
+            db.commit()
+        typed = TeamConfirmationRequest(team_1_name="Athletico Madrid", team_2_name="Real Madrid")
+        self.assertEqual(processing._confirmed_team_names(typed), ("Atletico Madrid", "Real Madrid"))
+
     def test_a_missing_team_is_rejected(self):
         payload = TeamConfirmationRequest(team_1_name="Real Madrid", team_2_name="   ")
         with self.assertRaises(HTTPException) as raised:
             processing._confirmed_team_names(payload)
         self.assertEqual(raised.exception.status_code, 422)
+
+    def test_a_named_squad_keeps_its_own_spelling(self):
+        from backend.roster import add_alias, seed_roster
+        with database.SessionLocal() as db:
+            club = db.get(models.Team, self.ids["Athletico Madrid"])
+            club.players[0].name = "Local player"
+            add_alias(db, club, club.team_name)
+            stats = seed_roster(db, {"team_name": "Atletico Madrid",
+                                     "aliases": [club.team_name],
+                                     "players": [{"jersey_no": 19, "name": "Julian Alvarez"}]})
+            self.assertEqual(stats.aliases_reassigned, 0)
+            db.commit()
+        typed = TeamConfirmationRequest(team_1_name="Athletico Madrid", team_2_name="Real Madrid")
+        self.assertEqual(processing._confirmed_team_names(typed), ("Athletico Madrid", "Real Madrid"))
 
 
 if __name__ == "__main__":

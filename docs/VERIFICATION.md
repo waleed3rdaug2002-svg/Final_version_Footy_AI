@@ -1,4 +1,94 @@
+# JavaScript frontend verification · 22 December 2026
+
+The Expo entry is `mobile/index.js`. The 17 JSX modules and five converted
+JavaScript modules matched the original executable syntax after normalizing
+type removal, individual variable declarations, explicit undefined defaults
+and placement of shared styles. The two declaration files are retired.
+TypeScript remains a development tool for `npm run typecheck` on JavaScript
+through `jsconfig.json`. No TypeScript syntax is needed in application files.
+
+- All 31 mobile tests passed before and after conversion. JavaScript checking
+  and focused ESLint checks passed. With mocked controls and network calls,
+  40 render comparisons and 15 API request comparisons matched, along with
+  API error handling.
+- Expo exported web and iOS bundles. The standalone Android ARM64 APK in
+  `artifacts/Footy-AI.apk` passed signature verification with the prior
+  certificate. The server address remains `http://127.0.0.1:18000` for USB.
+- The x86_64 emulator could not load the ARM64 native library, so an x86_64
+  APK with identical JavaScript was built for a read-only emulator session.
+  Verified Home, Upload, History, match #68, both Performance tabs and
+  an accent-insensitive player lookup using the running API. No physical
+  device was attached. No new video analysis or native iOS run was performed.
+
+---
+
+# Performance verification · 22 December 2026
+
+Compared the React Native Performance screen, data processing, API and
+12 flag defaults with reference commit 882c7a1. The Desktop build passed
+TypeScript, 31 mobile tests and 10 focused backend tests with 64 subtests.
+The view logic tests exercised all 4,096 combinations of the 12 switches.
+Cross-team event totals and optional assist attribution used isolated test
+records because the live history lacked a player with qualifying events
+for multiple teams. No test records were added to the application database.
+
+The live history returned 70 distinct matches, including 11 combined
+uploads. On the Galaxy A51, both Home and Match History opened Performance.
+A mixed-case search selected Chelsea (42 matches, 39 goals, 2 fouls).
+Searching for ruben selected Rúben Dias (Manchester City, 13 matches,
+0 goals, 13 fouls, shirt #3). Selecting Portugal showed “No record found”.
+Switching back restored the results. Checked Clear, the dropdown, chart
+expansion and links to single match #68 and combined match #57.
+Back returned to the selected performance view.
+
+---
+
+# Desktop integration verification · 22 December 2026
+
+The React Native port uses branch updated-footballmatch-summary-2.0 at
+882c7a1da96aa8133d9d3cd48061cb4d6b0ce9c2. It retains the one-record batch
+format, the existing 25 switch settings and local detectors. The source server
+setup and roster seeder were not run.
+
+- The schema check confirmed all 12 tables, their columns and foreign keys
+  in Final_version_Footy_Ai_DB. Before and after counts and SQL checksums
+  matched for 70 matches, 140 plays, 125 events, 145 occurrences, 118 teams,
+  3,174 players and 3 users. Only the three new feature tables were created.
+- The Desktop FastAPI app served the full history, teams, rosters, lineup,
+  settings and match 68. The goal, foul and combined videos returned HTTP 206
+  for byte-range requests. Gemma 3 4B generated a local recap for the saved
+  events. Database tests for team and all-team updates were rolled back.
+- TypeScript and 25 mobile tests passed. Gradle built the standalone ARM64 APK.
+  Android SDK verified the v2 signature for com.footyai.finalapp. No phone
+  installation or on-device playback test was performed.
+- The native favorites and switch tests passed, including both values of each
+  new switch. Queue, persistence, team confirmation and written summary tests
+  passed. The legacy FFprobe test lacked its specific reference file and tool.
+  Two generated-media tests verified H.264 and AAC output with separate reels
+  both enabled and disabled using the installed FFmpeg and PyAV.
+- The Desktop detector regression run passed 200 tests and failed one.
+  tests/test_scoreboard.py line 217 expects video_supported. Desktop
+  scoreboard/attribution.py omits that field while main.py line 1506 filters
+  on it. This predates the integration. A fix could change which goals are
+  accepted. The detector files were left unchanged. A complete new video
+  analysis was not part of these checks.
+
+---
+
 # Local verification
+
+## Written match summary (5 December 2026)
+
+The release React Native web screen opened saved match 28 and called the live
+FastAPI endpoint on port 8000. Gemma 3 4B generated a paragraph identifying
+Manchester City's Rúben Dias on the foul at 4.0 seconds and Chelsea's Cole
+Palmer on the goal at 36.2 seconds (stored time 36.24). The paragraph replaced
+the button while the score and event counts remained visible.
+[Saved-match test screenshot](screenshots/written-match-28.png)
+
+Saved match 29 returned the empty-footage message. With Ollama offline, match
+28 displayed the service error and retry button. The Android release APK built
+successfully. The interactive tests ran in a browser at phone width.
 
 ## Speech/event recovery checks (27 November 2026)
 

@@ -35,6 +35,7 @@ class AuthResponse(BaseModel):
     success: bool
     message: str
     user: UserResponse | None = None
+    favoriteToken: str | None = None
 
 
 class VideoUrlRequest(BaseModel):

@@ -16,6 +16,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from highlights import REEL_FILE_NAME, clips_from_events
+from feature_flags import load_features
 from scorer_identifier import format_goal_event
 from team_assigner import (
     TeamAssigner,
@@ -28,12 +29,15 @@ from team_assigner import (
 )
 
 from .. import cleanup
+from .. import written_summary, match_lineups
+from feature_flags import separate_reels_enabled
+from highlights.export import EVENT_REEL_FILES
 from ..original_media import retain_original, original_path
-from ..match_rosters import match_squad
+from ..match_rosters import match_squad, team_key, verified_clip_fixture
 from ..pipeline_runtime import job_queue, model_cache
 from ..database import SessionLocal, get_db
 from ..models import Event, Match, Occurrence, Play, Player, Team, User
-from ..roster import find_team, resolve_team
+from ..roster import confirmed_team, find_team, resolve_team
 from ..schemas import TeamConfirmationRequest, VideoUrlRequest
 
 
@@ -373,10 +377,10 @@ def _persist_match(
                 team_name = _clean_team_name(actor.get("team_name"))
                 team = teams_by_name.get(team_name) if team_name else None
                 detected_name = actor.get("player_name")
-                player = _roster_player(db, team, actor.get("jersey_number"), create_slot=not bool(job.get("match_date")))
+                player = _roster_player(db, team, actor.get("jersey_number"), create_slot=not (job.get("match_date") or job.get("fixture_id")))
                 # A historical number may now belong to somebody else. Keep
                 # evidenced names in the occurrence without a false foreign key.
-                if job.get("match_date") or (detected_name and player and player.name != detected_name):
+                if job.get("fixture_id") or job.get("match_date") or (detected_name and player and player.name != detected_name):
                     if not detected_name or not player or player.name != detected_name:
                         player = None
                 if actor.get("unconfirmed"):
@@ -498,6 +502,14 @@ def _db_squad(name: str, match_date: str | None = None) -> list[dict]:
         return []
 
 
+def _job_squad(job, name):
+    # Only an explicit archive selection replaces the input roster.
+    if job.get("fixture_id"):
+        fixture = match_lineups.validate_teams(job["fixture_id"], job["team_a_name"], job["team_b_name"])
+        return match_lineups.squad(fixture, name)
+    return _db_squad(name, job.get("match_date"))
+
+
 def _process_job(job_id: str) -> None:
     job = _job_snapshot(job_id)
     if job is None:
@@ -544,8 +556,8 @@ def _process_job(job_id: str) -> None:
             spotting_bundle=model_cache.spotting(),
             reid_embedder=model_cache.reid(),
             whisper_model_instance=model_cache.whisper(),
-            squads={1: _db_squad(job["team_a_name"], job.get("match_date")),
-                    2: _db_squad(job["team_b_name"], job.get("match_date"))},
+            squads={i: _job_squad(job, name) for i, name in
+                    enumerate((job["team_a_name"], job["team_b_name"]), 1)},
             confirmed_team_centers=True,
             return_pipeline_result=True,
             team_a_name=job["team_a_name"],
@@ -693,12 +705,28 @@ def _reel(job_id: str | None) -> dict | None:
     }
 
 
+@router.get("/api/processing/lineups")
+def available_lineups():
+    return match_lineups.options()
+
+
 @router.post("/api/processing/submit-file", status_code=202)
 async def submit_file(
     background_tasks: BackgroundTasks,
     video: UploadFile = File(...),
     user_id: int | None = Form(None),
+    fixture_id: str | None = Depends(match_lineups.upload_selection),
 ):
+    temporary_path = await _store_upload(video)
+    job_id = _create_job(temporary_path, user_id)
+    if isinstance(fixture_id, str):
+        _set_job(job_id, fixture_id=fixture_id)
+    _set_job(job_id, status="queued", stage="Queued for team detection")
+    job_queue.submit(_detect_team_candidates, job_id)
+    return {"job_id": job_id, "status": "queued"}
+
+
+async def _store_upload(video: UploadFile) -> Path:
     suffix = Path(video.filename or "match.mp4").suffix.lower()
     if suffix not in {".mp4", ".mov", ".avi", ".mkv"}:
         raise HTTPException(status_code=415, detail="Unsupported video format.")
@@ -717,10 +745,7 @@ async def submit_file(
     finally:
         await video.close()
 
-    job_id = _create_job(temporary_path, user_id)
-    _set_job(job_id, status="queued", stage="Queued for team detection")
-    job_queue.submit(_detect_team_candidates, job_id)
-    return {"job_id": job_id, "status": "queued"}
+    return temporary_path
 
 
 @router.post("/api/processing/submit-url", status_code=202)
@@ -768,7 +793,7 @@ def _confirmed_team_names(payload: TeamConfirmationRequest) -> tuple[str, str]:
             name = (raw_name or "").strip()
             if not name:
                 raise HTTPException(status_code=422, detail="Choose a team for each kit.")
-            existing = find_team(db, name)
+            existing = confirmed_team(db, name)
             names.append(existing.team_name if existing is not None else name)
     return names[0], names[1]
 
@@ -781,11 +806,24 @@ def confirm_teams(
 ):
     team_1_name, team_2_name = _confirmed_team_names(payload)
     snapshot = _job_snapshot(job_id)
+    match_date = payload.match_date.isoformat() if payload.match_date else None
+    if team_1_name.casefold() == team_2_name.casefold():
+        raise HTTPException(status_code=422, detail="Choose a different team for each kit.")
+    if snapshot and snapshot["status"] == "awaiting_team_confirmation":
+        if snapshot.get("fixture_id"):
+            try:
+                match_lineups.validate_teams(snapshot["fixture_id"], team_1_name, team_2_name)
+            except ValueError as error:
+                raise HTTPException(422, str(error)) from error
+        fixture = verified_clip_fixture(Path(snapshot["video_path"]))
+        if fixture:
+            expected = fixture["teams"]
+            if {team_key(t) for t in expected} != {team_key(team_1_name), team_key(team_2_name)}:
+                raise HTTPException(422, f"This clip is {expected[0]} vs {expected[1]}. Enter these two teams for the pictured kits.")
+            match_date = match_date or fixture["match_date"]
     if snapshot and snapshot.get("batch_id"):
         from .batches import validate_teams
         validate_teams(snapshot["batch_id"], team_1_name, team_2_name)
-    if team_1_name.casefold() == team_2_name.casefold():
-        raise HTTPException(status_code=422, detail="Choose a different team for each kit.")
     with _jobs_lock:
         job = _jobs.get(job_id)
         if job is None:
@@ -801,7 +839,7 @@ def confirm_teams(
         job.update(
             {
                 "team_a_name": team_1_name,
-                "match_date": payload.match_date.isoformat() if payload.match_date else None,
+                "match_date": match_date,
                 "team_a_color": _rgb_hex(colors[0]),
                 "team_b_name": team_2_name,
                 "team_b_color": _rgb_hex(colors[1]),
@@ -810,7 +848,11 @@ def confirm_teams(
                 "progress_percent": 14,
             }
         )
-    job_queue.submit(_process_job, job_id)
+    if job.get("serial_batch"):
+        from .batches import confirm_reference
+        confirm_reference(job["batch_id"], job_id, job)
+    else:
+        job_queue.submit(_process_job, job_id)
     return {"job_id": job_id, "status": "queued"}
 
 
@@ -821,6 +863,8 @@ def job_clip(job_id: str, file_name: str):
     ExoPlayer will not play a stream without byte-range support, so this goes
     through FileResponse rather than returning the bytes directly.
     """
+    if file_name.lower() in EVENT_REEL_FILES.values() and not separate_reels_enabled():
+        raise HTTPException(404, "Reel disabled.")
     if not _SAFE_JOB_ID.fullmatch(job_id) or not _SAFE_CLIP_NAME.fullmatch(file_name):
         raise HTTPException(status_code=404, detail="Clip not found.")
 
@@ -863,6 +907,7 @@ def job_result(job_id: str):
     return {"job_id": job_id, "status": "completed", "result": job["result"]}
 
 
+@router.get("/api/history")
 @router.get("/api/matches")
 def get_matches(user_id: int | None = None, db: Session = Depends(get_db)):
     statement = select(Match).order_by(Match.match_date.desc())
@@ -897,11 +942,17 @@ def get_original_video(match_id: int, db: Session = Depends(get_db)):
 
 @router.get("/api/matches/{match_id}")
 def get_match_summary(match_id: int, db: Session = Depends(get_db)):
+    return _summary(match_id, db)
+
+
+def _summary(match_id, db, *, include_media=True, flags=None):
+    if flags is None:
+        flags = load_features(log=False)
     match = db.get(Match, match_id)
     if match is None:
         raise HTTPException(status_code=404, detail="Match not found.")
     plays = db.scalars(select(Play).where(Play.match_id == match_id)).all()
-    events = db.scalars(select(Event).where(Event.match_id == match_id)).all()
+    events = db.scalars(select(Event).where(Event.match_id == match_id).order_by(Event.event_id)).all()
     event_ids = [event.event_id for event in events]
     occurrences = (
         # In insertion order: _persist_match writes the primary actor (scorer,
@@ -914,6 +965,8 @@ def get_match_summary(match_id: int, db: Session = Depends(get_db)):
         if event_ids
         else []
     )
+    if not flags.get("include_saved_assists", flags["assister_name"]):
+        occurrences = [row for row in occurrences if row.role != "assister"]
     team_ids = [play.team_id for play in plays if play.team_id is not None]
     teams = db.scalars(select(Team).where(Team.team_id.in_(team_ids))).all() if team_ids else []
     player_ids = [row.player_id for row in occurrences if row.player_id is not None]
@@ -924,12 +977,24 @@ def get_match_summary(match_id: int, db: Session = Depends(get_db)):
     occurrence_by_event = {}
     for row in occurrences:
         occurrence_by_event.setdefault(row.event_id, row)
+    # Summaries and history must never present the fouled player as the fouler.
+    foul_ids = {e.event_id for e in events if e.event_type == "foul"}
+    for row in occurrences:
+        if row.event_id in foul_ids and row.role == "fouler":
+            occurrence_by_event[row.event_id] = row
+    for key in foul_ids:
+        if getattr(occurrence_by_event.get(key), "role", None) == "fouled":
+            del occurrence_by_event[key]
     clip_scores = {play.play_id: 0 for play in plays}
     for event in events:
         primary = occurrence_by_event.get(event.event_id)
         if event.event_type == "goal" and primary and primary.play_id in clip_scores:
             clip_scores[primary.play_id] += 1
     reel = _reel(match.job_id)
+    reel_urls = _event_reels(match.job_id, flags)
+    sources = _clip_sources(match.job_id, len(events))
+    jerseys = {o.player_id: o.detected_jersey_no for o in occurrences
+               if o.player_id and o.detected_jersey_no is not None}
     return {
         "match": {
             "matchId": match.match_id,
@@ -937,10 +1002,11 @@ def get_match_summary(match_id: int, db: Session = Depends(get_db)):
             "location": match.location,
             "userId": match.user_id,
         },
-        "reelUrl": reel["url"] if reel else None,
+        "reelUrl": reel["url"] if reel else _only_clip(events),
+        "eventReels": reel_urls,
         "originalVideoUrl": (
             f"/api/matches/{match_id}/video"
-            if original_path(match.source_video, ORIGINAL_DIR, UPLOAD_DIR) else None
+            if include_media and original_path(match.source_video, ORIGINAL_DIR, UPLOAD_DIR) else None
         ),
         "teams": [
             {
@@ -962,7 +1028,9 @@ def get_match_summary(match_id: int, db: Session = Depends(get_db)):
         "events": [
             {
                 "eventId": event.event_id,
+                "sourceMatchId": sources[index] if sources else match_id,
                 "eventType": event.event_type,
+                "typeReelUrl": reel_urls.get(event.event_type),
                 "eventName": event.event_name,
                 "description": event.description,
                 "clipFileLocation": event.video_path,
@@ -977,7 +1045,7 @@ def get_match_summary(match_id: int, db: Session = Depends(get_db)):
                 "jerseyNumber": _detected(occurrence_by_event, event, "detected_jersey_no"),
                 "playerName": _detected(occurrence_by_event, event, "detected_player_name"),
             }
-            for event in events
+            for index, event in enumerate(events)
         ],
         "occurBy": [
             {
@@ -1003,9 +1071,74 @@ def get_match_summary(match_id: int, db: Session = Depends(get_db)):
             {
                 "playerId": player.player_id,
                 "name": player.name,
-                "jerseyNo": player.jersey_no,
+                "jerseyNo": jerseys.get(player.player_id, player.jersey_no),
                 "teamId": player.team_id,
             }
             for player in players
         ],
     }
+
+
+
+def _only_clip(events):
+    paths = {event.video_path for event in events if event.video_path}
+    return next(iter(paths)) if len(paths) == 1 else None
+
+
+def _event_reels(job_id, flags):
+    if not job_id or not _SAFE_JOB_ID.fullmatch(job_id) or not separate_reels_enabled(flags):
+        return {}
+    return {kind: f"/api/processing/clips/{job_id}/{name}"
+            for kind, name in EVENT_REEL_FILES.items() if (CLIP_DIR / job_id / name).is_file()}
+
+
+def _clip_sources(job_id, size):
+    """Preserve clip boundaries when the match clock restarts in a batch."""
+    from . import batches
+    if not job_id or not _SAFE_JOB_ID.fullmatch(job_id) or not (batches.ROOT / (job_id + ".json")).exists():
+        return []
+    with batches.lock:
+        batch = batches.load(job_id)
+    ids = [clip["id"] for clip in batches.ordered(batch["clips"]) if not clip["excluded"]
+           for event in (clip.get("result") or {}).get("events", [])]
+    # Never join a pass and goal across clips when old metadata is incomplete.
+    return ids if len(ids) == size else list(range(size))
+
+
+@router.get("/api/matches/{match_id}/written-summary")
+def read_match_summary(match_id: int, team: str | None = None):
+    flags = load_features(log=False)
+    if not flags["save_written_summary"]:
+        return {"summary": None}
+    team = written_summary.selected_team(team, flags)
+    with SessionLocal() as db:
+        saved = written_summary.find_saved_summary(db, team, match_id=match_id)
+        if not saved:
+            return {"summary": None}
+        return {"summary": saved.summary_text}
+
+
+@router.post("/api/matches/{match_id}/written-summary")
+def write_match_summary(match_id: int, team: str | None = None):
+    # Release the database connection before waiting for local text generation.
+    with SessionLocal() as db:
+        saved_match = get_match_summary(match_id, db)
+
+    flags = load_features(log=False)
+    team = written_summary.selected_team(team, flags, [saved_match])
+    groups = {}
+    for event in saved_match["events"]:
+        groups.setdefault(event["sourceMatchId"], []).append(event)
+    if len(groups) > 1:
+        clips = [dict(saved_match, events=events) for events in groups.values()]
+        paragraph = written_summary.generate_batch_summary(
+            [written_summary.for_team(clip, team) for clip in clips] if team else clips)
+    else:
+        facts = written_summary.for_team(saved_match, team) if team else saved_match
+        paragraph = written_summary.generate_summary(facts)
+    if flags["save_written_summary"]:
+        with SessionLocal.begin() as db:
+            written_summary.save_summary(db, paragraph, team, match_id=match_id)
+    return {"match_id": match_id, "model": written_summary.MODEL, "summary": paragraph}
+
+

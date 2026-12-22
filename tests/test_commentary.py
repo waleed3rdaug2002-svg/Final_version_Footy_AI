@@ -55,6 +55,19 @@ class MentionTests(unittest.TestCase):
         self.assertEqual([m.candidates[0].name for m in mentions], ['Cole Palmer', 'Cole Palmer'])
         self.assertEqual(find_mentions(say('Parma waits Parma looks around', 0), squads), [])
 
+    def test_joined_keeper_pair_needs_an_opponent_and_exact_full_name(self):
+        squads = {1: [{"jersey_no": 9, "name": "David Farmer", "position": "FW"}],
+                  2: [{"jersey_no": 1, "name": "Alex Stone", "position": "GK"}]}
+        pair = say("Farma orstone", 1)
+        anchor = say("David Farmer", 17)
+        self.assertEqual(find_mentions(pair, squads), [])
+        roles = goal_roles(4, 1, find_mentions(pair + anchor, squads))
+        self.assertEqual(roles["scorer"]["player_name"], "David Farmer")
+        self.assertEqual(roles["scorer"]["said"], "Farma")
+        self.assertIsNone(goal_roles(4, 1, find_mentions(say("Farma orstony", 1) + anchor, squads))["scorer"])
+        squads[1].extend(squads.pop(2))
+        self.assertIsNone(goal_roles(4, 1, find_mentions(pair + anchor, squads))["scorer"])
+
     def test_shared_phonetic_surnames_do_not_pick_a_player(self):
         squads = {1: [{"jersey_no": 10, "name": "Cole Palmer", "position": "MF"}],
                   2: [{"jersey_no": 9, "name": "David Parmer", "position": "FW"}]}
@@ -119,6 +132,9 @@ class GoalRoleTests(unittest.TestCase):
         self.assertEqual(roles["scorer"]["jersey_number"], 7)
         self.assertEqual(roles["assister"]["jersey_number"], 5)
         self.assertEqual(roles["scorer"]["source"], "commentary")
+        without_assists = goal_roles(12.0, 1, find_mentions(words, SQUADS), words, name_assister=False)
+        self.assertEqual(without_assists["scorer"], roles["scorer"])
+        self.assertIsNone(without_assists["assister"])
 
     def test_named_in_turn_the_last_name_before_the_goal_scores(self):
         words = say("Valverde", 8.0) + say("Mbappé", 10.5) + say("goal! Mbappé! Kylian Mbappé", 12.5)

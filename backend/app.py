@@ -10,7 +10,7 @@ from sqlalchemy import select
 from .database import Base, SessionLocal, engine
 from .schema import ensure_schema
 from .models import User
-from .routers import batches, features, players, processing, teams, users
+from .routers import favorites, history, batches, features, players, processing, teams, users
 
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -39,6 +39,8 @@ app.include_router(batches.router)
 app.include_router(players.router)
 app.include_router(teams.router)
 app.include_router(features.router)
+app.include_router(favorites.router)
+app.include_router(history.router)
 
 
 @app.on_event("startup")
